@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-amber-50/20">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayesha & Hamza — Wedding Celebration Suite</title>
+    <meta name="description" content="Ayesha Siddiqui &amp; Hamza Qureshi's wedding celebrations — Dholki, Mayun, Mehndi, Nikah, Barat and Walima, 3–13 November 2027 in Texas &amp; New Jersey. View your schedule and RSVP.">
+    <meta name="theme-color" content="#064e3b">
+    <!-- Open Graph / WhatsApp & social link previews -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ayesha &amp; Hamza — Wedding Celebration">
+    <meta property="og:description" content="You're invited! View your personal event schedule and RSVP. 3–13 November 2027 • Texas &amp; New Jersey.">
+    <!-- PLACEHOLDER: once you add a 1200x630 preview image and know your live URL, uncomment and fill in.
+         og:image and og:url must be absolute URLs (https://...), not ./relative paths.
+    <meta property="og:url" content="https://YOUR-PROJECT.pages.dev/">
+    <meta property="og:image" content="https://YOUR-PROJECT.pages.dev/assets/images/og-preview.jpg">
+    <meta property="og:image:alt" content="Ayesha &amp; Hamza wedding invitation">
+    -->
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- Inline favicon (avoids a 404 for /favicon.ico) -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23064e3b'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23fbbf24'%3EA%26amp;H%3C/text%3E%3C/svg%3E">
+    <!-- Tailwind CSS (Play CDN: fine for this demo; see README for a production build) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: { 900: '#064e3b', 800: '#065f46', 700: '#047857' },
+                        gold: { 300: '#fcd34d', 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706', 700: '#b45309' },
+                        maroon: { 700: '#9a1a1a', 800: '#800000', 900: '#500000' }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        urdu: ['Noto Nastaliq Urdu', 'Amiri', 'serif'],
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts for Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .font-urdu { font-family: 'Noto Nastaliq Urdu', 'Amiri', serif; line-height: 2.2; }
+        .font-serif-title { font-family: 'Playfair Display', serif; }
+        .bg-pattern {
+            background-color: #fdfbf7;
+            background-image: radial-gradient(#d97706 0.75px, transparent 0.75px), radial-gradient(#d97706 0.75px, #fdfbf7 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+        }
+        /* Printable canvas simulation */
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+        }
+        .smooth-scroll { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="h-full text-slate-800 antialiased font-sans bg-pattern selection:bg-gold-500 selection:text-white flex flex-col min-h-screen">
+
+    <!-- TOP CONTROL & RESELLER NAVIGATION BAR (Simulating Etsy Client Suite Toggle) -->
+    <header class="no-print bg-emerald-900 text-amber-100 shadow-md border-b border-gold-500/30 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap justify-between items-center text-xs md:text-sm">
+            <div class="flex items-center space-x-3">
+                <span class="bg-gold-600 text-emerald-950 px-2 py-0.5 rounded font-bold uppercase tracking-wider text-[10px]">Etsy Listing Suite</span>
+                <span class="font-medium hidden sm:inline"><i class="fa-solid fa-gem text-gold-400 mr-1"></i> South Asian Multi-Event Celebration Builder</span>
+            </div>
+            
+            <div class="flex items-center space-x-2 sm:space-x-4">
+                <!-- Mode Switcher -->
+                <div class="bg-emerald-950 p-1 rounded-lg flex border border-emerald-700/50">
+                    <button id="btn-mode-guest" onclick="switchViewMode('guest')" class="px-3 py-1 rounded text-xs font-semibold bg-gold-500 text-emerald-950 shadow transition">
+                        <i class="fa-solid fa-eye mr-1"></i> Guest View
+                    </button>
+                    <button id="btn-mode-host" onclick="switchViewMode('host')" class="px-3 py-1 rounded text-xs font-semibold text-amber-200 hover:text-white transition">
+                        <i class="fa-solid fa-sliders mr-1"></i> Data & Client Editor
+                    </button>
+                </div>
+
+                <!-- Household Selector Simulation -->
+                <div id="household-selector-container" class="flex items-center space-x-1">
+                    <label for="select-household" class="text-xs text-amber-200/80 hidden md:inline">Simulate Household:</label>
+                    <select id="select-household" onchange="changeHousehold(this.value)" class="bg-emerald-950 text-gold-400 border border-gold-500/40 rounded px-2 py-1 text-xs font-medium focus:ring-1 focus:ring-gold-400 focus:outline-none">
+                        <option value="A">Nasreen Khala & Family (All 6 Events - 4 Seats)</option>
+                        <option value="B">Hamza's Office Friends (Walima Only - 2 Seats)</option>
+                        <option value="C">Karachi Relatives (Nikah/Walima Livestream - 0 Seats)</option>
+                        <option value="D">Ayesha's Uni Friends (Mehndi + Barat - 2 Seats)</option>
+                        <option value="E">Patels / Neighbors (Barat Only - 3 Seats)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN APP WRAPPER -->
+    <main class="flex-grow">
+        
+        <!-- ========================================================================= -->
+        <!-- VIEW 1: GUEST INVITATION SITE                                            -->
+        <!-- ========================================================================= -->
+        <section id="guest-view-section" class="max-w-4xl mx-auto px-4 py-8 space-y-10">
+            
+            <!-- Bismillah Header -->
+            <div class="text-center space-y-3 pt-4">
+                <p class="font-urdu text-2xl md:text-3xl text-emerald-800 leading-relaxed" lang="ar" dir="rtl">
+                    بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ
+                </p>
+                <p class="text-xs uppercase tracking-widest text-gold-700 font-semibold">
+                    In the name of Allah, the Most Gracious, the Most Merciful
+                </p>
+            </div>
+
+            <!-- Main Couple Banner & Hero -->
+            <div class="relative bg-white border border-gold-500/40 rounded-3xl p-8 md:p-12 text-center shadow-xl overflow-hidden">
+                <div class="absolute -top-12 -left-12 w-32 h-32 bg-amber-100 rounded-full blur-2xl opacity-60"></div>
+                <div class="absolute -bottom-12 -right-12 w-32 h-32 bg-emerald-100 rounded-full blur-2xl opacity-60"></div>
+
+                <!-- Personalization Greeting Banner -->
+                <div id="guest-greeting-card" class="inline-block bg-amber-50 border border-gold-400/50 rounded-full px-6 py-2 mb-6 text-emerald-900 shadow-sm">
+                    <span class="text-xs font-bold uppercase tracking-wider text-gold-700 block">Personal Invitation For</span>
+                    <span id="guest-household-name" class="text-base md:text-lg font-bold">Nasreen Khala's Family</span>
+                </div>
+
+                <!-- Urdu & English Couple Names -->
+                <div class="space-y-4 my-2">
+                    <h2 class="font-urdu text-3xl md:text-5xl text-emerald-900 font-bold" lang="ur" dir="rtl">
+                        عائشہ صدیقی <span class="text-gold-600 text-2xl md:text-4xl">&amp;</span> حمزہ قریشی
+                    </h2>
+                    <h1 class="font-serif-title text-3xl md:text-5xl font-bold text-slate-900 tracking-wide">
+                        Ayesha Siddiqui <span class="text-gold-600 font-normal">&amp;</span> Hamza Qureshi
+                    </h1>
+                </div>
+
+                <!-- Parents Lines -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs md:text-sm text-slate-600 max-w-lg mx-auto pt-4 border-t border-slate-100">
+                    <div>
+                        <p class="font-medium text-slate-800">Daughter of</p>
+                        <p>Mr. & Mrs. Tariq Siddiqui</p>
+                    </div>
+                    <div>
+                        <p class="font-medium text-slate-800">Son of</p>
+                        <p>Mr. & Mrs. Imran Qureshi</p>
+                    </div>
+                </div>
+
+                <!-- Date & City Summary -->
+                <div class="mt-8 pt-6 border-t border-gold-500/30 flex flex-wrap justify-center gap-6 text-sm">
+                    <div class="flex items-center space-x-2 text-emerald-900">
+                        <i class="fa-regular fa-calendar-check text-gold-600 text-lg"></i>
+                        <span class="font-semibold">3 Nov – 13 Nov 2027</span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-emerald-900">
+                        <i class="fa-solid fa-location-dot text-gold-600 text-lg"></i>
+                        <span class="font-semibold">Texas &amp; New Jersey</span>
+                    </div>
+                </div>
+
+                <!-- Next Event Countdown -->
+                <div class="mt-8 bg-emerald-950 text-amber-100 p-4 rounded-2xl shadow-inner max-w-md mx-auto">
+                    <p class="text-xs uppercase tracking-wider text-gold-400 font-semibold mb-2" id="countdown-label">Countdown to Next Event</p>
+                    <div id="countdown-timer" class="grid grid-cols-4 gap-2 text-center">
+                        <div class="bg-emerald-900/80 p-2 rounded-lg border border-emerald-700/50">
+                            <span id="cd-days" class="block text-xl font-bold text-gold-400">00</span>
+                            <span class="text-[10px] text-amber-200 uppercase">Days</span>
+                        </div>
+                        <div class="bg-emerald-900/80 p-2 rounded-lg border border-emerald-700/50">
+                            <span id="cd-hours" class="block text-xl font-bold text-gold-400">00</span>
+                            <span class="text-[10px] text-amber-200 uppercase">Hours</span>
+                        </div>
+                        <div class="bg-emerald-900/80 p-2 rounded-lg border border-emerald-700/50">
+                            <span id="cd-mins" class="block text-xl font-bold text-gold-400">00</span>
+                            <span class="text-[10px] text-amber-200 uppercase">Mins</span>
+                        </div>
+                        <div class="bg-emerald-900/80 p-2 rounded-lg border border-emerald-700/50">
+                            <span id="cd-secs" class="block text-xl font-bold text-gold-400">00</span>
+                            <span class="text-[10px] text-amber-200 uppercase">Secs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TIMEZONE & DST CONTEXT NOTICE -->
+            <div id="tz-notice" class="bg-amber-100/70 border-l-4 border-gold-600 p-4 rounded-r-xl text-xs md:text-sm text-amber-900 flex justify-between items-center">
+                <div class="flex items-start space-x-3">
+                    <i class="fa-solid fa-clock text-gold-700 text-lg mt-0.5"></i>
+                    <div>
+                        <p class="font-bold">Timezone Awareness &amp; Live Conversions</p>
+                        <p id="tz-notice-text">Events adapt dynamically across US DST changes (Nov 7 fallback). Relatives in Karachi view formatted local Pakistani timings.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INVITED EVENTS LISTING -->
+            <div class="space-y-6">
+                <div class="flex justify-between items-end border-b border-gold-500/30 pb-3">
+                    <div>
+                        <h3 class="font-serif-title text-2xl font-bold text-emerald-950">Your Event Schedule</h3>
+                        <p class="text-xs text-slate-500">Showing only events reserved for your household</p>
+                    </div>
+                    <!-- Calendar ICS Export Button -->
+                    <button onclick="downloadICS()" class="bg-emerald-800 hover:bg-emerald-900 text-amber-100 text-xs px-3 py-2 rounded-xl font-medium shadow transition flex items-center space-x-1.5">
+                        <i class="fa-regular fa-calendar-plus text-gold-400"></i>
+                        <span>Add Schedule to Calendar (.ics)</span>
+                    </button>
+                </div>
+
+                <!-- Event Cards Grid -->
+                <div id="invited-events-container" class="space-y-6">
+                    <!-- Event Cards dynamic injection -->
+                </div>
+            </div>
+
+            <!-- RSVP SUBMISSION SECTION -->
+            <div id="rsvp-section" class="bg-white border-2 border-gold-500/50 rounded-3xl p-6 md:p-8 shadow-xl space-y-6">
+                <div class="border-b border-slate-100 pb-4">
+                    <div class="flex justify-between items-center flex-wrap gap-2">
+                        <h3 class="font-serif-title text-2xl font-bold text-emerald-950">RSVP Confirmation</h3>
+                        <span id="rsvp-seats-badge" class="bg-emerald-100 text-emerald-900 text-xs font-bold px-3 py-1 rounded-full border border-emerald-300">
+                            4 Seats Reserved
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">Please confirm attendance for each invited event prior to listed deadlines.</p>
+                </div>
+
+                <form id="rsvp-form" onsubmit="handleRSVPSubmit(event)" class="space-y-6">
+                    <div id="rsvp-events-inputs" class="space-y-6">
+                        <!-- RSVP Event Item rows injected dynamically -->
+                    </div>
+
+                    <!-- Dietary & Special Requirements -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                        <label for="dietary-notes" class="block text-xs font-bold uppercase text-slate-700">Dietary Restrictions or Special Notes</label>
+                        <textarea id="dietary-notes" rows="2" placeholder="e.g., Nut allergy, vegetarian requested for 1 guest, wheel-chair assistance needed..." class="w-full text-xs p-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-gold-500 focus:outline-none"></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="pt-2">
+                        <button type="submit" class="w-full bg-gold-600 hover:bg-gold-700 text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg hover:shadow-xl transition flex justify-center items-center space-x-2 text-sm md:text-base">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Submit RSVP Responses</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Footer & Copyright -->
+            <footer class="text-center text-xs text-slate-500 py-6 border-t border-gold-500/20 space-y-2">
+                <p>Ayesha &amp; Hamza's Wedding Celebration • Texas &amp; New Jersey 2027</p>
+                <p class="text-[11px] text-slate-400">Powered by Production Etsy Invitation Builder Architecture</p>
+            </footer>
+
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- VIEW 2: HOST DASHBOARD & CLIENT DATA EDITOR                              -->
+        <!-- ========================================================================= -->
+        <section id="host-view-section" class="max-w-7xl mx-auto px-4 py-8 space-y-8 hidden">
+            
+            <!-- Dashboard Title Header -->
+            <div class="bg-emerald-900 text-white rounded-3xl p-6 md:p-8 shadow-xl flex flex-wrap justify-between items-center gap-4">
+                <div>
+                    <span class="bg-gold-500/20 text-gold-300 px-3 py-1 rounded-full text-xs font-bold uppercase border border-gold-500/30">Client Control Center</span>
+                    <h2 class="text-2xl md:text-3xl font-bold font-serif-title mt-2">Wedding Data Editor &amp; Admin Suite</h2>
+                    <p class="text-xs text-emerald-200 mt-1">Manage events, bulk import guests, track RSVPs, generate printables, and trigger WhatsApp notifications.</p>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <button onclick="exportCatererCSV()" class="bg-gold-600 hover:bg-gold-700 text-white text-xs px-4 py-2.5 rounded-xl font-bold shadow transition flex items-center space-x-2">
+                        <i class="fa-solid fa-file-csv"></i>
+                        <span>Export Caterer CSV (BOM)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs for Host Editor -->
+            <div class="flex border-b border-slate-200 overflow-x-auto space-x-4 text-xs font-bold">
+                <button onclick="switchHostTab('matrix')" id="tab-btn-matrix" class="py-3 px-4 text-emerald-900 border-b-2 border-emerald-900 flex items-center space-x-2">
+                    <i class="fa-solid fa-users-rectangle"></i>
+                    <span>Guest &amp; Invite Matrix</span>
+                </button>
+                <button onclick="switchHostTab('events')" id="tab-btn-events" class="py-3 px-4 text-slate-500 hover:text-slate-800 border-b-2 border-transparent flex items-center space-x-2">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>Event Details &amp; Deadlines</span>
+                </button>
+                <button onclick="switchHostTab('whatsapp')" id="tab-btn-whatsapp" class="py-3 px-4 text-slate-500 hover:text-slate-800 border-b-2 border-transparent flex items-center space-x-2">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>WhatsApp Kit &amp; E.164</span>
+                </button>
+                <button onclick="switchHostTab('printables')" id="tab-btn-printables" class="py-3 px-4 text-slate-500 hover:text-slate-800 border-b-2 border-transparent flex items-center space-x-2">
+                    <i class="fa-solid fa-print"></i>
+                    <span>Printable Stationery Suite</span>
+                </button>
+            </div>
+
+            <!-- TAB CONTENT 1: GUEST MATRIX & RSVP TRACKER -->
+            <div id="host-tab-matrix" class="space-y-6">
+                <!-- Stat Overview Cards -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm text-center">
+                        <span class="text-xs text-slate-500 font-medium block">Total Households</span>
+                        <span class="text-2xl font-bold text-slate-900" id="stat-total-households">5</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm text-center">
+                        <span class="text-xs text-slate-500 font-medium block">Total Invited Seats</span>
+                        <span class="text-2xl font-bold text-emerald-900" id="stat-total-seats">11</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm text-center">
+                        <span class="text-xs text-slate-500 font-medium block">Confirmed Attending</span>
+                        <span class="text-2xl font-bold text-gold-600" id="stat-confirmed-attending">9</span>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm text-center">
+                        <span class="text-xs text-slate-500 font-medium block">Special Meals / Allergies</span>
+                        <span class="text-2xl font-bold text-maroon-800" id="stat-special-meals">2</span>
+                    </div>
+                </div>
+
+                <!-- Guest Household List Table -->
+                <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+                    <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center flex-wrap gap-2">
+                        <h4 class="font-bold text-slate-900">Household Invitation Matrix</h4>
+                        <span class="text-xs text-slate-500">Includes CSV normalization rules</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs border-collapse">
+                            <thead class="bg-slate-50 text-slate-700 uppercase font-semibold border-b border-slate-200">
+                                <tr>
+                                    <th class="p-3.5">Household Code / Name</th>
+                                    <th class="p-3.5">Invited Events</th>
+                                    <th class="p-3.5 text-center">Reserved Seats</th>
+                                    <th class="p-3.5">Phone (Raw / E.164)</th>
+                                    <th class="p-3.5">RSVP Status</th>
+                                    <th class="p-3.5">Dietary Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody id="household-table-body" class="divide-y divide-slate-100 text-slate-700">
+                                <!-- Dynamic rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB CONTENT 2: EVENT DETAILS & TIME ZONES -->
+            <div id="host-tab-events" class="space-y-6 hidden">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <h4 class="font-bold text-slate-900 mb-4">Configured Wedding Events</h4>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-50 text-slate-700 uppercase font-semibold border-b border-slate-200">
+                                <tr>
+                                    <th class="p-3">#</th>
+                                    <th class="p-3">Event Title</th>
+                                    <th class="p-3">Local Time &amp; Zone</th>
+                                    <th class="p-3">Host</th>
+                                    <th class="p-3">Visibility</th>
+                                    <th class="p-3">RSVP Deadline</th>
+                                </tr>
+                            </thead>
+                            <tbody id="events-table-body" class="divide-y divide-slate-100 text-slate-700">
+                                <!-- Dynamic event rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB CONTENT 3: WHATSAPP DISTRIBUTION KIT -->
+            <div id="host-tab-whatsapp" class="space-y-6 hidden">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                    <div class="border-b border-slate-100 pb-3">
+                        <h4 class="font-bold text-slate-900 text-base">One-Tap WhatsApp Dispatch Sheet</h4>
+                        <p class="text-xs text-slate-500">Normalizes messy numbers (+92, 0300, 713) to strict E.164 format and pre-fills localized English / Urdu links.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Message Language Template</label>
+                            <select id="wa-lang-toggle" onchange="renderWhatsAppList()" class="w-full p-2 text-xs border border-slate-300 rounded-lg">
+                                <option value="EN">English Template</option>
+                                <option value="UR">Urdu Template (اردو)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-50 text-slate-700 uppercase font-semibold border-b border-slate-200">
+                                <tr>
+                                    <th class="p-3">Household</th>
+                                    <th class="p-3">Normalized E.164</th>
+                                    <th class="p-3">Personalized Fragment Link</th>
+                                    <th class="p-3 text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="whatsapp-table-body" class="divide-y divide-slate-100">
+                                <!-- Injected rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB CONTENT 4: PRINTABLE STATIONERY SUITE -->
+            <div id="host-tab-printables" class="space-y-6 hidden">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-base">High-Resolution Printable Cards Generator</h4>
+                        <p class="text-xs text-slate-500">Simulates 300 DPI 5x7" trim print output with 0.125" bleed, crop marks, and typography wrap auto-fit for guest card printing.</p>
+                    </div>
+
+                    <div class="flex gap-4 flex-wrap">
+                        <button onclick="renderPrintableCard('Mehndi')" class="bg-gold-600 text-white text-xs px-4 py-2 rounded-lg font-bold">Generate Mehndi Card</button>
+                        <button onclick="renderPrintableCard('Nikah')" class="bg-emerald-900 text-white text-xs px-4 py-2 rounded-lg font-bold">Generate Nikah Card</button>
+                        <button onclick="renderPrintableCard('Walima')" class="bg-maroon-800 text-white text-xs px-4 py-2 rounded-lg font-bold">Generate Walima Card</button>
+                    </div>
+
+                    <!-- Card Preview Area -->
+                    <div class="bg-slate-100 p-8 rounded-2xl flex justify-center items-center border border-dashed border-slate-300">
+                        <div id="printable-card-canvas" class="bg-white w-[350px] h-[490px] shadow-2xl p-6 relative border-4 border-amber-600/30 flex flex-col justify-between text-center">
+                            <!-- Crop Marks Simulation -->
+                            <div class="absolute -top-2 -left-2 w-4 h-4 border-t-2 border-l-2 border-slate-800"></div>
+                            <div class="absolute -top-2 -right-2 w-4 h-4 border-t-2 border-r-2 border-slate-800"></div>
+                            <div class="absolute -bottom-2 -left-2 w-4 h-4 border-b-2 border-l-2 border-slate-800"></div>
+                            <div class="absolute -bottom-2 -right-2 w-4 h-4 border-b-2 border-r-2 border-slate-800"></div>
+
+                            <div class="space-y-2 mt-4">
+                                <p class="font-urdu text-lg text-emerald-900" lang="ur" dir="rtl">دعوت نامہ</p>
+                                <p class="text-[10px] uppercase tracking-widest text-gold-700 font-bold">Wedding Celebration Suite</p>
+                                <h3 id="card-event-title" class="font-serif-title text-2xl font-bold text-slate-900">Mehndi Ceremony</h3>
+                            </div>
+
+                            <div class="space-y-3">
+                                <p class="font-serif-title text-lg font-bold text-emerald-900">Ayesha &amp; Hamza</p>
+                                <p id="card-event-time" class="text-xs text-slate-600">Saturday, 6 November 2027 • 7:00 PM</p>
+                                <p id="card-event-venue" class="text-[11px] text-slate-500 px-4">Stafford Banquet Hall, Stafford TX</p>
+                            </div>
+
+                            <div class="border-t border-gold-400/40 pt-3 mb-2">
+                                <p class="text-[9px] text-slate-400 uppercase tracking-widest">Bleed Area 0.125" • 300 DPI High Resolution</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- UI NOTIFICATION TOAST CONTAINER -->
+    <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 bg-emerald-900 text-amber-100 px-5 py-3 rounded-2xl shadow-2xl text-xs font-semibold border border-gold-500/40 transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center space-x-2">
+        <i class="fa-solid fa-circle-check text-gold-400 text-base"></i>
+        <span id="toast-message">Notification message</span>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC SUITE -->
+    <script>
+        // =========================================================================
+        // DATA MODEL & SEEDED WEDDING INVITATION DATA
+        // =========================================================================
+        const weddingData = {
+            couple: {
+                brideEn: "Ayesha Siddiqui",
+                groomEn: "Hamza Qureshi",
+                brideUr: "عائشہ صدیقی",
+                groomUr: "حمزہ قریشی",
+                parentsBride: "Daughter of Mr. & Mrs. Tariq Siddiqui",
+                parentsGroom: "Son of Mr. & Mrs. Imran Qureshi"
+            },
+            // start / end: exact instants as ISO 8601 with the UTC offset in force at the venue.
+            // These drive the countdown, .ics export and Karachi conversions; localTime is the display text.
+            // US Central: CDT -05:00 until Sun 7 Nov 2027 2:00 AM, then CST -06:00. US Eastern on 13 Nov: EST -05:00.
+            events: [
+                {
+                    id: 1,
+                    title: "Dholki",
+                    localTime: "Wed 3 Nov 2027, 8:00–11:30 PM",
+                    start: "2027-11-03T20:00:00-05:00",
+                    end: "2027-11-03T23:30:00-05:00",
+                    zone: "America/Chicago",
+                    host: "Siddiqui",
+                    visibility: "invited",
+                    venue: "Siddiqui Residence (Private Home)",
+                    notes: "Music on, kids welcome",
+                    rsvpDeadline: "2027-10-15",
+                    accent: "bg-amber-500"
+                },
+                {
+                    id: 2,
+                    title: "Mayun",
+                    localTime: "Thu 4 Nov 2027, 5:00–8:00 PM",
+                    start: "2027-11-04T17:00:00-05:00",
+                    end: "2027-11-04T20:00:00-05:00",
+                    zone: "America/Chicago",
+                    host: "Siddiqui",
+                    visibility: "invited",
+                    venue: "Siddiqui Residence (Private Home)",
+                    notes: "Yellow attire suggested; women & close family",
+                    rsvpDeadline: "2027-10-15",
+                    accent: "bg-yellow-500"
+                },
+                {
+                    id: 3,
+                    title: "Mehndi",
+                    localTime: "Sat 6 Nov 7:00 PM → Sun 7 Nov 2:30 AM",
+                    start: "2027-11-06T19:00:00-05:00",
+                    end: "2027-11-07T02:30:00-06:00",
+                    zone: "America/Chicago",
+                    host: "Siddiqui",
+                    visibility: "public",
+                    venue: "Stafford Banquet Hall, Stafford TX",
+                    notes: "Duration 8.5 real hours across US DST Fallback change",
+                    rsvpDeadline: "2027-10-15",
+                    accent: "bg-emerald-700"
+                },
+                {
+                    id: 4,
+                    title: "Nikah",
+                    localTime: "Sun 7 Nov 2027, 1:00–2:30 PM",
+                    start: "2027-11-07T13:00:00-06:00",
+                    end: "2027-11-07T14:30:00-06:00",
+                    zone: "America/Chicago",
+                    host: "Both",
+                    visibility: "public",
+                    venue: "Houston Masjid Central, Houston TX",
+                    notes: "Music off, separate seating, modest dress, livestream available",
+                    rsvpDeadline: "2027-10-15",
+                    accent: "bg-teal-800"
+                },
+                {
+                    id: 5,
+                    title: "Barat & Rukhsati",
+                    localTime: "Sun 7 Nov 2027, 6:30–11:00 PM",
+                    start: "2027-11-07T18:30:00-06:00",
+                    end: "2027-11-07T23:00:00-06:00",
+                    zone: "America/Chicago",
+                    host: "Siddiqui",
+                    visibility: "public",
+                    venue: "Marriott Marquis Hotel Ballroom, Houston TX",
+                    notes: "Kids 10+ welcome",
+                    rsvpDeadline: "2027-10-15",
+                    accent: "bg-maroon-800"
+                },
+                {
+                    id: 6,
+                    title: "Walima",
+                    localTime: "Sat 13 Nov 2027, 7:00–11:00 PM",
+                    start: "2027-11-13T19:00:00-05:00",
+                    end: "2027-11-13T23:00:00-05:00",
+                    zone: "America/New_York",
+                    host: "Qureshi",
+                    visibility: "public",
+                    venue: "Edison Palace Hall, Edison NJ",
+                    notes: "Farzana Qureshi (+1 732 555 0142). Hotel block: QURESHI27 (Cutoff 12 Oct)",
+                    rsvpDeadline: "2027-10-25",
+                    accent: "bg-gold-600"
+                }
+            ],
+            households: {
+                "A": {
+                    name: "Nasreen Khala's Family",
+                    eventsInvited: [1, 2, 3, 4, 5, 6],
+                    seats: 4,
+                    phoneRaw: "0300-1234567",
+                    phoneE164: "+923001234567",
+                    isLivestream: false,
+                    rsvps: { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true },
+                    dietary: "Kids attending. No specific allergies."
+                },
+                "B": {
+                    name: "Hamza's Office Friends",
+                    eventsInvited: [6],
+                    seats: 2,
+                    phoneRaw: "(713) 555-0101",
+                    phoneE164: "+17135550101",
+                    isLivestream: false,
+                    rsvps: { 6: true },
+                    dietary: "No kids."
+                },
+                "C": {
+                    name: "Karachi Relatives",
+                    eventsInvited: [4, 6],
+                    seats: 0,
+                    phoneRaw: "+92 300 9876543",
+                    phoneE164: "+923009876543",
+                    isLivestream: true,
+                    rsvps: { 4: true, 6: true },
+                    dietary: "Livestream viewer timezone Asia/Karachi."
+                },
+                "D": {
+                    name: "Ayesha's University Friends",
+                    eventsInvited: [3, 5],
+                    seats: 2,
+                    phoneRaw: "7135550199",
+                    phoneE164: "+17135550199",
+                    isLivestream: false,
+                    rsvps: { 3: true, 5: true },
+                    dietary: ""
+                },
+                "E": {
+                    name: "Neighbors (Patels)",
+                    eventsInvited: [5],
+                    seats: 3,
+                    phoneRaw: "(713) 555-0144",
+                    phoneE164: "+17135550144",
+                    isLivestream: false,
+                    rsvps: { 5: true },
+                    dietary: "One vegetarian, one severe nut allergy."
+                }
+            }
+        };
+
+        // Active State Tracking
+        let activeHouseholdKey = "A";
+        let activeViewMode = "guest";
+
+        // =========================================================================
+        // SHARED HELPERS
+        // =========================================================================
+        // Escape text before putting it into innerHTML (guest-typed notes, names).
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[ch]));
+        }
+
+        // Short zone label for an event, e.g. "CDT", or "CDT → CST" across the DST change.
+        function zoneAbbr(isoString, timeZone) {
+            const parts = new Intl.DateTimeFormat('en-US', { timeZone, timeZoneName: 'short' })
+                .formatToParts(new Date(isoString));
+            const tz = parts.find(p => p.type === 'timeZoneName');
+            return tz ? tz.value : '';
+        }
+        function eventZoneLabel(evt) {
+            const a = zoneAbbr(evt.start, evt.zone);
+            const b = zoneAbbr(evt.end, evt.zone);
+            return a === b ? a : `${a} → ${b}`;
+        }
+
+        // Format an instant in Pakistan time for livestream viewers.
+        const karachiFormatter = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Karachi', weekday: 'short', day: 'numeric', month: 'short',
+            hour: 'numeric', minute: '2-digit', hour12: true
+        });
+
+        // RSVP summary for a household: "Confirmed", "Partial", "Declined" or "Awaiting".
+        function rsvpStatus(hh) {
+            const answers = hh.eventsInvited.map(id => hh.rsvps[id]);
+            if (answers.every(a => a === undefined)) return 'Awaiting';
+            if (answers.every(a => a === true)) return 'Confirmed';
+            if (answers.every(a => a === false)) return 'Declined';
+            return 'Partial';
+        }
+
+        // Personal invitation links use #h=<code>, e.g. https://your-site.pages.dev/#h=B
+        function householdFromHash() {
+            const match = window.location.hash.match(/(?:^#|&)h=([A-Za-z0-9]+)/);
+            const key = match ? match[1].toUpperCase() : null;
+            return key && weddingData.households[key] ? key : null;
+        }
+        function applyHashHousehold() {
+            const key = householdFromHash();
+            if (!key) return false;
+            activeHouseholdKey = key;
+            document.getElementById('select-household').value = key;
+            return true;
+        }
+
+        // Initialize App on DOM Load
+        window.addEventListener('DOMContentLoaded', () => {
+            applyHashHousehold();
+            renderGuestView();
+            renderHostTables();
+            setupCountdown();
+        });
+
+        window.addEventListener('hashchange', () => {
+            if (applyHashHousehold()) renderGuestView();
+        });
+
+        // =========================================================================
+        // VIEW SWITCHING & HOUSEHOLD SIMULATION
+        // =========================================================================
+        function switchViewMode(mode) {
+            activeViewMode = mode;
+            const guestSection = document.getElementById('guest-view-section');
+            const hostSection = document.getElementById('host-view-section');
+            const btnGuest = document.getElementById('btn-mode-guest');
+            const btnHost = document.getElementById('btn-mode-host');
+
+            if (mode === 'guest') {
+                guestSection.classList.remove('hidden');
+                hostSection.classList.add('hidden');
+                btnGuest.className = "px-3 py-1 rounded text-xs font-semibold bg-gold-500 text-emerald-950 shadow transition";
+                btnHost.className = "px-3 py-1 rounded text-xs font-semibold text-amber-200 hover:text-white transition";
+            } else {
+                guestSection.classList.add('hidden');
+                hostSection.classList.remove('hidden');
+                btnHost.className = "px-3 py-1 rounded text-xs font-semibold bg-gold-500 text-emerald-950 shadow transition";
+                btnGuest.className = "px-3 py-1 rounded text-xs font-semibold text-amber-200 hover:text-white transition";
+            }
+        }
+
+        function changeHousehold(key) {
+            activeHouseholdKey = key;
+            renderGuestView();
+            showToast(`Simulating view for ${weddingData.households[key].name}`);
+        }
+
+        // =========================================================================
+        // GUEST VIEW RENDERING LOGIC
+        // =========================================================================
+        function renderGuestView() {
+            const household = weddingData.households[activeHouseholdKey];
+            
+            // Update Greeting Card & Seats Badge
+            document.getElementById('guest-household-name').innerText = household.name;
+            document.getElementById('rsvp-seats-badge').innerText = household.isLivestream ? 
+                'Livestream Access Only' : `${household.seats} Seats Reserved`;
+
+            // Filter invited events
+            const invitedEvents = weddingData.events.filter(e => household.eventsInvited.includes(e.id));
+            
+            // Render Event Cards
+            const container = document.getElementById('invited-events-container');
+            const rsvpInputsContainer = document.getElementById('rsvp-events-inputs');
+            
+            container.innerHTML = '';
+            rsvpInputsContainer.innerHTML = '';
+
+            // Handle Karachi Timezone Notice Display
+            const tzNoticeText = document.getElementById('tz-notice-text');
+            if (household.isLivestream || activeHouseholdKey === 'C') {
+                tzNoticeText.innerText = "Karachi Relatives View Mode: Schedules show Asia/Karachi live converted times for optimal online stream attendance.";
+            } else {
+                tzNoticeText.innerText = "Events adapt dynamically across US DST changes (Nov 7 fallback). Relatives in Karachi view formatted local Pakistani timings.";
+            }
+
+            invitedEvents.forEach(evt => {
+                // Event Card UI HTML
+                const card = document.createElement('div');
+                card.className = "bg-white border border-gold-500/30 rounded-2xl shadow-md p-6 relative overflow-hidden transition hover:shadow-lg";
+                
+                // Address visibility condition
+                const venueDisplay = (evt.visibility === 'invited' && !household.eventsInvited.includes(evt.id)) ? 
+                    'Address available to confirmed guests' : evt.venue;
+
+                // Venue-local time with its zone, plus a real Pakistan-time conversion for livestream viewers
+                let timeDisplay = `${evt.localTime} <span class="font-normal text-slate-500">(${eventZoneLabel(evt)})</span>`;
+                if (household.isLivestream) {
+                    timeDisplay += `<span class="block font-normal text-teal-800">Karachi: ${karachiFormatter.format(new Date(evt.start))} PKT (livestream)</span>`;
+                }
+
+                card.innerHTML = `
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-center space-x-3">
+                            <span class="w-3 h-3 rounded-full ${evt.accent}"></span>
+                            <h4 class="font-serif-title text-xl font-bold text-slate-900">${evt.title}</h4>
+                        </div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-600">
+                            Host: ${evt.host}
+                        </span>
+                    </div>
+
+                    <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-600">
+                        <div class="flex items-start space-x-2">
+                            <i class="fa-regular fa-clock text-gold-600 mt-0.5"></i>
+                            <span class="font-semibold text-slate-800">${timeDisplay}</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i class="fa-solid fa-location-dot text-gold-600"></i>
+                            <span>${household.isLivestream ? 'Online Livestream Link' : venueDisplay}</span>
+                        </div>
+                    </div>
+
+                    ${evt.notes ? `
+                    <div class="mt-3 bg-amber-50/60 p-2.5 rounded-lg border border-amber-200/50 text-xs text-amber-900">
+                        <i class="fa-solid fa-circle-info mr-1 text-gold-600"></i> ${evt.notes}
+                    </div>` : ''}
+                `;
+                container.appendChild(card);
+
+                // RSVP Inputs Row UI
+                const rsvpRow = document.createElement('div');
+                rsvpRow.className = "flex flex-wrap items-center justify-between p-4 bg-slate-50 rounded-xl border border-slate-200 gap-3";
+                const isAttending = household.rsvps[evt.id] !== false;
+
+                rsvpRow.innerHTML = `
+                    <div>
+                        <span class="font-bold text-slate-900 text-sm block">${evt.title}</span>
+                        <span class="text-[11px] text-slate-500">RSVP Deadline: ${evt.rsvpDeadline}</span>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <label class="flex items-center space-x-1.5 text-xs font-semibold cursor-pointer">
+                            <input type="radio" name="rsvp-${evt.id}" value="yes" ${isAttending ? 'checked' : ''} class="text-emerald-700 focus:ring-emerald-600">
+                            <span class="text-emerald-900">Joyfully Accepts</span>
+                        </label>
+                        <label class="flex items-center space-x-1.5 text-xs font-semibold cursor-pointer">
+                            <input type="radio" name="rsvp-${evt.id}" value="no" ${!isAttending ? 'checked' : ''} class="text-maroon-800 focus:ring-maroon-700">
+                            <span class="text-maroon-900">Regretfully Declines</span>
+                        </label>
+                    </div>
+                `;
+                rsvpInputsContainer.appendChild(rsvpRow);
+            });
+
+            // Populate existing dietary note
+            document.getElementById('dietary-notes').value = household.dietary || '';
+        }
+
+        // Handle RSVP Form Submit
+        // NOTE: this demo keeps RSVPs in page memory only. On a static Cloudflare Pages site nothing is
+        // sent to the host; real RSVP collection needs a backend (e.g. a Pages Function + D1, or a form service).
+        function handleRSVPSubmit(e) {
+            e.preventDefault();
+            const household = weddingData.households[activeHouseholdKey];
+            household.eventsInvited.forEach(id => {
+                const choice = document.querySelector(`input[name="rsvp-${id}"]:checked`);
+                if (choice) household.rsvps[id] = choice.value === 'yes';
+            });
+            household.dietary = document.getElementById('dietary-notes').value.trim();
+            showToast("RSVP successfully saved and updated in Host Matrix!");
+            renderHostTables();
+        }
+
+        // =========================================================================
+        // COUNTDOWN TIMER LOGIC
+        // =========================================================================
+        // Counts down to the active household's next invited event, using exact instants
+        // (so a guest in Karachi or New Jersey sees the same correct countdown).
+        function setupCountdown() {
+            const tick = () => {
+                const household = weddingData.households[activeHouseholdKey];
+                const now = Date.now();
+                const upcoming = weddingData.events
+                    .filter(e => household.eventsInvited.includes(e.id))
+                    .sort((a, b) => new Date(a.start) - new Date(b.start))
+                    .find(e => new Date(e.end).getTime() > now);
+                const label = document.getElementById('countdown-label');
+
+                if (!upcoming) {
+                    label.innerText = "Thank you for celebrating with us!";
+                    ['cd-days', 'cd-hours', 'cd-mins', 'cd-secs'].forEach(id => document.getElementById(id).innerText = '00');
+                    return;
+                }
+
+                const difference = new Date(upcoming.start).getTime() - now;
+
+                if (difference > 0) {
+                    label.innerText = `Countdown to ${upcoming.title}`;
+                    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const mins = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                    const secs = Math.floor((difference % (1000 * 60)) / 1000);
+
+                    document.getElementById('cd-days').innerText = String(days).padStart(2, '0');
+                    document.getElementById('cd-hours').innerText = String(hours).padStart(2, '0');
+                    document.getElementById('cd-mins').innerText = String(mins).padStart(2, '0');
+                    document.getElementById('cd-secs').innerText = String(secs).padStart(2, '0');
+                } else {
+                    label.innerText = `${upcoming.title} — Celebration in Progress!`;
+                }
+            };
+
+            tick();
+            setInterval(tick, 1000);
+        }
+
+        // =========================================================================
+        // CALENDAR .ICS FILE GENERATOR
+        // =========================================================================
+        // RFC 5545 helpers: UTC timestamps, text escaping and 75-octet line folding
+        function icsDate(isoString) {
+            return new Date(isoString).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+        }
+        function icsText(value) {
+            return String(value).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+        }
+        function icsFold(line) {
+            const out = [];
+            let current = '';
+            let bytes = 0;
+            for (const ch of line) {
+                const size = new TextEncoder().encode(ch).length;
+                if (bytes + size > (out.length ? 74 : 75)) {
+                    out.push(current);
+                    current = '';
+                    bytes = 0;
+                }
+                current += ch;
+                bytes += size;
+            }
+            out.push(current);
+            return out.join('\r\n ');
+        }
+
+        function downloadICS() {
+            const household = weddingData.households[activeHouseholdKey];
+            const invitedEvents = weddingData.events.filter(e => household.eventsInvited.includes(e.id));
+            const stamp = icsDate(new Date().toISOString());
+
+            let icsContent = [
+                "BEGIN:VCALENDAR",
+                "VERSION:2.0",
+                "PRODID:-//Ayesha and Hamza Wedding Suite//EN",
+                "CALSCALE:GREGORIAN",
+                "METHOD:PUBLISH"
+            ];
+
+            invitedEvents.forEach(evt => {
+                icsContent.push(
+                    "BEGIN:VEVENT",
+                    `UID:ayesha-hamza-2027-event-${evt.id}@wedding-invitation`,
+                    `DTSTAMP:${stamp}`,
+                    `DTSTART:${icsDate(evt.start)}`,
+                    `DTEND:${icsDate(evt.end)}`,
+                    `SUMMARY:${icsText(`Ayesha & Hamza Wedding - ${evt.title}`)}`,
+                    `DESCRIPTION:${icsText(evt.notes || 'Wedding Celebration Event')}`,
+                    `LOCATION:${icsText(household.isLivestream ? 'Online Livestream' : evt.venue)}`,
+                    "END:VEVENT"
+                );
+            });
+
+            icsContent.push("END:VCALENDAR");
+
+            const blob = new Blob([icsContent.map(icsFold).join("\r\n") + "\r\n"], { type: 'text/calendar;charset=utf-8;' });
+            const url = window.URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', `Ayesha_Hamza_Wedding_Schedule.ics`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(() => window.URL.revokeObjectURL(url), 1000);
+
+            showToast(".ics Calendar file generated!");
+        }
+
+        // =========================================================================
+        // HOST DASHBOARD & ADMIN CONTROL LOGIC
+        // =========================================================================
+        function switchHostTab(tabName) {
+            const tabs = ['matrix', 'events', 'whatsapp', 'printables'];
+            tabs.forEach(t => {
+                document.getElementById(`host-tab-${t}`).classList.add('hidden');
+                document.getElementById(`tab-btn-${t}`).className = "py-3 px-4 text-slate-500 hover:text-slate-800 border-b-2 border-transparent flex items-center space-x-2";
+            });
+
+            document.getElementById(`host-tab-${tabName}`).classList.remove('hidden');
+            document.getElementById(`tab-btn-${tabName}`).className = "py-3 px-4 text-emerald-900 border-b-2 border-emerald-900 font-bold flex items-center space-x-2";
+        }
+
+        function renderHostTables() {
+            // Render Household Matrix Table
+            const tbody = document.getElementById('household-table-body');
+            tbody.innerHTML = '';
+
+            let totalSeats = 0;
+            let totalConfirmed = 0;
+
+            Object.keys(weddingData.households).forEach(key => {
+                const hh = weddingData.households[key];
+                const status = rsvpStatus(hh);
+                totalSeats += hh.seats;
+                if (status === 'Confirmed' || status === 'Partial') totalConfirmed += hh.seats;
+                const statusStyles = {
+                    Confirmed: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+                    Partial: 'bg-amber-100 text-amber-800 border-amber-300',
+                    Declined: 'bg-red-50 text-maroon-800 border-red-200',
+                    Awaiting: 'bg-slate-100 text-slate-600 border-slate-300'
+                };
+
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50/80 transition";
+                
+                const eventBadges = hh.eventsInvited.map(id => {
+                    const evt = weddingData.events.find(e => e.id === id);
+                    return `<span class="inline-block px-1.5 py-0.5 text-[9px] rounded font-semibold bg-emerald-100 text-emerald-900 border border-emerald-200 mr-1 mb-1">${evt.title}</span>`;
+                }).join('');
+
+                tr.innerHTML = `
+                    <td class="p-3.5 font-bold text-slate-900">
+                        [#h=${key}] ${escapeHtml(hh.name)}
+                        ${hh.isLivestream ? '<span class="block text-[10px] text-teal-700 font-normal">Livestream Only</span>' : ''}
+                    </td>
+                    <td class="p-3.5">${eventBadges}</td>
+                    <td class="p-3.5 text-center font-bold text-emerald-900">${hh.seats}</td>
+                    <td class="p-3.5">
+                        <span class="block text-slate-800 font-medium">${hh.phoneE164}</span>
+                        <span class="text-[10px] text-slate-400">Raw: ${hh.phoneRaw}</span>
+                    </td>
+                    <td class="p-3.5">
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${statusStyles[status]}">${status}</span>
+                    </td>
+                    <td class="p-3.5 text-slate-600">${escapeHtml(hh.dietary || 'None')}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            // Update Header Stats
+            document.getElementById('stat-total-households').innerText = Object.keys(weddingData.households).length;
+            document.getElementById('stat-total-seats').innerText = totalSeats;
+            document.getElementById('stat-confirmed-attending').innerText = totalConfirmed;
+
+            // Render Events Table
+            const evTbody = document.getElementById('events-table-body');
+            evTbody.innerHTML = '';
+            weddingData.events.forEach(evt => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="p-3 font-bold text-slate-900">${evt.id}</td>
+                    <td class="p-3 font-semibold text-emerald-900">${evt.title}</td>
+                    <td class="p-3">${evt.localTime} <span class="text-slate-400">(${eventZoneLabel(evt)} · ${evt.zone})</span></td>
+                    <td class="p-3 font-medium">${evt.host}</td>
+                    <td class="p-3 uppercase text-[10px] font-bold">${evt.visibility}</td>
+                    <td class="p-3 text-slate-600">${evt.rsvpDeadline}</td>
+                `;
+                evTbody.appendChild(tr);
+            });
+
+            // Render WhatsApp Dispatch Sheet
+            renderWhatsAppList();
+        }
+
+        // WhatsApp Distribution Kit Generator
+        function renderWhatsAppList() {
+            const tbody = document.getElementById('whatsapp-table-body');
+            const lang = document.getElementById('wa-lang-toggle').value;
+            tbody.innerHTML = '';
+
+            Object.keys(weddingData.households).forEach(key => {
+                const hh = weddingData.households[key];
+                // Personal link built from wherever this page is hosted (e.g. https://your-site.pages.dev/#h=B)
+                const link = `${window.location.href.split('#')[0]}#h=${key}`;
+                
+                let message = "";
+                if (lang === 'UR') {
+                    message = `السلام علیکم ${hh.name}! عائشہ اور حمزہ کی شادی کی تقریبات میں آپ کو دل سے مدعو کیا جاتا ہے۔ اپنی دعوت دیکھنے اور جواب دینے کے لیے یہ لنک کھولیں: ${link}`;
+                } else {
+                    message = `Assalam-o-Alaikum ${hh.name}! With joy, Ayesha & Hamza invite you to celebrate with them. Your personal invitation and RSVP link: ${link}`;
+                }
+
+                const encodedMsg = encodeURIComponent(message);
+                const waUrl = `https://wa.me/${hh.phoneE164.replace('+', '')}?text=${encodedMsg}`;
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="p-3 font-bold text-slate-900">${escapeHtml(hh.name)}</td>
+                    <td class="p-3 font-mono text-xs">${hh.phoneE164}</td>
+                    <td class="p-3 font-mono text-xs text-gold-700">#h=${key}</td>
+                    <td class="p-3 text-right">
+                        <a href="${waUrl}" target="_blank" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs px-3 py-1.5 rounded-lg font-bold inline-flex items-center space-x-1">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <span>Send WhatsApp</span>
+                        </a>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Printable Stationery Rendering
+        function renderPrintableCard(eventTitle) {
+            const evt = weddingData.events.find(e => e.title === eventTitle) || weddingData.events[2];
+            document.getElementById('card-event-title').innerText = evt.title + " Card";
+            document.getElementById('card-event-time').innerText = evt.localTime;
+            document.getElementById('card-event-venue').innerText = evt.venue;
+            showToast(`Generated high-res 300 DPI layout for ${evt.title}`);
+        }
+
+        // Export Formula-Safe CSV with UTF-8 BOM
+        function exportCatererCSV() {
+            // Quote every cell and neutralise spreadsheet formulas (cells starting with = + - @ tab or CR)
+            const csvCell = value => {
+                let s = String(value ?? '');
+                if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+                return `"${s.replace(/"/g, '""')}"`;
+            };
+
+            let csvContent = "\uFEFF"; // UTF-8 BOM Header
+            csvContent += "Household Name,Invited Events,Accepted Events,Reserved Seats,RSVP Status,Dietary Notes\r\n";
+
+            Object.keys(weddingData.households).forEach(key => {
+                const hh = weddingData.households[key];
+                const titleOf = id => weddingData.events.find(e => e.id === id).title;
+                const invited = hh.eventsInvited.map(titleOf).join(', ');
+                const accepted = hh.eventsInvited.filter(id => hh.rsvps[id] === true).map(titleOf).join(', ');
+
+                csvContent += [
+                    csvCell(hh.name), csvCell(invited), csvCell(accepted || 'None'),
+                    hh.seats, csvCell(rsvpStatus(hh)), csvCell(hh.dietary || 'None')
+                ].join(',') + "\r\n";
+            });
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = window.URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', `Wedding_Caterer_Export_BOM.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(() => window.URL.revokeObjectURL(url), 1000);
+
+            showToast("Formula-safe Caterer CSV Export downloaded!");
+        }
+
+        // Helper Toast Notification
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').innerText = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

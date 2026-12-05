@@ -1,0 +1,16 @@
+# Cloudflare Pages custom headers — https://developers.cloudflare.com/pages/configuration/headers/
+# Applies to every page and file on the site.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+# Keep preview deployments (e.g. abc123.your-project.pages.dev) out of search results.
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+# Images and other assets: cache for a day. Filenames are not fingerprinted,
+# so if you replace an image, give it a new filename (e.g. mehndi-v2.jpg) to bust caches.
+/assets/*
+  Cache-Control: public, max-age=86400
