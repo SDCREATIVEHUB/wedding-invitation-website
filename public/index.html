@@ -57,6 +57,8 @@
         /* Comfortable tap targets on phones */
         .tap { min-height: 44px; }
         details > summary::-webkit-details-marker { display: none; }
+        /* Nothing flashes before the script has decided which page to show */
+        body:not(.ready) main { visibility: hidden; }
 
         /* ---------- Printable card output ----------
            The card artwork stays clean. Trim size, bleed and crop marks are produced only
@@ -82,8 +84,8 @@
 
     <!-- =========================================================================
          WEDDING DATA — everything on the invitation comes from here.
-         Edit it with the built-in editor ("Edit Invitation"), then use
-         "Publish: download website file", which writes your changes into this block.
+         Edit it with the built-in editor (open this site's address with #admin at the end),
+         then use "Save & Publish", which writes your changes into this block.
          ========================================================================= -->
     <script type="application/json" id="wedding-data">
 {
@@ -94,7 +96,9 @@
     "groomUr": "حمزہ قریشی",
     "brideParents": "Mr. & Mrs. Tariq Siddiqui",
     "groomParents": "Mr. & Mrs. Imran Qureshi",
-    "locationLine": "Texas & New Jersey"
+    "locationLine": "Texas & New Jersey",
+    "rsvpWhatsApp": "+1 732 555 0142",
+    "rsvpContactName": "Farzana Qureshi"
   },
   "events": [
     {
@@ -105,7 +109,11 @@
       "zone": "America/Chicago",
       "city": "Houston, TX",
       "host": "Siddiqui family",
-      "venue": "Siddiqui Residence (private home, address shared on WhatsApp)",
+      "venue": "Siddiqui Residence",
+      "address": "",
+      "privateAddress": true,
+      "dressCode": "Casual and comfy",
+      "livestreamUrl": "",
       "notes": "Dholak, songs and plenty of chai. Kids welcome!",
       "rsvpDeadline": "2027-10-15",
       "accent": "bg-amber-500"
@@ -118,8 +126,12 @@
       "zone": "America/Chicago",
       "city": "Houston, TX",
       "host": "Siddiqui family",
-      "venue": "Siddiqui Residence (private home, address shared on WhatsApp)",
-      "notes": "Wear something yellow if you can! For the ladies and close family.",
+      "venue": "Siddiqui Residence",
+      "address": "",
+      "privateAddress": true,
+      "dressCode": "Something yellow, if you can",
+      "livestreamUrl": "",
+      "notes": "For the ladies and close family.",
       "rsvpDeadline": "2027-10-15",
       "accent": "bg-yellow-500"
     },
@@ -131,7 +143,11 @@
       "zone": "America/Chicago",
       "city": "Stafford, TX",
       "host": "Siddiqui family",
-      "venue": "Stafford Banquet Hall, Stafford TX",
+      "venue": "Stafford Banquet Hall",
+      "address": "",
+      "privateAddress": false,
+      "dressCode": "Bright colours",
+      "livestreamUrl": "",
       "notes": "Dance the night away! US clocks go back one hour overnight, and the times shown already include this.",
       "rsvpDeadline": "2027-10-15",
       "accent": "bg-emerald-700"
@@ -144,8 +160,12 @@
       "zone": "America/Chicago",
       "city": "Houston, TX",
       "host": "Both families",
-      "venue": "Houston Masjid Central, Houston TX",
-      "notes": "Modest dress please; separate seating for men and women. Can't make it? Join the livestream.",
+      "venue": "Houston Masjid Central",
+      "address": "",
+      "privateAddress": false,
+      "dressCode": "Modest dress; head coverings for ladies",
+      "livestreamUrl": "",
+      "notes": "Separate seating for men and women. Family abroad can join the livestream.",
       "rsvpDeadline": "2027-10-15",
       "accent": "bg-teal-800"
     },
@@ -157,7 +177,11 @@
       "zone": "America/Chicago",
       "city": "Houston, TX",
       "host": "Siddiqui family",
-      "venue": "Marriott Marquis Hotel Ballroom, Houston TX",
+      "venue": "Marriott Marquis Hotel Ballroom",
+      "address": "",
+      "privateAddress": false,
+      "dressCode": "Formal / traditional",
+      "livestreamUrl": "",
       "notes": "Children aged 10 and over are welcome.",
       "rsvpDeadline": "2027-10-15",
       "accent": "bg-maroon-800"
@@ -170,8 +194,12 @@
       "zone": "America/New_York",
       "city": "Edison, NJ",
       "host": "Qureshi family",
-      "venue": "Edison Palace Hall, Edison NJ",
-      "notes": "Questions? Call Farzana Qureshi on +1 732 555 0142. Hotel discount code QURESHI27 (book by 12 Oct).",
+      "venue": "Edison Palace Hall",
+      "address": "",
+      "privateAddress": false,
+      "dressCode": "Formal",
+      "livestreamUrl": "",
+      "notes": "Hotel discount code QURESHI27 (book by 12 Oct). Questions? Message Farzana Qureshi on +1 732 555 0142.",
       "rsvpDeadline": "2027-10-25",
       "accent": "bg-gold-600"
     }
@@ -181,17 +209,21 @@
       "name": "Nasreen Khala's Family",
       "eventsInvited": [1, 2, 3, 4, 5, 6],
       "seats": 4,
+      "seatsByEvent": { "2": 2 },
       "phone": "0300-1234567",
       "isLivestream": false,
-      "rsvps": { "1": 4, "2": 3, "3": 4, "4": 4, "5": 4, "6": 4 },
+      "timeZone": "",
+      "rsvps": { "1": 4, "2": 2, "3": 4, "4": 4, "5": 4, "6": 4 },
       "note": "Bringing the kids, no allergies."
     },
     "B": {
       "name": "Hamza's Office Friends",
       "eventsInvited": [6],
       "seats": 2,
+      "seatsByEvent": {},
       "phone": "(713) 555-0101",
       "isLivestream": false,
+      "timeZone": "",
       "rsvps": { "6": 2 },
       "note": ""
     },
@@ -199,8 +231,10 @@
       "name": "Karachi Relatives",
       "eventsInvited": [4, 6],
       "seats": 0,
+      "seatsByEvent": {},
       "phone": "+92 300 9876543",
       "isLivestream": true,
+      "timeZone": "Asia/Karachi",
       "rsvps": { "4": true, "6": true },
       "note": "Watching from Karachi. Mubarak ho!"
     },
@@ -208,17 +242,21 @@
       "name": "Ayesha's University Friends",
       "eventsInvited": [3, 5],
       "seats": 2,
+      "seatsByEvent": {},
       "phone": "7135550199",
       "isLivestream": false,
+      "timeZone": "",
       "rsvps": {},
       "note": ""
     },
     "E": {
-      "name": "The Patel Family (Neighbours)",
+      "name": "Patel Family",
       "eventsInvited": [5],
       "seats": 3,
+      "seatsByEvent": {},
       "phone": "(713) 555-0144",
       "isLivestream": false,
+      "timeZone": "",
       "rsvps": { "5": 3 },
       "note": "One of us is vegetarian, and one has a severe nut allergy."
     }
@@ -226,8 +264,14 @@
 }
     </script>
 
-    <!-- HOST TOOLBAR (hidden for guests who open a personal #h= link) -->
-    <header id="host-toolbar" class="no-print bg-emerald-900 text-amber-100 shadow-md border-b border-gold-500/30 sm:sticky top-0 z-50">
+    <noscript>
+        <div class="max-w-xl mx-auto m-6 p-5 bg-white border border-gold-500/50 rounded-2xl text-center text-sm text-slate-700">
+            This invitation needs JavaScript to show your events. Please open the link in Chrome, Safari or your phone's normal browser.
+        </div>
+    </noscript>
+
+    <!-- HOST TOOLBAR: only exists on the host address (#admin). Removed for guests. -->
+    <header id="host-toolbar" class="no-print hidden bg-emerald-900 text-amber-100 shadow-md border-b border-gold-500/30 sm:sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2 flex flex-wrap gap-2 justify-between items-center text-xs md:text-sm">
             <div class="flex items-center gap-2">
                 <span class="bg-gold-600 text-emerald-950 px-2 py-0.5 rounded font-bold uppercase tracking-wider text-[10px]">Invitation Builder</span>
@@ -235,17 +279,15 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-                <!-- Mode Switcher -->
                 <div class="bg-emerald-950 p-1 rounded-lg flex border border-emerald-700/50" role="group" aria-label="Choose what you want to do">
-                    <button id="btn-mode-guest" type="button" onclick="switchViewMode('guest')" aria-pressed="true">
-                        <i class="fa-solid fa-eye mr-1"></i> Guest Preview
-                    </button>
-                    <button id="btn-mode-host" type="button" onclick="switchViewMode('host')" aria-pressed="false">
+                    <button id="btn-mode-host" type="button" onclick="switchViewMode('host')" aria-pressed="true">
                         <i class="fa-solid fa-pen-to-square mr-1"></i> Edit Invitation
+                    </button>
+                    <button id="btn-mode-guest" type="button" onclick="switchViewMode('guest')" aria-pressed="false">
+                        <i class="fa-solid fa-eye mr-1"></i> Guest Preview
                     </button>
                 </div>
 
-                <!-- Which guest to preview -->
                 <div id="household-selector-container" class="flex items-center gap-1">
                     <label for="select-household" class="text-xs text-amber-200/80">Preview as:</label>
                     <select id="select-household" onchange="changeHousehold(this.value)" class="max-w-[13rem] bg-emerald-950 text-gold-400 border border-gold-500/40 rounded px-2 py-1.5 text-xs font-medium focus:ring-1 focus:ring-gold-400 focus:outline-none"></select>
@@ -261,13 +303,14 @@
     <!-- MAIN APP WRAPPER -->
     <main class="flex-grow">
 
-        <!-- Preview reminder (only in the builder, never for real guests) -->
+        <!-- Preview reminder (host address only, never for real guests) -->
         <div id="preview-tip" class="no-print hidden max-w-4xl mx-auto px-4 pt-5">
             <div class="bg-amber-50 border border-gold-400/60 rounded-2xl p-3 sm:p-4 flex items-start gap-3 text-xs sm:text-sm text-amber-900">
                 <i class="fa-solid fa-eye text-gold-600 mt-0.5"></i>
                 <p class="flex-1">
-                    <strong>Guest Preview:</strong> this is exactly what <strong id="preview-tip-name">your guest</strong> sees when they open their personal link.
-                    To change names, dates, venues or your guest list, tap
+                    <strong>Guest Preview:</strong> this is what <strong id="preview-tip-name">your guest</strong> sees when they open their personal link
+                    <span id="preview-tip-draft" class="hidden">(including changes you haven't published yet)</span>.
+                    Pick another family under <strong>Preview as</strong>, or go back to
                     <button type="button" onclick="switchViewMode('host')" class="underline font-semibold text-emerald-900">Edit Invitation</button>.
                 </p>
             </div>
@@ -295,7 +338,7 @@
 
                 <!-- Personal greeting -->
                 <div class="relative mb-6 space-y-1">
-                    <p id="guest-greeting" class="font-serif-title italic text-xl md:text-2xl text-emerald-900">Dear Nasreen Khala's Family,</p>
+                    <p id="guest-greeting" class="font-serif-title italic text-xl md:text-2xl text-emerald-900">Dear family &amp; friends,</p>
                     <p class="text-sm text-slate-600">with great joy, our families invite you to celebrate the wedding of</p>
                 </div>
 
@@ -307,30 +350,30 @@
 
                 <!-- Parents Lines -->
                 <div class="relative grid grid-cols-1 md:grid-cols-2 gap-2 text-xs md:text-sm text-slate-600 max-w-lg mx-auto pt-4 border-t border-slate-100">
-                    <div>
+                    <div id="hero-bride-parents-wrap">
                         <p class="font-medium text-slate-800">Daughter of</p>
                         <p id="hero-bride-parents"></p>
                     </div>
-                    <div>
+                    <div id="hero-groom-parents-wrap">
                         <p class="font-medium text-slate-800">Son of</p>
                         <p id="hero-groom-parents"></p>
                     </div>
                 </div>
 
                 <!-- Date & City Summary -->
-                <div class="relative mt-8 pt-6 border-t border-gold-500/30 flex flex-wrap justify-center gap-6 text-sm">
-                    <div class="flex items-center space-x-2 text-emerald-900">
+                <div class="relative mt-8 pt-6 border-t border-gold-500/30 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm">
+                    <div class="flex items-center gap-2 text-emerald-900">
                         <i class="fa-regular fa-calendar-check text-gold-600 text-lg"></i>
                         <span id="hero-date-range" class="font-semibold"></span>
                     </div>
-                    <div class="flex items-center space-x-2 text-emerald-900">
+                    <div class="flex items-center gap-2 text-emerald-900">
                         <i class="fa-solid fa-location-dot text-gold-600 text-lg"></i>
                         <span id="hero-location" class="font-semibold"></span>
                     </div>
                 </div>
 
                 <!-- Next Event Countdown -->
-                <div class="relative mt-8 bg-emerald-950 text-amber-100 p-4 rounded-2xl shadow-inner max-w-md mx-auto">
+                <div id="countdown-box" class="relative mt-8 bg-emerald-950 text-amber-100 p-4 rounded-2xl shadow-inner max-w-md mx-auto">
                     <p class="text-xs uppercase tracking-wider text-gold-400 font-semibold mb-2" id="countdown-label">Countdown to your first event</p>
                     <div id="countdown-timer" class="grid grid-cols-4 gap-2 text-center">
                         <div class="bg-emerald-900/80 p-2 rounded-lg border border-emerald-700/50">
@@ -353,15 +396,23 @@
                 </div>
             </div>
 
-            <!-- YOUR INVITATION AT A GLANCE (events vs seats, made unmistakable) -->
+            <!-- LANDING: shown when someone opens the site without a personal link (or with a broken one) -->
+            <div id="landing-card" class="hidden bg-white border-2 border-gold-500/50 rounded-3xl p-6 sm:p-8 text-center shadow-xl space-y-3">
+                <span class="mx-auto w-12 h-12 rounded-full bg-amber-50 border border-gold-400/60 text-gold-700 flex items-center justify-center text-xl"><i class="fa-solid fa-envelope-open-text"></i></span>
+                <h3 id="landing-title" class="font-serif-title text-2xl font-bold text-emerald-950">Your personal invitation</h3>
+                <p id="landing-text" class="text-sm text-slate-600 max-w-md mx-auto">To see your events and RSVP, please open the personal link the family sent you on WhatsApp.</p>
+                <div id="landing-contact" class="pt-1"></div>
+            </div>
+
+            <!-- YOUR INVITATION AT A GLANCE -->
             <div id="invite-summary" class="grid gap-3 sm:grid-cols-3"></div>
 
             <!-- INVITED EVENTS LISTING -->
-            <div class="space-y-5">
+            <div id="events-block" class="space-y-5">
                 <div class="flex flex-wrap justify-between items-end gap-3 border-b border-gold-500/30 pb-3">
                     <div>
                         <h3 class="font-serif-title text-2xl font-bold text-emerald-950">Your Events</h3>
-                        <p id="tz-note" class="text-xs text-slate-500 mt-1">All times are local to each venue.</p>
+                        <p id="tz-note" class="text-xs text-slate-600 mt-1">All times are local to each venue.</p>
                     </div>
                     <button type="button" id="btn-add-all-calendar" onclick="downloadICS()" class="tap w-full sm:w-auto bg-emerald-800 hover:bg-emerald-900 text-amber-100 text-sm px-4 rounded-xl font-semibold shadow transition inline-flex items-center justify-center gap-2">
                         <i class="fa-regular fa-calendar-plus text-gold-400"></i>
@@ -373,36 +424,64 @@
                 <div id="invited-events-container" class="space-y-5"></div>
             </div>
 
-            <!-- RSVP SUBMISSION SECTION -->
-            <div id="rsvp-section" class="bg-white border-2 border-gold-500/50 rounded-3xl p-5 sm:p-6 md:p-8 shadow-xl space-y-6">
+            <!-- RSVP SECTION -->
+            <div id="rsvp-section" class="bg-white border-2 border-gold-500/50 rounded-3xl p-5 sm:p-6 md:p-8 shadow-xl space-y-6 scroll-mt-4">
                 <div class="border-b border-slate-100 pb-4">
                     <div class="flex justify-between items-center flex-wrap gap-2">
                         <h3 class="font-serif-title text-2xl font-bold text-emerald-950">RSVP</h3>
-                        <span id="rsvp-seats-badge" class="bg-emerald-100 text-emerald-900 text-xs font-bold px-3 py-1 rounded-full border border-emerald-300">
-                            4 seats at each event
-                        </span>
+                        <span id="rsvp-seats-badge" class="bg-emerald-100 text-emerald-900 text-xs font-bold px-3 py-1 rounded-full border border-emerald-300"></span>
                     </div>
                     <p id="rsvp-intro" class="text-sm text-slate-600 mt-2">Let us know who's coming. One answer per event, please.</p>
                 </div>
 
+                <!-- Step 1: choose answers -->
                 <form id="rsvp-form" onsubmit="handleRSVPSubmit(event)" class="space-y-6">
                     <div id="rsvp-events-inputs" class="space-y-4"></div>
 
-                    <!-- A warm note for the family -->
                     <div class="bg-amber-50/70 p-4 rounded-xl border border-gold-400/40 space-y-2">
-                        <label for="guest-note" class="block text-sm font-bold text-emerald-950">A note for the family <span aria-hidden="true">💛</span></label>
-                        <p class="text-xs text-slate-600">Any food preferences or allergies? Need a seat near the front, or a little help getting around? Or just send your duas. We'd love to hear from you.</p>
-                        <textarea id="guest-note" rows="3" placeholder="e.g. One of us is vegetarian, and Nani would love a chair close to the stage." class="w-full text-sm p-3 rounded-lg border border-slate-300 bg-white focus:ring-2 focus:ring-gold-500 focus:outline-none"></textarea>
+                        <label for="guest-note" class="block text-sm font-bold text-emerald-950">A note for the family <span aria-hidden="true">💛</span> <span class="font-normal text-slate-500">(optional)</span></label>
+                        <p class="text-xs text-slate-600">Any food preferences or allergies? Need a seat near the front, or a little help getting around? Or just send your duas.</p>
+                        <textarea id="guest-note" rows="3" maxlength="500" placeholder="e.g. One of us is vegetarian, and Nani would love a chair close to the stage." class="w-full text-sm p-3 rounded-lg border border-slate-300 bg-white focus:ring-2 focus:ring-gold-500 focus:outline-none"></textarea>
                     </div>
 
-                    <!-- Submit Button -->
-                    <div class="pt-1">
-                        <button type="submit" class="tap w-full bg-gold-600 hover:bg-gold-700 text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg hover:shadow-xl transition flex justify-center items-center space-x-2 text-sm md:text-base">
-                            <i class="fa-solid fa-paper-plane"></i>
-                            <span>Send my RSVP</span>
+                    <div class="pt-1 space-y-2">
+                        <button type="submit" class="tap w-full bg-gold-600 hover:bg-gold-700 text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg hover:shadow-xl transition flex justify-center items-center gap-2 text-sm md:text-base">
+                            <i class="fa-solid fa-list-check"></i>
+                            <span>Review my RSVP</span>
                         </button>
+                        <p class="text-[11px] text-center text-slate-500">Next, you'll check your answers and send them to the family on WhatsApp with one tap.</p>
                     </div>
                 </form>
+
+                <!-- Step 2: confirm & send on WhatsApp -->
+                <div id="rsvp-confirm" class="hidden space-y-5" tabindex="-1" aria-live="polite">
+                    <div class="text-center space-y-1">
+                        <span class="mx-auto w-12 h-12 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xl"><i class="fa-solid fa-clipboard-check"></i></span>
+                        <h4 id="rsvp-confirm-title" class="font-serif-title text-xl font-bold text-emerald-950">Almost done! Please check your answers</h4>
+                        <p id="rsvp-confirm-sub" class="text-sm text-slate-600"></p>
+                    </div>
+
+                    <ul id="rsvp-confirm-list" class="divide-y divide-slate-100 border border-slate-200 rounded-xl bg-slate-50/60"></ul>
+                    <div id="rsvp-confirm-note"></div>
+
+                    <div class="space-y-2">
+                        <a id="btn-rsvp-whatsapp" target="_blank" rel="noopener noreferrer" class="tap w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg transition flex justify-center items-center gap-2 text-sm md:text-base">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Send RSVP via WhatsApp</span>
+                        </a>
+                        <p id="rsvp-wa-help" class="text-xs text-center text-slate-600"></p>
+                        <p id="rsvp-sent-status" class="hidden text-xs text-center font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg p-2"></p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="copyRsvpMessage()" class="tap rounded-xl border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-semibold hover:bg-slate-50 inline-flex items-center justify-center gap-2">
+                            <i class="fa-regular fa-copy"></i> Copy my RSVP
+                        </button>
+                        <button type="button" onclick="editRsvp()" class="tap rounded-xl border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-semibold hover:bg-slate-50 inline-flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-pen"></i> Change my answers
+                        </button>
+                    </div>
+                </div>
             </div>
 
             <!-- Footer -->
@@ -414,26 +493,27 @@
         </section>
 
         <!-- ========================================================================= -->
-        <!-- VIEW 2: HOST EDITOR (buyer / couple)                                      -->
+        <!-- VIEW 2: HOST EDITOR (only on the #admin address; removed for guests)      -->
         <!-- ========================================================================= -->
         <section id="host-view-section" class="no-print max-w-7xl mx-auto px-4 py-8 space-y-6 hidden">
 
             <!-- Editor Header -->
             <div class="bg-emerald-900 text-white rounded-3xl p-6 md:p-8 shadow-xl flex flex-wrap justify-between items-center gap-4">
-                <div>
-                    <span class="bg-gold-500/20 text-gold-300 px-3 py-1 rounded-full text-xs font-bold uppercase border border-gold-500/30"><i class="fa-solid fa-lock mr-1"></i>Host Editor · only you see this</span>
+                <div class="min-w-0">
+                    <span class="bg-gold-500/20 text-gold-300 px-3 py-1 rounded-full text-xs font-bold uppercase border border-gold-500/30"><i class="fa-solid fa-lock mr-1"></i>Host Editor</span>
                     <h2 class="text-2xl md:text-3xl font-bold font-serif-title mt-3">Edit Your Invitation</h2>
                     <p id="draft-status" class="text-xs text-emerald-200 mt-1"></p>
+                    <p class="text-[11px] text-emerald-200/80 mt-2">
+                        Bookmark this editor: <code id="admin-address" class="text-gold-300 break-all"></code>
+                        <button type="button" onclick="copyText(adminLink(), 'Editor address copied')" class="ml-1 underline font-semibold text-amber-100">Copy</button>
+                    </p>
                 </div>
                 <div class="flex flex-wrap gap-2">
                     <button type="button" onclick="switchViewMode('guest')" class="tap px-4 rounded-xl border border-gold-500/40 text-amber-100 hover:bg-emerald-800 text-sm font-semibold inline-flex items-center gap-2">
                         <i class="fa-solid fa-eye text-gold-400"></i> Preview as a guest
                     </button>
-                    <button type="button" onclick="downloadSiteFile()" class="tap px-4 rounded-xl bg-gold-600 hover:bg-gold-700 text-white text-sm font-bold shadow inline-flex items-center gap-2">
-                        <i class="fa-solid fa-cloud-arrow-up"></i> Publish: download website file
-                    </button>
-                    <button type="button" id="btn-discard" onclick="discardDraft()" class="tap px-4 rounded-xl text-emerald-200 hover:text-white text-xs font-semibold underline hidden">
-                        Undo all my changes
+                    <button type="button" onclick="switchHostTab('publish', true)" class="tap px-4 rounded-xl bg-gold-600 hover:bg-gold-700 text-white text-sm font-bold shadow inline-flex items-center gap-2">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> Save &amp; Publish
                     </button>
                 </div>
             </div>
@@ -453,18 +533,18 @@
                 <ol class="px-5 md:px-6 pb-6 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
                     <li><button type="button" onclick="switchHostTab('details', true)" class="w-full h-full text-left p-4 rounded-2xl border border-slate-200 hover:border-gold-500 hover:bg-amber-50/50 transition">
                         <span class="text-xs font-bold text-gold-700 uppercase">Step 1</span>
-                        <span class="block font-bold text-slate-900 mt-1">Add your names &amp; families</span>
-                        <span class="block text-xs text-slate-600 mt-1">Type the bride's and groom's names (in English and Urdu), parents' names and where the celebrations are.</span>
+                        <span class="block font-bold text-slate-900 mt-1">Add your names &amp; RSVP number</span>
+                        <span class="block text-xs text-slate-600 mt-1">Type the bride's and groom's names (English and Urdu), parents' names, and the WhatsApp number where guests should send their RSVP.</span>
                     </button></li>
                     <li><button type="button" onclick="switchHostTab('events', true)" class="w-full h-full text-left p-4 rounded-2xl border border-slate-200 hover:border-gold-500 hover:bg-amber-50/50 transition">
                         <span class="text-xs font-bold text-gold-700 uppercase">Step 2</span>
                         <span class="block font-bold text-slate-900 mt-1">Set up your events</span>
-                        <span class="block text-xs text-slate-600 mt-1">Add each event's date, start and end time, venue and a short note for guests. Remove any you don't need.</span>
+                        <span class="block text-xs text-slate-600 mt-1">Each event's date, start and end time, venue, dress code and a short note. Mark private homes so the address stays hidden.</span>
                     </button></li>
                     <li><button type="button" onclick="switchHostTab('guests', true)" class="w-full h-full text-left p-4 rounded-2xl border border-slate-200 hover:border-gold-500 hover:bg-amber-50/50 transition">
                         <span class="text-xs font-bold text-gold-700 uppercase">Step 3</span>
-                        <span class="block font-bold text-slate-900 mt-1">Add your guest list</span>
-                        <span class="block text-xs text-slate-600 mt-1">Add each family, their WhatsApp number, how many seats they get at each event, and which events they're invited to.</span>
+                        <span class="block font-bold text-slate-900 mt-1">Guest list &amp; RSVPs</span>
+                        <span class="block text-xs text-slate-600 mt-1">Add each family, their WhatsApp number, their events and seats. When RSVPs arrive on WhatsApp, paste them here to keep count.</span>
                     </button></li>
                     <li><button type="button" onclick="switchHostTab('whatsapp', true)" class="w-full h-full text-left p-4 rounded-2xl border border-slate-200 hover:border-gold-500 hover:bg-amber-50/50 transition">
                         <span class="text-xs font-bold text-gold-700 uppercase">Step 4</span>
@@ -476,56 +556,72 @@
                         <span class="block font-bold text-slate-900 mt-1">Print invitation cards</span>
                         <span class="block text-xs text-slate-600 mt-1">Pick an event and tap <strong>Print / Save as PDF</strong> for a 5×7 card, ready for any print shop.</span>
                     </button></li>
-                    <li><button type="button" onclick="downloadSiteFile()" class="w-full h-full text-left p-4 rounded-2xl border-2 border-gold-500/60 bg-amber-50/60 hover:bg-amber-50 transition">
+                    <li><button type="button" onclick="switchHostTab('publish', true)" class="w-full h-full text-left p-4 rounded-2xl border-2 border-gold-500/60 bg-amber-50/60 hover:bg-amber-50 transition">
                         <span class="text-xs font-bold text-gold-700 uppercase">Step 6 · important</span>
-                        <span class="block font-bold text-slate-900 mt-1">Publish your changes</span>
-                        <span class="block text-xs text-slate-600 mt-1">Your edits save on <strong>this device only</strong>. Tap here to download your website file, then send it to your designer (or upload it to your site) so guests see the updates.</span>
+                        <span class="block font-bold text-slate-900 mt-1">Save &amp; publish</span>
+                        <span class="block text-xs text-slate-600 mt-1">Your edits are saved in <strong>this browser only</strong>. Download a backup, then put your changes on your website so guests see them.</span>
                     </button></li>
                 </ol>
-                <p class="px-5 md:px-6 pb-6 -mt-2 text-xs text-slate-500">
-                    <i class="fa-solid fa-circle-info text-gold-600 mr-1"></i>
-                    Good to know: in this version, RSVPs that guests send are <strong>not delivered to you automatically</strong>. Ask your designer about RSVP collection, or ask guests to also reply on WhatsApp.
-                </p>
+                <div class="mx-5 md:mx-6 mb-6 -mt-1 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 space-y-1">
+                    <p class="font-bold"><i class="fa-brands fa-whatsapp mr-1 text-emerald-700"></i>How RSVPs reach you</p>
+                    <p>Guests pick their answers on their invitation and tap <strong>Send RSVP via WhatsApp</strong>. WhatsApp opens with their answers already written, addressed to the number you add in Step 1. They just press send.</p>
+                    <p>When a reply arrives, copy the whole message and paste it into <strong>Step 3 → Paste an RSVP from WhatsApp</strong>. Your guest list and headcounts update, ready to download for your caterer.</p>
+                </div>
             </details>
 
             <!-- Editor tabs -->
-            <div class="flex border-b border-slate-200 overflow-x-auto gap-1 text-xs font-bold" role="tablist">
-                <button type="button" onclick="switchHostTab('details')" id="tab-btn-details"><i class="fa-solid fa-heart"></i><span>1. Couple &amp; Family</span></button>
-                <button type="button" onclick="switchHostTab('events')" id="tab-btn-events"><i class="fa-solid fa-calendar-days"></i><span>2. Events</span></button>
-                <button type="button" onclick="switchHostTab('guests')" id="tab-btn-guests"><i class="fa-solid fa-users"></i><span>3. Guest List &amp; RSVPs</span></button>
-                <button type="button" onclick="switchHostTab('whatsapp')" id="tab-btn-whatsapp"><i class="fa-brands fa-whatsapp"></i><span>4. Send on WhatsApp</span></button>
-                <button type="button" onclick="switchHostTab('printables')" id="tab-btn-printables"><i class="fa-solid fa-print"></i><span>5. Printable Cards</span></button>
+            <div class="flex border-b border-slate-200 overflow-x-auto gap-1 text-xs font-bold" role="tablist" aria-label="Editor sections">
+                <button type="button" role="tab" onclick="switchHostTab('details')" id="tab-btn-details"><i class="fa-solid fa-heart"></i><span>1. Couple &amp; RSVP</span></button>
+                <button type="button" role="tab" onclick="switchHostTab('events')" id="tab-btn-events"><i class="fa-solid fa-calendar-days"></i><span>2. Events</span></button>
+                <button type="button" role="tab" onclick="switchHostTab('guests')" id="tab-btn-guests"><i class="fa-solid fa-users"></i><span>3. Guest List &amp; RSVPs</span></button>
+                <button type="button" role="tab" onclick="switchHostTab('whatsapp')" id="tab-btn-whatsapp"><i class="fa-brands fa-whatsapp"></i><span>4. Send on WhatsApp</span></button>
+                <button type="button" role="tab" onclick="switchHostTab('printables')" id="tab-btn-printables"><i class="fa-solid fa-print"></i><span>5. Printable Cards</span></button>
+                <button type="button" role="tab" onclick="switchHostTab('publish')" id="tab-btn-publish"><i class="fa-solid fa-cloud-arrow-up"></i><span>6. Save &amp; Publish</span></button>
             </div>
 
-            <!-- TAB 1: COUPLE & FAMILY -->
+            <!-- TAB 1: COUPLE & RSVP -->
             <div id="host-tab-details" class="space-y-6">
                 <div class="bg-white p-5 md:p-6 rounded-2xl border border-slate-200 shadow-sm">
                     <h4 class="font-bold text-slate-900 text-base">Couple &amp; family details</h4>
                     <p class="text-xs text-slate-500 mb-5">Changes appear on the invitation straight away. Tap <strong>Guest Preview</strong> at the top to see them.</p>
                     <div id="couple-editor" class="grid gap-4 sm:grid-cols-2">
                         <label class="block text-xs font-bold text-slate-700">Bride's name (English)
-                            <input data-couple="brideEn" type="text" autocomplete="off" class="w-full mt-1 p-2.5 text-sm font-normal rounded-lg border border-slate-300 focus:ring-2 focus:ring-gold-500 focus:outline-none">
+                            <input data-couple="brideEn" type="text" maxlength="80" autocomplete="off" class="w-full mt-1 p-2.5 text-sm font-normal rounded-lg border border-slate-300 focus:ring-2 focus:ring-gold-500 focus:outline-none">
                         </label>
                         <label class="block text-xs font-bold text-slate-700">Groom's name (English)
-                            <input data-couple="groomEn" type="text" autocomplete="off" class="w-full mt-1 p-2.5 text-sm font-normal rounded-lg border border-slate-300 focus:ring-2 focus:ring-gold-500 focus:outline-none">
+                            <input data-couple="groomEn" type="text" maxlength="80" autocomplete="off" class="w-full mt-1 p-2.5 text-sm font-normal rounded-lg border border-slate-300 focus:ring-2 focus:ring-gold-500 focus:outline-none">
                         </label>
                         <label class="block text-xs font-bold text-slate-700">Bride's name (Urdu, optional)
-                            <input data-couple="brideUr" type="text" lang="ur" dir="rtl" autocomplete="off" class="w-full mt-1 p-2.5 text-base font-normal font-urdu rounded-lg border border-slate-300 focus:ring-2 focus:ring-gold-500 focus:outline-none">
+                            <input data-couple="brideUr" type="text" maxlength="80" lang="ur" dir="rtl" autocomplete="off" class="w-full mt-1 p-2.5 text-base font-normal font-urdu rounded-lg border border-slate-300 focus:ring-2 focus:ring-gold-500 focus:outline-none">
                         </label>
                         <label class="block text-xs font-bold text-slate-700">Groom's name (Urdu, optional)
-                            <input data-couple="groomUr" type="text" lang="ur" dir="rtl" autocomplete="off" class="w-full mt-1 p-2.5 text-base font-normal font-urdu rounded-lg border border-slate-300 focus:ring-2 focus:ring-gold-500 focus:outline-none">
+                            <input data-couple="groomUr" type="text" maxlength="80" lang="ur" dir="rtl" autocomplete="off" class="w-full mt-1 p-2.5 text-base font-normal font-urdu rounded-lg border border-slate-300 focus:ring-2 focus:ring-gold-500 focus:outline-none">
                         </label>
                         <label class="block text-xs font-bold text-slate-700">Bride's parents (shown after “Daughter of”)
-                            <input data-couple="brideParents" type="text" autocomplete="off" class="w-full mt-1 p-2.5 text-sm font-normal rounded-lg border border-slate-300 focus:ring-2 focus:ring-gold-500 focus:outline-none">
+                            <input data-couple="brideParents" type="text" maxlength="120" autocomplete="off" class="w-full mt-1 p-2.5 text-sm font-normal rounded-lg border border-slate-300 focus:ring-2 focus:ring-gold-500 focus:outline-none">
                         </label>
                         <label class="block text-xs font-bold text-slate-700">Groom's parents (shown after “Son of”)
-                            <input data-couple="groomParents" type="text" autocomplete="off" class="w-full mt-1 p-2.5 text-sm font-normal rounded-lg border border-slate-300 focus:ring-2 focus:ring-gold-500 focus:outline-none">
+                            <input data-couple="groomParents" type="text" maxlength="120" autocomplete="off" class="w-full mt-1 p-2.5 text-sm font-normal rounded-lg border border-slate-300 focus:ring-2 focus:ring-gold-500 focus:outline-none">
                         </label>
                         <label class="block text-xs font-bold text-slate-700 sm:col-span-2">Where the celebrations are (e.g. “Lahore &amp; Islamabad”)
-                            <input data-couple="locationLine" type="text" autocomplete="off" class="w-full mt-1 p-2.5 text-sm font-normal rounded-lg border border-slate-300 focus:ring-2 focus:ring-gold-500 focus:outline-none">
+                            <input data-couple="locationLine" type="text" maxlength="120" autocomplete="off" class="w-full mt-1 p-2.5 text-sm font-normal rounded-lg border border-slate-300 focus:ring-2 focus:ring-gold-500 focus:outline-none">
                         </label>
                     </div>
                     <p class="text-xs text-slate-500 mt-4"><i class="fa-regular fa-calendar text-gold-600 mr-1"></i>The date range at the top of the invitation is worked out automatically from your events.</p>
+                </div>
+
+                <div class="bg-white p-5 md:p-6 rounded-2xl border-2 border-emerald-200 shadow-sm">
+                    <h4 class="font-bold text-slate-900 text-base"><i class="fa-brands fa-whatsapp text-emerald-700 mr-1"></i>Where guests send their RSVP</h4>
+                    <p class="text-xs text-slate-500 mb-5">When a guest taps <strong>Send RSVP via WhatsApp</strong>, their answers go to this number. Use a number that's on WhatsApp and that someone checks every day.</p>
+                    <div id="rsvp-contact-editor" class="grid gap-4 sm:grid-cols-2">
+                        <label class="block text-xs font-bold text-slate-700">Name guests will see (e.g. “Farzana Khala”)
+                            <input data-couple="rsvpContactName" type="text" maxlength="80" autocomplete="off" class="w-full mt-1 p-2.5 text-sm font-normal rounded-lg border border-slate-300 focus:ring-2 focus:ring-gold-500 focus:outline-none">
+                        </label>
+                        <label class="block text-xs font-bold text-slate-700">RSVP WhatsApp number (with country code)
+                            <input data-couple="rsvpWhatsApp" type="tel" maxlength="40" autocomplete="off" placeholder="e.g. +1 713 555 0101 or 0300 1234567" class="w-full mt-1 p-2.5 text-sm font-normal rounded-lg border border-slate-300 focus:ring-2 focus:ring-gold-500 focus:outline-none">
+                            <span id="rsvp-phone-hint" class="block mt-1 font-normal text-[11px]"></span>
+                        </label>
+                    </div>
                 </div>
             </div>
 
@@ -547,23 +643,63 @@
             <div id="host-tab-guests" class="space-y-6 hidden">
                 <div id="guest-stats" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
 
+                <!-- Paste an RSVP from WhatsApp -->
+                <div class="bg-white p-5 md:p-6 rounded-2xl border-2 border-emerald-200 shadow-sm space-y-3">
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-base"><i class="fa-brands fa-whatsapp text-emerald-700 mr-1"></i>Paste an RSVP from WhatsApp</h4>
+                        <p class="text-xs text-slate-500">In WhatsApp, press and hold the guest's RSVP message, tap <strong>Copy</strong>, then paste it below. You can paste several at once.</p>
+                    </div>
+                    <textarea id="rsvp-import-text" rows="4" class="w-full text-sm p-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-gold-500 focus:outline-none" placeholder="Assalam-o-Alaikum! Here is our RSVP…&#10;…&#10;[RSVP A | 1:4 2:2 3:4]"></textarea>
+                    <div class="flex flex-wrap gap-2 items-center">
+                        <button type="button" onclick="importRsvpText()" class="tap px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold inline-flex items-center gap-2"><i class="fa-solid fa-file-import"></i> Update my guest list</button>
+                        <span class="text-[11px] text-slate-500">Only the answers in the message change. Nothing is sent anywhere.</span>
+                    </div>
+                    <div id="rsvp-import-result" aria-live="polite"></div>
+                </div>
+
+                <!-- Event totals -->
                 <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
                     <div class="px-5 md:px-6 py-4 border-b border-slate-100 flex justify-between items-center flex-wrap gap-2">
                         <div>
-                            <h4 class="font-bold text-slate-900">Who's coming</h4>
-                            <p class="text-xs text-slate-500">Numbers show how many people from each family are coming to each event.</p>
+                            <h4 class="font-bold text-slate-900">Headcount by event</h4>
+                            <p class="text-xs text-slate-500">People coming, based on the replies you've received.</p>
                         </div>
-                        <button type="button" onclick="exportCatererCSV()" class="tap px-4 rounded-xl bg-gold-600 hover:bg-gold-700 text-white text-xs font-bold inline-flex items-center gap-2">
-                            <i class="fa-solid fa-file-csv"></i> Download headcount for caterer (CSV)
-                        </button>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="copyHeadcountSummary()" class="tap px-4 rounded-xl border border-slate-300 bg-white text-slate-800 text-xs font-bold inline-flex items-center gap-2 hover:bg-slate-50">
+                                <i class="fa-regular fa-copy"></i> Copy summary
+                            </button>
+                            <button type="button" onclick="exportCatererCSV()" class="tap px-4 rounded-xl bg-gold-600 hover:bg-gold-700 text-white text-xs font-bold inline-flex items-center gap-2">
+                                <i class="fa-solid fa-file-csv"></i> Download headcount for caterer (CSV)
+                            </button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs border-collapse">
+                            <thead class="bg-slate-50 text-slate-700 uppercase font-semibold border-b border-slate-200">
+                                <tr>
+                                    <th class="p-3">Event</th>
+                                    <th class="p-3 text-center">Seats reserved</th>
+                                    <th class="p-3 text-center">Coming</th>
+                                    <th class="p-3 text-center">Can't come</th>
+                                    <th class="p-3 text-center">No reply yet</th>
+                                </tr>
+                            </thead>
+                            <tbody id="event-totals-body" class="divide-y divide-slate-100 text-slate-700"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+                    <div class="px-5 md:px-6 py-4 border-b border-slate-100">
+                        <h4 class="font-bold text-slate-900">Who's coming</h4>
+                        <p class="text-xs text-slate-500">Each badge shows how many people from that family are coming to that event, out of their seats.</p>
                     </div>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-xs border-collapse">
                             <thead class="bg-slate-50 text-slate-700 uppercase font-semibold border-b border-slate-200">
                                 <tr>
                                     <th class="p-3.5">Family / Group</th>
-                                    <th class="p-3.5">Invited to (people coming)</th>
-                                    <th class="p-3.5 text-center">Seats at each event</th>
+                                    <th class="p-3.5">Invited to (coming / seats)</th>
                                     <th class="p-3.5">WhatsApp</th>
                                     <th class="p-3.5">RSVP</th>
                                     <th class="p-3.5">Note from them</th>
@@ -578,7 +714,7 @@
                     <div class="flex flex-wrap justify-between items-start gap-3">
                         <div>
                             <h4 class="font-bold text-slate-900 text-base">Edit your guest list</h4>
-                            <p class="text-xs text-slate-500">One card per family or group. “Seats” means how many people from that family can come <strong>to each event</strong> they're invited to.</p>
+                            <p class="text-xs text-slate-500">One card per family or group. Tick their events, set seats (people from that family) per event, and record replies you get by phone.</p>
                         </div>
                         <button type="button" onclick="addHousehold()" class="tap px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold inline-flex items-center gap-2"><i class="fa-solid fa-user-plus"></i> Add a family / group</button>
                     </div>
@@ -588,6 +724,10 @@
 
             <!-- TAB 4: WHATSAPP -->
             <div id="host-tab-whatsapp" class="space-y-6 hidden">
+                <div id="wa-unpublished" class="hidden bg-amber-50 border border-gold-400/60 rounded-2xl p-4 text-xs text-amber-900 flex items-start gap-3">
+                    <i class="fa-solid fa-triangle-exclamation text-gold-600 mt-0.5"></i>
+                    <p>You have changes guests can't see yet. <button type="button" onclick="switchHostTab('publish', true)" class="underline font-bold">Publish them (Step 6)</button> before sending links, so every family sees the latest details.</p>
+                </div>
                 <div class="bg-white p-5 md:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
                     <div class="border-b border-slate-100 pb-3">
                         <h4 class="font-bold text-slate-900 text-base">Send personal invitations on WhatsApp</h4>
@@ -623,7 +763,7 @@
                 <div class="bg-white p-5 md:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6">
                     <div>
                         <h4 class="font-bold text-slate-900 text-base">Printable invitation cards</h4>
-                        <p class="text-xs text-slate-500">Choose an event, then tap <strong>Print / Save as PDF</strong>.</p>
+                        <p class="text-xs text-slate-500">Choose an event, then tap <strong>Print / Save as PDF</strong>. Private-home addresses are never printed.</p>
                     </div>
 
                     <div id="card-event-buttons" class="flex gap-2 flex-wrap"></div>
@@ -654,6 +794,7 @@
                                         <p id="card-event-day" class="text-sm font-semibold text-slate-800">Saturday 6 November 2027</p>
                                         <p id="card-event-time" class="text-xs text-slate-600">7:00 PM</p>
                                         <p id="card-event-venue" class="text-[11px] text-slate-500 px-2">Stafford Banquet Hall, Stafford TX</p>
+                                        <p id="card-event-dress" class="text-[10px] italic text-gold-700 px-2"></p>
                                     </div>
                                     <p class="text-gold-600 tracking-[0.5em] text-xs" aria-hidden="true">✦ ✦ ✦</p>
                                 </div>
@@ -672,14 +813,98 @@
                 </div>
             </div>
 
+            <!-- TAB 6: SAVE & PUBLISH -->
+            <div id="host-tab-publish" class="space-y-6 hidden">
+                <div id="publish-status"></div>
+
+                <!-- Put changes live -->
+                <div class="bg-white p-5 md:p-6 rounded-2xl border-2 border-gold-500/60 shadow-sm space-y-5">
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-lg">Put your changes on your website</h4>
+                        <p class="text-xs text-slate-500">Guests only see changes once your website has the new file. It takes about 2 minutes.</p>
+                    </div>
+                    <ol class="space-y-5">
+                        <li class="flex gap-3">
+                            <span class="shrink-0 w-7 h-7 rounded-full bg-gold-500 text-white text-sm font-bold flex items-center justify-center">1</span>
+                            <div class="space-y-2 flex-1">
+                                <p class="font-bold text-slate-900 text-sm">Download your website file</p>
+                                <button type="button" onclick="downloadSiteFile()" class="tap w-full sm:w-auto px-5 rounded-xl bg-gold-600 hover:bg-gold-700 text-white text-sm font-bold shadow inline-flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-download"></i> Download my website file
+                                </button>
+                                <p class="text-xs text-slate-600">You'll get a file called <strong>index.html</strong>. It's your whole invitation with all your changes inside. Don't rename it.</p>
+                                <p id="publish-download-status" class="hidden text-xs font-semibold text-emerald-800"></p>
+                            </div>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="shrink-0 w-7 h-7 rounded-full bg-gold-500 text-white text-sm font-bold flex items-center justify-center">2</span>
+                            <div class="space-y-3 flex-1">
+                                <p class="font-bold text-slate-900 text-sm">Put the file online. Choose the one that fits you:</p>
+                                <div class="grid gap-3 md:grid-cols-2">
+                                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 text-xs text-slate-700 space-y-2">
+                                        <p class="font-bold text-slate-900"><i class="fa-regular fa-envelope text-gold-600 mr-1"></i>Someone set up the website for you</p>
+                                        <p>Send them the <strong>index.html</strong> file (for example in Etsy Messages or by email) and ask them to update your invitation. That's all you need to do.</p>
+                                    </div>
+                                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/60 text-xs text-slate-700 space-y-2">
+                                        <p class="font-bold text-slate-900"><i class="fa-brands fa-github text-slate-700 mr-1"></i>You look after it yourself on GitHub</p>
+                                        <ol class="list-decimal ml-4 space-y-1">
+                                            <li>Go to github.com and open your invitation project.</li>
+                                            <li>Open the <strong>public</strong> folder.</li>
+                                            <li>Tap <strong>Add file → Upload files</strong> and choose the <strong>index.html</strong> you just downloaded.</li>
+                                            <li>Tap the green <strong>Commit changes</strong> button.</li>
+                                        </ol>
+                                        <p>Your website updates by itself in about 2 minutes.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="shrink-0 w-7 h-7 rounded-full bg-gold-500 text-white text-sm font-bold flex items-center justify-center">3</span>
+                            <div class="space-y-1 flex-1">
+                                <p class="font-bold text-slate-900 text-sm">Check it</p>
+                                <p class="text-xs text-slate-600">Wait 2 minutes, then open one family's personal link (Step 4 → <strong>Copy link</strong>) and pull down to refresh. You should see your changes. If not, wait a minute and refresh again.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- Backup -->
+                <div class="bg-white p-5 md:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-base"><i class="fa-solid fa-life-ring text-gold-600 mr-1"></i>Keep a backup of your work</h4>
+                        <p class="text-xs text-slate-600 mt-1">Your changes save automatically, but only in <strong>this browser on this device</strong>. A backup file lets you carry on from another phone or computer, or get your work back if this browser is cleared.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="downloadBackup()" class="tap px-4 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold inline-flex items-center gap-2">
+                            <i class="fa-solid fa-floppy-disk"></i> Download backup file
+                        </button>
+                        <label class="tap px-4 rounded-xl border border-slate-300 bg-white text-slate-800 text-xs font-bold inline-flex items-center gap-2 hover:bg-slate-50 cursor-pointer focus-within:ring-2 focus-within:ring-gold-500">
+                            <i class="fa-solid fa-folder-open"></i> Open a backup file
+                            <input id="backup-file-input" type="file" accept=".json,application/json" class="sr-only" onchange="restoreBackup(this)">
+                        </label>
+                    </div>
+                    <p class="text-[11px] text-slate-500">The backup includes your guest list and phone numbers, so keep it private (for example in your own email or Google Drive).</p>
+                </div>
+
+                <!-- Start over -->
+                <div class="bg-white p-5 md:p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-sm">Start again from your website</h4>
+                        <p class="text-xs text-slate-500">Throws away the changes saved in this browser and goes back to what's on your website now.</p>
+                    </div>
+                    <button type="button" onclick="discardDraft()" class="js-discard tap px-4 rounded-xl border border-red-200 text-maroon-800 bg-red-50 hover:bg-red-100 text-xs font-bold">
+                        Undo all my changes
+                    </button>
+                </div>
+            </div>
+
         </section>
 
     </main>
 
     <!-- UI NOTIFICATION TOAST CONTAINER -->
-    <div id="toast" role="status" aria-live="polite" class="no-print fixed bottom-5 left-4 right-4 sm:left-auto sm:right-5 bg-emerald-900 text-amber-100 px-5 py-3 rounded-2xl shadow-2xl text-xs font-semibold border border-gold-500/40 transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center space-x-2 pointer-events-none">
+    <div id="toast" role="status" aria-live="polite" class="no-print fixed bottom-5 left-4 right-4 sm:left-auto sm:right-5 bg-emerald-900 text-amber-100 px-5 py-3 rounded-2xl shadow-2xl text-xs font-semibold border border-gold-500/40 transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2 pointer-events-none">
         <i class="fa-solid fa-circle-check text-gold-400 text-base"></i>
-        <span id="toast-message">Notification message</span>
+        <span id="toast-message"></span>
     </div>
 
     <!-- PRINT SHEET: used only when printing a card (5 x 7 in trim + 0.125 in bleed + crop marks) -->
@@ -699,57 +924,205 @@
     <!-- JAVASCRIPT LOGIC SUITE -->
     <script>
         // =========================================================================
-        // DATA LOADING
+        // CONSTANTS
         // =========================================================================
-        // The published data is the JSON block at the top of <body>. In the builder (no #h= link),
-        // unpublished edits are kept in this browser's localStorage as a draft.
-        // Guests opening a personal link always see the published data only.
-        const PUBLISHED_DATA = JSON.parse(document.getElementById('wedding-data').textContent);
-        const DRAFT_KEY = 'wedding-invitation-draft-v1';
-
-        function readHashCode() {
-            const match = window.location.hash.match(/(?:^#|&)h=([A-Za-z0-9]+)/);
-            return match ? match[1].toUpperCase() : null;
-        }
-
-        const hashCodeAtLoad = readHashCode();
-        const isGuestLink = !!(hashCodeAtLoad && PUBLISHED_DATA.households[hashCodeAtLoad]);
-
-        let weddingData = structuredClone(PUBLISHED_DATA);
-        let hasDraft = false;
-        if (!isGuestLink) {
-            try {
-                const draft = JSON.parse(localStorage.getItem(DRAFT_KEY));
-                if (draft && draft.couple && Array.isArray(draft.events) && draft.households) {
-                    weddingData = draft;
-                    hasDraft = true;
-                }
-            } catch (e) { /* no usable draft */ }
-        }
-
-        let activeHouseholdKey = isGuestLink ? hashCodeAtLoad
-            : (hashCodeAtLoad && weddingData.households[hashCodeAtLoad] ? hashCodeAtLoad : (Object.keys(weddingData.households)[0] || null));
-        let activeViewMode = 'guest';
-        let activeHostTab = 'details';
-        let activeCardEventId = weddingData.events[0] ? weddingData.events[0].id : null;
-
+        const DRAFT_KEY = 'wedding-invitation-draft-v1';     // host's unpublished edits (host address only)
+        const RSVP_KEY_PREFIX = 'wedding-rsvp-v1-';          // a guest's own answers, on their own phone
+        const DEFAULT_ZONE = 'America/Chicago';
+        const LIMITS = { events: 30, households: 1000, seats: 50 };
+        const COUPLE_FIELDS = {
+            brideEn: 80, groomEn: 80, brideUr: 80, groomUr: 80, brideParents: 120, groomParents: 120,
+            locationLine: 120, rsvpWhatsApp: 40, rsvpContactName: 80
+        };
+        // [IANA zone, label in editor, short name for guests]
         const ZONES = [
-            ['America/Chicago', 'US Central (Texas, Chicago)'],
-            ['America/New_York', 'US Eastern (New Jersey, New York)'],
-            ['America/Denver', 'US Mountain (Denver)'],
-            ['America/Los_Angeles', 'US Pacific (California)'],
-            ['America/Toronto', 'Canada Eastern (Toronto)'],
-            ['Europe/London', 'UK (London)'],
-            ['Asia/Dubai', 'UAE (Dubai)'],
-            ['Asia/Karachi', 'Pakistan'],
-            ['Asia/Kolkata', 'India'],
-            ['Australia/Sydney', 'Australia (Sydney)']
+            ['America/Chicago', 'US Central (Texas, Chicago)', 'US Central'],
+            ['America/New_York', 'US Eastern (New Jersey, New York)', 'US Eastern'],
+            ['America/Denver', 'US Mountain (Denver)', 'US Mountain'],
+            ['America/Los_Angeles', 'US Pacific (California)', 'US Pacific'],
+            ['America/Toronto', 'Canada Eastern (Toronto)', 'Toronto'],
+            ['Europe/London', 'UK (London)', 'UK'],
+            ['Asia/Dubai', 'UAE (Dubai)', 'UAE'],
+            ['Asia/Riyadh', 'Saudi Arabia', 'Saudi'],
+            ['Asia/Karachi', 'Pakistan', 'Pakistan'],
+            ['Asia/Kolkata', 'India', 'India'],
+            ['Australia/Sydney', 'Australia (Sydney)', 'Sydney']
         ];
         const ACCENTS = [
             ['bg-gold-600', 'Gold'], ['bg-emerald-700', 'Emerald'], ['bg-maroon-800', 'Maroon'], ['bg-teal-800', 'Teal'],
             ['bg-amber-500', 'Amber'], ['bg-yellow-500', 'Yellow'], ['bg-rose-500', 'Rose'], ['bg-violet-600', 'Violet']
         ];
-        const VIEWER_ZONE = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        const ACCENT_SET = new Set(ACCENTS.map(a => a[0]));
+        const VIEWER_ZONE = (() => {
+            try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) { return 'UTC'; }
+        })();
+
+        // =========================================================================
+        // PAGE MODES
+        //   #admin (or #host / #edit)  -> host editor + guest preview (uses this browser's draft)
+        //   #h=CODE                    -> that family's invitation only (published data only)
+        //   no hash / unknown code     -> a short welcome card asking guests to use their personal link
+        // =========================================================================
+        function parseRoute() {
+            let raw = (window.location.hash || '').replace(/^#/, '');
+            try { raw = decodeURIComponent(raw); } catch (e) { /* keep as typed */ }
+            const isAdmin = /^(admin|host|edit)(?=$|[&/?])/i.test(raw);
+            const m = raw.match(/(?:^|[&?\/])h=([A-Za-z0-9]{1,12})(?=$|&)/);
+            const code = m ? m[1].toUpperCase() : null;
+            if (isAdmin) return { mode: 'admin', code };
+            if (code) return { mode: 'guest', code };
+            return { mode: 'landing', code: null, badLink: /(^|[&?])h=/i.test(raw) };
+        }
+
+        const ROUTE = parseRoute();
+        const PUBLISHED_DATA = loadPublishedData();
+        const PUBLISHED_JSON = JSON.stringify(PUBLISHED_DATA);
+
+        let PAGE = ROUTE.mode;                 // 'admin' | 'guest' | 'landing'
+        let linkNotFound = !!ROUTE.badLink;
+        if (PAGE === 'guest' && !PUBLISHED_DATA.households[ROUTE.code]) { PAGE = 'landing'; linkNotFound = true; }
+        const IS_ADMIN = PAGE === 'admin';
+
+        let weddingData = structuredClone(PUBLISHED_DATA);
+        let hasDraft = false;
+        if (IS_ADMIN) {
+            try {
+                const raw = localStorage.getItem(DRAFT_KEY);
+                if (raw) {
+                    const draft = sanitizeData(JSON.parse(raw));
+                    if (JSON.stringify(draft) === PUBLISHED_JSON) localStorage.removeItem(DRAFT_KEY);  // already published
+                    else { weddingData = draft; hasDraft = true; }
+                }
+            } catch (e) { /* no usable draft */ }
+        }
+
+        let activeHouseholdKey = PAGE === 'guest' ? ROUTE.code
+            : IS_ADMIN ? ((ROUTE.code && weddingData.households[ROUTE.code]) ? ROUTE.code : (Object.keys(weddingData.households)[0] || null))
+            : null;
+        let activeViewMode = IS_ADMIN ? 'host' : 'guest';
+        let activeHostTab = 'details';
+        let activeCardEventId = weddingData.events[0] ? weddingData.events[0].id : null;
+        let rsvpDraft = null;   // { answers: {id: value}, note, savedAt, sentAt } shown in the confirm panel
+
+        function loadPublishedData() {
+            try { return sanitizeData(JSON.parse(document.getElementById('wedding-data').textContent)); }
+            catch (e) { return sanitizeData({ couple: {}, events: [], households: {} }); }
+        }
+
+        // =========================================================================
+        // DATA CLEANING: used for the published data, drafts and backup files,
+        // so a typo or a broken file can never break the page or inject markup.
+        // =========================================================================
+        function cleanStr(v, max) {
+            if (typeof v === 'number' && Number.isFinite(v)) v = String(v);
+            if (typeof v !== 'string') return '';
+            return v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, max);
+        }
+        function clampInt(v, min, max, dflt) {
+            const n = parseInt(v, 10);
+            return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : dflt;
+        }
+        function isValidZone(z) {
+            if (typeof z !== 'string' || !z || z.length > 64) return false;
+            try { new Intl.DateTimeFormat('en-US', { timeZone: z }); return true; } catch (e) { return false; }
+        }
+        function normIso(value, ms) {
+            return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})$/.test(value)
+                ? value : new Date(ms).toISOString();
+        }
+        // Only http(s) links are ever turned into clickable links. "youtube.com/..." becomes "https://youtube.com/...".
+        function safeUrl(raw) {
+            let s = typeof raw === 'string' ? raw.trim() : '';
+            if (!s || s.length > 500 || /\s/.test(s)) return '';
+            if (!/^[a-z][a-z0-9+.-]*:/i.test(s)) {
+                if (!/^[\w-]+(\.[\w-]+)+([\/?#].*)?$/.test(s)) return '';
+                s = 'https://' + s;
+            }
+            try {
+                const u = new URL(s);
+                return (u.protocol === 'https:' || u.protocol === 'http:') && u.hostname.includes('.') ? u.href : '';
+            } catch (e) { return ''; }
+        }
+
+        function sanitizeData(raw) {
+            if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('Not wedding data');
+            const src = raw.couple && typeof raw.couple === 'object' ? raw.couple : {};
+            const couple = {};
+            for (const [k, max] of Object.entries(COUPLE_FIELDS)) couple[k] = cleanStr(src[k], max);
+
+            const events = [];
+            const ids = new Set();
+            (Array.isArray(raw.events) ? raw.events : []).forEach(e => {
+                if (events.length >= LIMITS.events || !e || typeof e !== 'object') return;
+                const startMs = Date.parse(e.start);
+                if (!Number.isFinite(startMs)) return;
+                let id = parseInt(e.id, 10);
+                if (!(id > 0 && id < 1e6) || ids.has(id)) { id = 1; while (ids.has(id)) id++; }
+                ids.add(id);
+                const endMs = Date.parse(e.end);
+                const isPrivate = e.privateAddress === true;
+                events.push({
+                    id,
+                    title: cleanStr(e.title, 60) || 'Event',
+                    start: normIso(e.start, startMs),
+                    end: Number.isFinite(endMs) ? normIso(e.end, endMs) : new Date(startMs + 3 * 3600000).toISOString(),
+                    zone: isValidZone(e.zone) ? e.zone : DEFAULT_ZONE,
+                    city: cleanStr(e.city, 60),
+                    host: cleanStr(e.host, 80),
+                    venue: cleanStr(e.venue, 120),
+                    address: isPrivate ? '' : cleanStr(e.address, 160),   // a private home's address is never stored
+                    privateAddress: isPrivate,
+                    dressCode: cleanStr(e.dressCode, 120),
+                    livestreamUrl: safeUrl(e.livestreamUrl) ? cleanStr(e.livestreamUrl, 500) : '',
+                    notes: cleanStr(e.notes, 600),
+                    rsvpDeadline: typeof e.rsvpDeadline === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(e.rsvpDeadline)
+                        && Number.isFinite(Date.parse(e.rsvpDeadline)) ? e.rsvpDeadline : '',
+                    accent: ACCENT_SET.has(e.accent) ? e.accent : 'bg-gold-600'
+                });
+            });
+
+            const households = {};
+            const srcH = raw.households && typeof raw.households === 'object' && !Array.isArray(raw.households) ? raw.households : {};
+            for (const [rawKey, h] of Object.entries(srcH)) {
+                if (Object.keys(households).length >= LIMITS.households || !h || typeof h !== 'object') continue;
+                const key = String(rawKey).toUpperCase();
+                if (!/^[A-Z0-9]{1,12}$/.test(key) || households[key]) continue;
+                const live = h.isLivestream === true;
+                const invited = [...new Set((Array.isArray(h.eventsInvited) ? h.eventsInvited : []).map(Number))].filter(id => ids.has(id));
+                const seats = live ? 0 : clampInt(h.seats, 1, LIMITS.seats, 2);
+                const seatsByEvent = {};
+                if (!live && h.seatsByEvent && typeof h.seatsByEvent === 'object') {
+                    invited.forEach(id => {
+                        if (h.seatsByEvent[id] === undefined) return;
+                        const n = clampInt(h.seatsByEvent[id], 1, LIMITS.seats, seats);
+                        if (n !== seats) seatsByEvent[id] = n;
+                    });
+                }
+                const rsvps = {};
+                const srcR = h.rsvps && typeof h.rsvps === 'object' ? h.rsvps : {};
+                invited.forEach(id => {
+                    const v = srcR[id];
+                    if (v === undefined || v === null || v === '') return;
+                    const max = seatsByEvent[id] ?? seats;
+                    if (live) rsvps[id] = v === true || v === 'y' || Number(v) > 0;
+                    else if (v === true) rsvps[id] = max;
+                    else if (v === false) rsvps[id] = 0;
+                    else { const n = parseInt(v, 10); if (Number.isFinite(n)) rsvps[id] = Math.min(Math.max(0, n), max); }
+                });
+                households[key] = {
+                    name: cleanStr(h.name, 120) || 'Guest family',
+                    eventsInvited: invited,
+                    seats,
+                    seatsByEvent,
+                    phone: cleanStr(h.phone, 40),
+                    isLivestream: live,
+                    timeZone: isValidZone(h.timeZone) ? h.timeZone : '',
+                    rsvps,
+                    note: cleanStr(h.note, 500)
+                };
+            }
+            return { couple, events, households };
+        }
 
         // =========================================================================
         // SHARED HELPERS
@@ -760,6 +1133,7 @@
             }[ch]));
         }
         const esc = escapeHtml;
+        const plural = (n, one, many) => `${n} ${n === 1 ? one : (many || one + 's')}`;
 
         function firstName(full) { return String(full || '').trim().split(/\s+/)[0] || ''; }
         function coupleShort() {
@@ -769,6 +1143,29 @@
         function eventsSorted() { return [...weddingData.events].sort((a, b) => new Date(a.start) - new Date(b.start)); }
         function eventById(id) { return weddingData.events.find(e => e.id === id); }
         function householdEvents(hh) { return eventsSorted().filter(e => hh.eventsInvited.includes(e.id)); }
+        function zoneShort(zone) {
+            const z = ZONES.find(x => x[0] === zone);
+            return z ? z[2] : String(zone).split('/').pop().replace(/_/g, ' ');
+        }
+
+        // --- Seats ---------------------------------------------------------------
+        // seats = default per event; seatsByEvent = exceptions (e.g. Mayun is ladies only)
+        function seatsFor(hh, id) {
+            if (hh.isLivestream) return 0;
+            const v = hh.seatsByEvent ? hh.seatsByEvent[id] : undefined;
+            return v != null ? v : hh.seats;
+        }
+        function seatRange(hh) {
+            const list = hh.eventsInvited.map(id => seatsFor(hh, id));
+            if (!list.length) return { min: hh.seats, max: hh.seats, same: true };
+            const min = Math.min(...list), max = Math.max(...list);
+            return { min, max, same: min === max };
+        }
+        function seatsLabel(hh) {
+            if (hh.isLivestream) return 'online';
+            const r = seatRange(hh);
+            return r.same ? `${plural(r.max, 'seat')} each` : `${r.min}–${r.max} seats`;
+        }
 
         // --- Time zone maths ---------------------------------------------------
         function tzOffsetMinutes(zone, date) {
@@ -812,21 +1209,36 @@
                 ? { timeZone: zone, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }
                 : { timeZone: zone, weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(iso));
         }
+        function fmtShortDay(iso, zone) {
+            return new Intl.DateTimeFormat('en-GB', { timeZone: zone, weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(iso));
+        }
         function fmtTime(iso, zone) {
             return new Intl.DateTimeFormat('en-US', { timeZone: zone, hour: 'numeric', minute: '2-digit' }).format(new Date(iso));
         }
-        function fmtDayTime(iso, zone) {
-            return new Intl.DateTimeFormat('en-GB', { timeZone: zone, weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(iso))
-                + ', ' + fmtTime(iso, zone);
-        }
+        function fmtDayTime(iso, zone) { return fmtShortDay(iso, zone) + ', ' + fmtTime(iso, zone); }
+        function endAfterStart(evt) { return new Date(evt.end) > new Date(evt.start); }
         // Venue-time display: { day: "Sat 6 Nov 2027", time: "7:00 PM – 2:30 AM (ends Sun 7 Nov)" }
         function eventTimeDisplay(evt) {
             const sameDay = fmtDay(evt.start, evt.zone) === fmtDay(evt.end, evt.zone);
-            const endsNote = sameDay ? '' : ` (ends ${new Intl.DateTimeFormat('en-GB', { timeZone: evt.zone, weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(evt.end))})`;
-            return { day: fmtDay(evt.start, evt.zone), time: `${fmtTime(evt.start, evt.zone)} – ${fmtTime(evt.end, evt.zone)}${endsNote}` };
+            const endsNote = sameDay || !endAfterStart(evt) ? '' : ` (ends ${fmtShortDay(evt.end, evt.zone)})`;
+            const end = endAfterStart(evt) ? ` – ${fmtTime(evt.end, evt.zone)}` : '';
+            return { day: fmtDay(evt.start, evt.zone), time: `${fmtTime(evt.start, evt.zone)}${end}${endsNote}` };
         }
-        function viewerSeesDifferentTime(evt) {
-            return tzOffsetMinutes(VIEWER_ZONE, new Date(evt.start)) !== tzOffsetMinutes(evt.zone, new Date(evt.start));
+        function sameClock(zoneA, zoneB, iso) {
+            const d = new Date(iso);
+            return tzOffsetMinutes(zoneA, d) === tzOffsetMinutes(zoneB, d);
+        }
+        // Extra green lines under the venue time: the family's chosen zone, then the phone's own zone.
+        function extraTimeLines(evt, hh) {
+            const lines = [];
+            const range = z => `${fmtDayTime(evt.start, z)}${endAfterStart(evt) ? ' – ' + fmtTime(evt.end, z) : ''}`;
+            if (hh && hh.timeZone && !sameClock(hh.timeZone, evt.zone, evt.start)) {
+                lines.push({ kind: 'family', label: `${zoneShort(hh.timeZone)} time`, text: range(hh.timeZone) });
+            }
+            const viewerDiffers = !sameClock(VIEWER_ZONE, evt.zone, evt.start)
+                && !(hh && hh.timeZone && sameClock(VIEWER_ZONE, hh.timeZone, evt.start));
+            if (viewerDiffers) lines.push({ kind: 'viewer', label: 'Your time', text: range(VIEWER_ZONE) });
+            return lines;
         }
         function fmtDeadline(dateStr) {
             if (!dateStr) return '';
@@ -849,7 +1261,7 @@
         // 10 digits = US/Canada; otherwise flagged so the host adds a country code.
         function normalizePhone(raw) {
             const s = String(raw || '').trim();
-            let d = s.replace(/\D/g, '');
+            const d = s.replace(/\D/g, '');
             if (!d) return { e164: '', ok: false };
             let e164, ok = true;
             if (s.startsWith('+')) e164 = '+' + d;
@@ -861,13 +1273,28 @@
             if (!/^\+\d{8,15}$/.test(e164)) ok = false;
             return { e164, ok };
         }
+        function phoneHint(phone) {
+            if (!phone.e164) return 'Add a number to send this family their link on WhatsApp.';
+            return phone.ok ? `✓ WhatsApp will use ${phone.e164}` : `⚠ Please add the country code, e.g. +92 or +1 (now: ${phone.e164})`;
+        }
+        // wa.me link; with no valid number WhatsApp lets the sender pick the chat.
+        function whatsappUrl(phoneRaw, text) {
+            const p = normalizePhone(phoneRaw);
+            const target = p.ok ? p.e164.slice(1) : '';
+            return `https://wa.me/${target}?text=${encodeURIComponent(text)}`;
+        }
+        function mapsUrl(evt) {
+            const q = [evt.venue, evt.address || evt.city].filter(Boolean).join(', ');
+            return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+        }
 
         // --- RSVP answers --------------------------------------------------------
         // rsvps[eventId]: a number = people coming (0 = can't come); true/false for online-only families.
-        function attendingCount(hh, id) {
-            const v = hh.rsvps ? hh.rsvps[id] : undefined;
+        function attendingCount(hh, id, source) {
+            const map = source || hh.rsvps || {};
+            const v = map[id];
             if (v === undefined || v === null || v === '') return null;
-            if (v === true) return hh.isLivestream ? 1 : hh.seats;
+            if (v === true) return hh.isLivestream ? 1 : seatsFor(hh, id);
             if (v === false) return 0;
             return Number(v) || 0;
         }
@@ -885,8 +1312,15 @@
             "Can't come": 'bg-red-50 text-maroon-800 border-red-200',
             'Waiting for reply': 'bg-slate-100 text-slate-600 border-slate-300'
         };
+        function answerText(hh, id, v) {
+            if (hh.isLivestream) return v === true ? 'watching online' : "can't watch this one";
+            const n = Number(v) || 0;
+            return n === 0 ? "can't make it" : `${n} coming`;
+        }
 
-        function personalLink(key) { return `${window.location.href.split('#')[0]}#h=${key}`; }
+        function siteBase() { return window.location.href.split('#')[0]; }
+        function personalLink(key) { return `${siteBase()}#h=${key}`; }
+        function adminLink() { return `${siteBase()}#admin`; }
         function newHouseholdCode() {
             const chars = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
             let code;
@@ -894,25 +1328,46 @@
             while (weddingData.households[code]);
             return code;
         }
+        function byId(id) { return document.getElementById(id); }
 
         // =========================================================================
-        // DRAFT SAVING (builder only)
+        // DRAFT SAVING (host address only)
         // =========================================================================
         function saveDraft() {
-            if (isGuestLink) return;
-            try { localStorage.setItem(DRAFT_KEY, JSON.stringify(weddingData)); hasDraft = true; } catch (e) { /* storage full or blocked */ }
+            if (!IS_ADMIN) return;
+            try {
+                if (JSON.stringify(weddingData) === PUBLISHED_JSON) { localStorage.removeItem(DRAFT_KEY); hasDraft = false; }
+                else { localStorage.setItem(DRAFT_KEY, JSON.stringify(weddingData)); hasDraft = true; }
+            } catch (e) {
+                hasDraft = true;
+                showToast("Couldn't save in this browser. Download a backup (Step 6) to keep your work.");
+            }
             updateDraftStatus();
         }
         function updateDraftStatus() {
-            const el = document.getElementById('draft-status');
-            el.innerHTML = hasDraft
-                ? '<i class="fa-solid fa-circle text-gold-400 text-[8px] mr-1 align-middle"></i> Saved on this device. Guests won\'t see these changes until you <strong>publish</strong> (Step 6).'
+            if (!IS_ADMIN) return;
+            byId('draft-status').innerHTML = hasDraft
+                ? '<i class="fa-solid fa-circle text-gold-400 text-[8px] mr-1 align-middle"></i> Saved in this browser. Guests will see these changes after you <strong>publish</strong> (Step 6).'
                 : '<i class="fa-solid fa-circle-check text-emerald-300 mr-1"></i> Everything matches your published invitation.';
-            document.getElementById('btn-discard').classList.toggle('hidden', !hasDraft);
+            document.querySelectorAll('.js-discard').forEach(b => { b.disabled = !hasDraft; b.classList.toggle('opacity-50', !hasDraft); });
+            byId('wa-unpublished').classList.toggle('hidden', !hasDraft);
+            byId('preview-tip-draft').classList.toggle('hidden', !hasDraft);
+            byId('publish-status').innerHTML = hasDraft
+                ? `<div class="bg-amber-50 border-2 border-gold-400/70 rounded-2xl p-4 flex items-start gap-3 text-amber-950">
+                        <i class="fa-solid fa-pen-to-square text-gold-600 text-lg mt-0.5"></i>
+                        <div><p class="font-bold text-sm">You have changes guests can't see yet</p>
+                        <p class="text-xs">They're saved in this browser on this device. Follow the steps below to put them on your website, and download a backup to be safe.</p></div>
+                   </div>`
+                : `<div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 flex items-start gap-3 text-emerald-950">
+                        <i class="fa-solid fa-circle-check text-emerald-700 text-lg mt-0.5"></i>
+                        <div><p class="font-bold text-sm">Your invitation is up to date</p>
+                        <p class="text-xs">Guests see exactly what's in this editor. Any change you make will show up here as “not published yet”.</p></div>
+                   </div>`;
         }
         function discardDraft() {
-            if (!confirm('Undo all your changes and go back to the published invitation? This cannot be undone.')) return;
-            localStorage.removeItem(DRAFT_KEY);
+            if (!hasDraft) return;
+            if (!confirm('Undo all your changes and go back to the invitation that is on your website now? This cannot be undone (unless you downloaded a backup).')) return;
+            try { localStorage.removeItem(DRAFT_KEY); } catch (e) { /* ignore */ }
             window.location.reload();
         }
 
@@ -920,60 +1375,66 @@
         // INITIALISE
         // =========================================================================
         window.addEventListener('DOMContentLoaded', () => {
-            if (isGuestLink) {
-                // Real guests: just the invitation, no builder controls.
-                document.getElementById('host-toolbar').classList.add('hidden');
+            try { initPage(); } finally { document.body.classList.add('ready'); }
+        });
+        function initPage() {
+            if (IS_ADMIN) {
+                byId('host-toolbar').classList.remove('hidden');
+                byId('admin-address').textContent = adminLink();
+                wireEditors();
+                renderCoupleEditor();
+                renderEventsEditor();
+                renderHouseholdsEditor();
+                refreshViews();
+                updateDraftStatus();
+                switchHostTab('details');
+                switchViewMode('host');
+            } else {
+                // Guests: the builder, its toolbar and preview notes are removed from the page entirely.
+                ['host-toolbar', 'preview-tip', 'host-view-section'].forEach(id => { const el = byId(id); if (el) el.remove(); });
+                if (PAGE === 'guest') loadGuestRsvp();
+                renderGuestView();
             }
-            wireEditors();
-            renderCoupleEditor();
-            renderEventsEditor();
-            renderHouseholdsEditor();
-            refreshViews();
-            updateDraftStatus();
-            switchHostTab('details');
-            switchViewMode('guest');
             setupCountdown();
-        });
+        }
 
-        window.addEventListener('hashchange', () => {
-            const code = readHashCode();
-            if (code && weddingData.households[code]) changeHousehold(code, true);
-        });
+        // Changing #h=… or #admin by hand: simplest and safest is a fresh load.
+        window.addEventListener('hashchange', () => window.location.reload());
 
         // Re-render everything that shows data (not the editor forms, so typing keeps focus)
         function refreshViews() {
-            renderHeaderSelect();
             renderGuestView();
+            if (!IS_ADMIN) return;
+            renderHeaderSelect();
             renderHostTables();
             renderPrintables();
         }
 
         // =========================================================================
-        // VIEW SWITCHING
+        // VIEW SWITCHING (host address only)
         // =========================================================================
         function switchViewMode(mode) {
-            if (isGuestLink) mode = 'guest';
+            if (!IS_ADMIN) return;
             activeViewMode = mode;
             const isGuest = mode === 'guest';
-            document.getElementById('guest-view-section').classList.toggle('hidden', !isGuest);
-            document.getElementById('host-view-section').classList.toggle('hidden', isGuest);
-            document.getElementById('preview-tip').classList.toggle('hidden', !isGuest || isGuestLink);
-            document.getElementById('household-selector-container').classList.toggle('hidden', !isGuest);
+            if (isGuest) { rsvpDraft = null; renderGuestView(); }
+            byId('guest-view-section').classList.toggle('hidden', !isGuest);
+            byId('host-view-section').classList.toggle('hidden', isGuest);
+            byId('preview-tip').classList.toggle('hidden', !isGuest);
+            byId('household-selector-container').classList.toggle('hidden', !isGuest);
 
             const on = 'px-3 py-1.5 rounded text-xs font-semibold bg-gold-500 text-emerald-950 shadow transition';
             const off = 'px-3 py-1.5 rounded text-xs font-semibold text-amber-200 hover:text-white transition';
-            const btnGuest = document.getElementById('btn-mode-guest');
-            const btnHost = document.getElementById('btn-mode-host');
-            btnGuest.className = isGuest ? on : off;
-            btnHost.className = isGuest ? off : on;
-            btnGuest.setAttribute('aria-pressed', String(isGuest));
-            btnHost.setAttribute('aria-pressed', String(!isGuest));
+            byId('btn-mode-guest').className = isGuest ? on : off;
+            byId('btn-mode-host').className = isGuest ? off : on;
+            byId('btn-mode-guest').setAttribute('aria-pressed', String(isGuest));
+            byId('btn-mode-host').setAttribute('aria-pressed', String(!isGuest));
             window.scrollTo({ top: 0 });
         }
 
         function openGuide() {
             switchViewMode('host');
-            const guide = document.getElementById('buyer-guide');
+            const guide = byId('buyer-guide');
             guide.open = true;
             guide.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
@@ -981,214 +1442,365 @@
         function changeHousehold(key, silent) {
             if (!weddingData.households[key]) return;
             activeHouseholdKey = key;
-            document.getElementById('select-household').value = key;
+            rsvpDraft = null;
+            if (IS_ADMIN) byId('select-household').value = key;
             renderGuestView();
             if (!silent) showToast(`Previewing ${weddingData.households[key].name}'s invitation`);
         }
 
         function renderHeaderSelect() {
-            const select = document.getElementById('select-household');
+            const select = byId('select-household');
             const keys = Object.keys(weddingData.households);
             if (activeHouseholdKey && !weddingData.households[activeHouseholdKey]) activeHouseholdKey = keys[0] || null;
+            if (!activeHouseholdKey && keys.length) activeHouseholdKey = keys[0];
             select.innerHTML = keys.length ? keys.map(key => {
                 const hh = weddingData.households[key];
-                const n = hh.eventsInvited.length;
-                const seats = hh.isLivestream ? 'online' : `${hh.seats} seat${hh.seats === 1 ? '' : 's'} each`;
-                return `<option value="${esc(key)}">${esc(hh.name)} (${n} event${n === 1 ? '' : 's'}, ${seats})</option>`;
+                return `<option value="${esc(key)}">${esc(hh.name)} (${plural(hh.eventsInvited.length, 'event')}, ${seatsLabel(hh)})</option>`;
             }).join('') : '<option value="">No guests yet</option>';
             if (activeHouseholdKey) select.value = activeHouseholdKey;
         }
 
         // =========================================================================
-        // GUEST VIEW RENDERING
+        // GUEST VIEW
         // =========================================================================
-        function renderGuestView() {
+        function renderHero(hh) {
             const c = weddingData.couple;
-            const hh = activeHouseholdKey ? weddingData.households[activeHouseholdKey] : null;
-
-            // Couple & families
-            const urdu = document.getElementById('hero-names-ur');
-            urdu.innerHTML = (c.brideUr || c.groomUr)
-                ? `${esc(c.brideUr)} <span class="text-gold-600 text-2xl md:text-4xl">&amp;</span> ${esc(c.groomUr)}` : '';
-            urdu.classList.toggle('hidden', !(c.brideUr || c.groomUr));
-            document.getElementById('hero-names-en').innerHTML =
-                `${esc(c.brideEn)} <span class="text-gold-600 font-normal">&amp;</span> ${esc(c.groomEn)}`;
-            document.getElementById('hero-bride-parents').textContent = c.brideParents || '';
-            document.getElementById('hero-groom-parents').textContent = c.groomParents || '';
-            document.getElementById('hero-date-range').textContent = heroDateRange();
-            document.getElementById('hero-location').textContent = c.locationLine || '';
-            document.getElementById('footer-couple').textContent = coupleShort();
-            document.getElementById('preview-tip-name').textContent = hh ? hh.name : 'your guest';
+            const urdu = byId('hero-names-ur');
+            const hasUrdu = !!(c.brideUr || c.groomUr);
+            urdu.innerHTML = hasUrdu ? `${esc(c.brideUr)} <span class="text-gold-600 text-2xl md:text-4xl">&amp;</span> ${esc(c.groomUr)}` : '';
+            urdu.classList.toggle('hidden', !hasUrdu);
+            byId('hero-names-en').innerHTML = `${esc(c.brideEn || 'Bride')} <span class="text-gold-600 font-normal">&amp;</span> ${esc(c.groomEn || 'Groom')}`;
+            byId('hero-bride-parents').textContent = c.brideParents;
+            byId('hero-groom-parents').textContent = c.groomParents;
+            byId('hero-bride-parents-wrap').classList.toggle('hidden', !c.brideParents);
+            byId('hero-groom-parents-wrap').classList.toggle('hidden', !c.groomParents);
+            byId('hero-date-range').textContent = heroDateRange();
+            byId('hero-location').textContent = c.locationLine;
+            byId('hero-location').parentElement.classList.toggle('hidden', !c.locationLine);
+            byId('footer-couple').textContent = coupleShort();
+            byId('guest-greeting').textContent = hh ? `Dear ${hh.name},` : 'Dear family & friends,';
             document.title = `${coupleShort()} — Wedding Invitation`;
+        }
 
-            const container = document.getElementById('invited-events-container');
-            const rsvpInputs = document.getElementById('rsvp-events-inputs');
-            const summary = document.getElementById('invite-summary');
+        function renderGuestView() {
+            const hh = activeHouseholdKey ? weddingData.households[activeHouseholdKey] : null;
+            const landing = PAGE === 'landing' || (IS_ADMIN && !hh);
+            renderHero(landing ? null : hh);
+            if (IS_ADMIN) byId('preview-tip-name').textContent = hh ? hh.name : 'your guest';
 
-            if (!hh) {
-                document.getElementById('guest-greeting').textContent = 'Dear family & friends,';
-                summary.innerHTML = '';
-                container.innerHTML = '<p class="text-sm text-slate-500 bg-white rounded-2xl border border-slate-200 p-6 text-center">No guests yet. Add a family in <strong>Edit Invitation → Guest List</strong> to preview their invitation.</p>';
-                document.getElementById('rsvp-section').classList.add('hidden');
-                return;
-            }
-            document.getElementById('rsvp-section').classList.remove('hidden');
-            document.getElementById('guest-greeting').textContent = `Dear ${hh.name},`;
+            byId('landing-card').classList.toggle('hidden', !landing);
+            ['invite-summary', 'events-block', 'rsvp-section'].forEach(id => byId(id).classList.toggle('hidden', landing));
+            if (landing) { renderLanding(); return; }
 
             const invited = householdEvents(hh);
+            renderInviteSummary(hh, invited);
+            renderTzNote(hh, invited);
+            byId('btn-add-all-calendar').classList.toggle('hidden', !invited.length);
+
+            const container = byId('invited-events-container');
+            container.innerHTML = invited.length
+                ? invited.map(evt => eventCardHtml(evt, hh)).join('')
+                : '<p class="text-sm text-slate-500 bg-white rounded-2xl border border-slate-200 p-6 text-center">Your events will appear here soon.</p>';
+
+            renderRsvpForm(hh, invited);
+        }
+
+        function renderLanding() {
+            const c = weddingData.couple;
+            if (IS_ADMIN) {
+                byId('landing-title').textContent = 'No guests yet';
+                byId('landing-text').textContent = 'Add a family in Edit Invitation → Guest List to preview their invitation.';
+                byId('landing-contact').innerHTML = '';
+                return;
+            }
+            byId('landing-title').textContent = linkNotFound ? "We couldn't open this invitation" : 'Your personal invitation';
+            byId('landing-text').textContent = linkNotFound
+                ? 'This link may be incomplete or out of date. Please open the latest link from your WhatsApp message.'
+                : 'To see your events and RSVP, please open the personal link the family sent you on WhatsApp.';
+            const p = normalizePhone(c.rsvpWhatsApp);
+            const who = c.rsvpContactName || 'the family';
+            byId('landing-contact').innerHTML = p.ok
+                ? `<a href="${esc(whatsappUrl(c.rsvpWhatsApp, `Assalam-o-Alaikum! Could you please send me my invitation link for ${coupleShort()}'s wedding?`))}" target="_blank" rel="noopener noreferrer"
+                      class="tap inline-flex items-center gap-2 px-4 rounded-xl border border-emerald-700/30 bg-emerald-50 text-emerald-900 text-sm font-semibold hover:bg-emerald-100">
+                      <i class="fa-brands fa-whatsapp"></i> Ask ${esc(who)} for my link</a>`
+                : '';
+        }
+
+        function renderInviteSummary(hh, invited) {
             const n = invited.length;
             const deadlines = invited.map(e => e.rsvpDeadline).filter(Boolean).sort();
-
-            // At-a-glance summary: number of EVENTS vs SEATS PER EVENT, never mixed up
             const tile = (icon, label, big, small) => `
                 <div class="bg-white border border-gold-500/30 rounded-2xl p-4 shadow-sm flex items-start gap-3">
                     <span class="shrink-0 w-10 h-10 rounded-full bg-amber-50 border border-gold-400/50 text-gold-700 flex items-center justify-center"><i class="${icon}"></i></span>
-                    <div>
+                    <div class="min-w-0">
                         <p class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">${label}</p>
                         <p class="text-lg font-bold text-emerald-950 leading-snug">${big}</p>
                         ${small ? `<p class="text-xs text-slate-600">${small}</p>` : ''}
                     </div>
                 </div>`;
-            summary.innerHTML =
-                tile('fa-regular fa-calendar-check', "You're invited to", `${n} event${n === 1 ? '' : 's'}`, n ? invited.map(e => esc(e.title)).join(' · ') : 'Nothing yet') +
-                (hh.isLivestream
-                    ? tile('fa-solid fa-video', 'Joining', 'Online (livestream)', "We'll share the livestream link before each event.")
-                    : tile('fa-solid fa-chair', 'Seats reserved', `${hh.seats} at each event`, `Up to ${hh.seats} ${hh.seats === 1 ? 'person' : 'people'} from your family, at every event above.`)) +
-                tile('fa-regular fa-envelope', 'Please reply by', deadlines.length ? fmtDeadline(deadlines[0]) : 'Any time', 'Use the RSVP form below.');
+            let seatsTile;
+            if (hh.isLivestream) {
+                seatsTile = tile('fa-solid fa-video', 'Joining', 'Online (livestream)', invited.some(e => safeUrl(e.livestreamUrl))
+                    ? 'Tap “Watch live” on each event below.' : "We'll send you the livestream links on WhatsApp.");
+            } else {
+                const r = seatRange(hh);
+                seatsTile = r.same
+                    ? tile('fa-solid fa-chair', 'Seats reserved', `${r.max} at each event`, `Up to ${plural(r.max, 'person', 'people')} from your family, at every event above.`)
+                    : tile('fa-solid fa-chair', 'Seats reserved', `Up to ${r.max} per event`, 'It depends on the event. Each event below shows its own number.');
+            }
+            byId('invite-summary').innerHTML =
+                tile('fa-regular fa-calendar-check', "You're invited to", plural(n, 'event'), n ? invited.map(e => esc(e.title)).join(' · ') : 'Nothing yet') +
+                seatsTile +
+                tile('fa-regular fa-envelope', 'Please reply by', deadlines.length ? fmtDeadline(deadlines[0]) : 'Any time',
+                    '<button type="button" onclick="document.getElementById(\'rsvp-section\').scrollIntoView({behavior:\'smooth\'})" class="underline font-semibold text-emerald-800">RSVP below</button>');
+        }
 
-            // Simple time-zone note
-            const anyDifferent = invited.some(viewerSeesDifferentTime);
-            document.getElementById('tz-note').textContent = hh.isLivestream
-                ? "Times are shown at each venue, with Pakistan time underneath for the livestream."
-                : anyDifferent
-                    ? "Times are shown at each venue. If you're somewhere else, your own time is shown underneath."
-                    : "All times are local to each venue.";
-            document.getElementById('btn-add-all-calendar').classList.toggle('hidden', !n);
+        function renderTzNote(hh, invited) {
+            const labels = new Set();
+            invited.forEach(evt => extraTimeLines(evt, hh).forEach(l => labels.add(l.kind === 'viewer' ? 'your own time' : l.label)));
+            const note = byId('tz-note');
+            note.innerHTML = `<i class="fa-regular fa-clock text-gold-600 mr-1"></i><strong>All times are local to each venue.</strong>` +
+                (labels.size ? ` <span class="text-emerald-800 font-semibold">The green line under each time shows ${esc([...labels].join(' and '))}.</span>` : '');
+        }
 
-            // Seats badge & intro
-            document.getElementById('rsvp-seats-badge').textContent = hh.isLivestream
-                ? 'Joining online' : `${hh.seats} seat${hh.seats === 1 ? '' : 's'} at each event`;
-            document.getElementById('rsvp-intro').textContent = hh.isLivestream
-                ? "Let us know which events you'll watch online."
-                : `Tell us how many of you are coming to each event (up to ${hh.seats}).`;
+        function eventCardHtml(evt, hh) {
+            const t = eventTimeDisplay(evt);
+            const cityLabel = evt.city ? `${esc(evt.city)} time` : 'Venue time';
+            const extra = extraTimeLines(evt, hh).map(l =>
+                `<p class="mt-1 text-xs font-semibold text-emerald-800"><i class="fa-solid fa-location-arrow mr-1"></i>${esc(l.label)}: ${esc(l.text)}</p>`).join('');
+            const stream = safeUrl(evt.livestreamUrl);
+            const linkBtn = 'tap inline-flex items-center gap-2 px-4 rounded-xl border text-xs font-semibold transition';
+            const row = (icon, html) => `<div class="flex items-start gap-3"><i class="${icon} text-gold-600 mt-1 w-4 text-center"></i><div class="min-w-0 flex-1">${html}</div></div>`;
 
-            container.innerHTML = '';
-            rsvpInputs.innerHTML = '';
-            if (!n) {
-                container.innerHTML = '<p class="text-sm text-slate-500 bg-white rounded-2xl border border-slate-200 p-6 text-center">No events selected for this family yet.</p>';
+            let where;
+            if (hh.isLivestream) {
+                where = `<p class="font-semibold text-slate-900">Online livestream</p>
+                    ${stream
+                        ? `<a href="${esc(stream)}" target="_blank" rel="noopener noreferrer" class="${linkBtn} mt-2 bg-teal-800 text-white border-teal-800 hover:bg-teal-900"><i class="fa-solid fa-video"></i> Watch live</a>`
+                        : `<p class="text-xs text-slate-600">We'll send you the livestream link on WhatsApp before the event.</p>`}
+                    ${evt.venue ? `<p class="text-[11px] text-slate-500 mt-1">Taking place at ${esc(evt.venue)}${evt.city ? ', ' + esc(evt.city) : ''}</p>` : ''}`;
+            } else {
+                let addr = '';
+                if (evt.privateAddress) addr = `<p class="text-xs text-slate-600"><i class="fa-solid fa-lock text-gold-600 mr-1"></i>Private home. We'll share the exact address with you on WhatsApp.</p>`;
+                else if (evt.address) addr = `<p class="text-xs text-slate-600">${esc(evt.address)}</p>`;
+                else if (evt.city) addr = `<p class="text-xs text-slate-600">${esc(evt.city)}</p>`;
+                const maps = !evt.privateAddress && (evt.venue || evt.address)
+                    ? `<a href="${esc(mapsUrl(evt))}" target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-emerald-800 underline py-1"><i class="fa-solid fa-map-location-dot"></i> Open in Maps</a>` : '';
+                const streamLine = stream ? `<p class="text-xs text-slate-600 mt-1">Can't make it in person? <a href="${esc(stream)}" target="_blank" rel="noopener noreferrer" class="font-semibold text-teal-800 underline">Watch the livestream</a></p>` : '';
+                where = `<p class="font-semibold text-slate-900">${esc(evt.venue) || 'Venue to be confirmed'}</p>${addr}${maps}${streamLine}`;
             }
 
-            invited.forEach(evt => {
-                const t = eventTimeDisplay(evt);
-                const cityLabel = evt.city ? `${esc(evt.city)} time` : 'Venue time';
-                let extraTime = '';
-                if (hh.isLivestream) {
-                    extraTime = `<p class="mt-1.5 text-xs font-semibold text-teal-800"><i class="fa-solid fa-video mr-1"></i>Pakistan time: ${fmtDayTime(evt.start, 'Asia/Karachi')}</p>`;
-                } else if (viewerSeesDifferentTime(evt)) {
-                    extraTime = `<p class="mt-1.5 text-xs font-semibold text-emerald-800"><i class="fa-solid fa-location-arrow mr-1"></i>Your time: ${fmtDayTime(evt.start, VIEWER_ZONE)}</p>`;
-                }
-                const seatLine = hh.isLivestream
-                    ? '<i class="fa-solid fa-video text-gold-600 mt-0.5"></i><span>Watch online. We\'ll send you the livestream link.</span>'
-                    : `<i class="fa-solid fa-chair text-gold-600 mt-0.5"></i><span><strong>${hh.seats} seat${hh.seats === 1 ? '' : 's'}</strong> reserved for your family</span>`;
+            const s = seatsFor(hh, evt.id);
+            const seatsHtml = hh.isLivestream
+                ? `<p>Joining online, no seat needed.</p>`
+                : `<p><strong>${plural(s, 'seat')}</strong> reserved for your family at this event</p>`;
 
-                const card = document.createElement('article');
-                card.className = 'bg-white border border-gold-500/30 rounded-2xl shadow-md p-5 sm:p-6 relative overflow-hidden transition hover:shadow-lg';
-                card.innerHTML = `
+            return `
+                <article class="bg-white border border-gold-500/30 rounded-2xl shadow-md p-5 sm:p-6 relative overflow-hidden">
                     <div class="flex items-start justify-between gap-3">
-                        <div class="flex items-center gap-3">
-                            <span class="w-3 h-3 rounded-full ${esc(evt.accent)}"></span>
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="shrink-0 w-3 h-3 rounded-full ${esc(evt.accent)}"></span>
                             <h4 class="font-serif-title text-xl font-bold text-slate-900">${esc(evt.title)}</h4>
                         </div>
                         ${evt.host ? `<span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-right">Hosted by ${esc(evt.host)}</span>` : ''}
                     </div>
 
                     <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-700">
-                        <div class="flex items-start gap-3">
-                            <i class="fa-regular fa-clock text-gold-600 mt-1"></i>
-                            <div>
-                                <p class="font-semibold text-slate-900">${t.day}</p>
-                                <p class="text-slate-800">${t.time}</p>
-                                <p class="text-[11px] text-slate-500">${cityLabel} (${eventZoneLabel(evt)})</p>
-                                ${extraTime}
-                            </div>
-                        </div>
-                        <div class="space-y-2">
-                            <div class="flex items-start gap-3">
-                                <i class="fa-solid fa-location-dot text-gold-600 mt-1"></i>
-                                <span>${hh.isLivestream ? 'Online livestream' : esc(evt.venue)}</span>
-                            </div>
-                            <div class="flex items-start gap-3 text-xs">${seatLine}</div>
-                        </div>
+                        ${row('fa-regular fa-clock', `
+                            <p class="font-semibold text-slate-900">${esc(t.day)}</p>
+                            <p class="text-slate-800">${esc(t.time)}</p>
+                            <p class="text-[11px] text-slate-500">${cityLabel} (${esc(eventZoneLabel(evt))})</p>
+                            ${extra}`)}
+                        ${row(hh.isLivestream ? 'fa-solid fa-video' : 'fa-solid fa-location-dot', where)}
+                        ${row(hh.isLivestream ? 'fa-solid fa-wifi' : 'fa-solid fa-chair', seatsHtml)}
+                        ${evt.dressCode ? row('fa-solid fa-shirt', `<p><span class="font-semibold text-slate-900">Dress code:</span> ${esc(evt.dressCode)}</p>`) : ''}
                     </div>
 
                     ${evt.notes ? `
-                    <div class="mt-4 bg-amber-50/60 p-3 rounded-lg border border-amber-200/50 text-xs text-amber-900">
-                        <i class="fa-solid fa-circle-info mr-1 text-gold-600"></i> ${esc(evt.notes)}
-                    </div>` : ''}
+                    <div class="mt-4 bg-amber-50/60 p-3 rounded-lg border border-amber-200/50 text-xs text-amber-900 whitespace-pre-line"><i class="fa-solid fa-circle-info mr-1 text-gold-600"></i>${esc(evt.notes)}</div>` : ''}
 
                     <div class="mt-4 flex flex-wrap gap-2">
-                        <a href="${googleCalendarUrl(evt, hh)}" target="_blank" rel="noopener" class="tap inline-flex items-center gap-2 px-4 rounded-xl border border-emerald-700/30 bg-emerald-50 text-emerald-900 text-xs font-semibold hover:bg-emerald-100 transition">
+                        <a href="${esc(googleCalendarUrl(evt, hh))}" target="_blank" rel="noopener noreferrer" class="${linkBtn} border-emerald-700/30 bg-emerald-50 text-emerald-900 hover:bg-emerald-100">
                             <i class="fa-brands fa-google"></i> Add to Google Calendar
                         </a>
-                        <button type="button" onclick="downloadICS(${evt.id})" class="tap inline-flex items-center gap-2 px-4 rounded-xl border border-emerald-700/30 bg-white text-emerald-900 text-xs font-semibold hover:bg-emerald-50 transition">
+                        <button type="button" onclick="downloadICS(${evt.id})" class="${linkBtn} border-emerald-700/30 bg-white text-emerald-900 hover:bg-emerald-50">
                             <i class="fa-regular fa-calendar-plus"></i> Apple / Outlook calendar
                         </button>
                     </div>
-                `;
-                container.appendChild(card);
+                </article>`;
+        }
 
-                // RSVP row: a clear "how many of you" choice per event
-                const current = attendingCount(hh, evt.id);
+        // =========================================================================
+        // RSVP: choose answers -> review -> send via WhatsApp (no server needed)
+        // =========================================================================
+        function rsvpStorageKey() { return RSVP_KEY_PREFIX + activeHouseholdKey; }
+
+        // A guest's answers stay on their phone, so reopening the link shows what they sent.
+        function loadGuestRsvp() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(rsvpStorageKey()));
+                const hh = weddingData.households[activeHouseholdKey];
+                if (!saved || typeof saved !== 'object' || !hh) return;
+                const answers = {};
+                hh.eventsInvited.forEach(id => {
+                    const v = saved.answers ? saved.answers[id] : undefined;
+                    if (hh.isLivestream && typeof v === 'boolean') answers[id] = v;
+                    else if (!hh.isLivestream && Number.isInteger(v)) answers[id] = Math.min(Math.max(0, v), seatsFor(hh, id));
+                });
+                if (!Object.keys(answers).length) return;
+                rsvpDraft = {
+                    answers, note: cleanStr(saved.note, 500),
+                    savedAt: Number(saved.savedAt) || Date.now(), sentAt: Number(saved.sentAt) || 0, restored: true
+                };
+            } catch (e) { /* nothing saved */ }
+        }
+        function storeGuestRsvp() {
+            if (PAGE !== 'guest' || !rsvpDraft) return;
+            try {
+                localStorage.setItem(rsvpStorageKey(), JSON.stringify({
+                    answers: rsvpDraft.answers, note: rsvpDraft.note, savedAt: rsvpDraft.savedAt, sentAt: rsvpDraft.sentAt
+                }));
+            } catch (e) { /* private browsing: fine, the WhatsApp message is what counts */ }
+        }
+
+        function renderRsvpForm(hh, invited) {
+            const r = seatRange(hh);
+            byId('rsvp-seats-badge').textContent = hh.isLivestream ? 'Joining online'
+                : r.same ? `${plural(r.max, 'seat')} at each event` : `Up to ${r.max} seats per event`;
+            byId('rsvp-intro').textContent = hh.isLivestream
+                ? "Let us know which events you'll watch online."
+                : 'Tell us how many of you are coming to each event.';
+
+            const source = rsvpDraft ? rsvpDraft.answers : hh.rsvps;
+            byId('rsvp-events-inputs').innerHTML = invited.map(evt => {
+                const s = seatsFor(hh, evt.id);
+                const current = attendingCount(hh, evt.id, source);
                 let options = [];
                 if (hh.isLivestream) {
                     options = [['yes', "Yes, we'll watch online 💻"], ['no', "We'll miss this one"]];
                 } else {
-                    for (let k = hh.seats; k >= 1; k--) {
-                        const label = hh.seats === 1 ? "Yes, I'll be there 🎉"
-                            : k === hh.seats ? `All ${k} of us will be there 🎉`
-                            : `${k} of us will be there`;
-                        options.push([String(k), label]);
+                    for (let k = s; k >= 1; k--) {
+                        options.push([String(k), s === 1 ? "Yes, I'll be there 🎉" : k === s ? `All ${k} of us will be there 🎉` : `${k} of us will be there`]);
                     }
                     options.push(['0', "Sorry, we can't make it"]);
                 }
                 let selected = '';
-                if (current !== null) selected = hh.isLivestream ? (current > 0 ? 'yes' : 'no') : String(Math.min(current, hh.seats));
+                if (current !== null) selected = hh.isLivestream ? (current > 0 ? 'yes' : 'no') : String(Math.min(current, s));
+                const sub = [esc(fmtShortDay(evt.start, evt.zone)), hh.isLivestream ? 'online' : `up to ${s}`,
+                    evt.rsvpDeadline ? `reply by ${esc(fmtDeadline(evt.rsvpDeadline))}` : ''].filter(Boolean).join(' · ');
+                return `
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between p-4 bg-slate-50 rounded-xl border border-slate-200 gap-3">
+                        <div>
+                            <label for="rsvp-${evt.id}" class="font-bold text-slate-900 text-sm block">${esc(evt.title)}</label>
+                            <span class="text-[11px] text-slate-500">${sub}</span>
+                        </div>
+                        <select id="rsvp-${evt.id}" name="rsvp-${evt.id}" required class="tap w-full sm:w-64 px-3 text-sm rounded-lg border border-slate-300 bg-white focus:ring-2 focus:ring-gold-500 focus:outline-none">
+                            <option value="" ${selected === '' ? 'selected' : ''} disabled>Choose an answer…</option>
+                            ${options.map(([v, l]) => `<option value="${v}" ${v === selected ? 'selected' : ''}>${l}</option>`).join('')}
+                        </select>
+                    </div>`;
+            }).join('');
+            byId('guest-note').value = rsvpDraft ? rsvpDraft.note : (hh.note || '');
 
-                const row = document.createElement('div');
-                row.className = 'flex flex-col sm:flex-row sm:items-center sm:justify-between p-4 bg-slate-50 rounded-xl border border-slate-200 gap-3';
-                row.innerHTML = `
-                    <div>
-                        <label for="rsvp-${evt.id}" class="font-bold text-slate-900 text-sm block">${esc(evt.title)}</label>
-                        <span class="text-[11px] text-slate-500">${t.day}${evt.rsvpDeadline ? ` · reply by ${fmtDeadline(evt.rsvpDeadline)}` : ''}</span>
-                    </div>
-                    <select id="rsvp-${evt.id}" name="rsvp-${evt.id}" required class="tap w-full sm:w-64 px-3 text-sm rounded-lg border border-slate-300 bg-white focus:ring-2 focus:ring-gold-500 focus:outline-none">
-                        <option value="" ${selected === '' ? 'selected' : ''} disabled>Choose an answer…</option>
-                        ${options.map(([v, l]) => `<option value="${v}" ${v === selected ? 'selected' : ''}>${l}</option>`).join('')}
-                    </select>
-                `;
-                rsvpInputs.appendChild(row);
-            });
-
-            document.getElementById('guest-note').value = hh.note || '';
+            const showConfirm = !!rsvpDraft;
+            byId('rsvp-form').classList.toggle('hidden', showConfirm);
+            byId('rsvp-confirm').classList.toggle('hidden', !showConfirm);
+            if (showConfirm) renderRsvpConfirm(hh, invited);
         }
 
-        // Handle RSVP Form Submit
-        // NOTE: on this static site RSVPs are kept in the page (and the builder's draft) only.
-        // Real collection needs a backend (e.g. a Worker + D1) or a form service.
         function handleRSVPSubmit(e) {
             e.preventDefault();
             const hh = weddingData.households[activeHouseholdKey];
             if (!hh) return;
-            hh.rsvps = hh.rsvps || {};
-            hh.eventsInvited.forEach(id => {
-                const select = document.getElementById(`rsvp-${id}`);
-                if (!select || select.value === '') return;
-                hh.rsvps[id] = hh.isLivestream ? select.value === 'yes' : Number(select.value);
+            const answers = {};
+            for (const id of hh.eventsInvited) {
+                const select = byId(`rsvp-${id}`);
+                if (!select) continue;
+                if (select.value === '') { select.focus(); return; }
+                answers[id] = hh.isLivestream ? select.value === 'yes' : Math.min(Math.max(0, parseInt(select.value, 10) || 0), seatsFor(hh, id));
+            }
+            rsvpDraft = { answers, note: cleanStr(byId('guest-note').value, 500), savedAt: Date.now(), sentAt: 0 };
+            storeGuestRsvp();
+            renderRsvpForm(hh, householdEvents(hh));
+            const panel = byId('rsvp-confirm');
+            byId('rsvp-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            panel.focus({ preventScroll: true });
+        }
+
+        function buildRsvpMessage(hh, key, answers, note) {
+            const oneLine = s => String(s || '').replace(/\s+/g, ' ').replace(/[\[\]]/g, '').trim();
+            const invited = householdEvents(hh);
+            const lines = [`Assalam-o-Alaikum! Here is our RSVP for ${coupleShort()}'s wedding 💛`, `From: ${oneLine(hh.name)}`, ''];
+            invited.forEach(evt => {
+                if (answers[evt.id] === undefined) return;
+                lines.push(`• ${oneLine(evt.title)} (${fmtShortDay(evt.start, evt.zone)}): ${answerText(hh, evt.id, answers[evt.id])}`);
             });
-            hh.note = document.getElementById('guest-note').value.trim();
-            saveDraft();
-            renderHostTables();
-            showToast('Thank you! Your RSVP has been saved. 💛');
+            if (note) lines.push('', `Note: ${oneLine(note)}`);
+            const code = invited.filter(e => answers[e.id] !== undefined)
+                .map(e => `${e.id}:${hh.isLivestream ? (answers[e.id] ? 'y' : 'n') : answers[e.id]}`).join(' ');
+            lines.push('', `[RSVP ${key} | ${code}]`);
+            return lines.join('\n');
+        }
+
+        function renderRsvpConfirm(hh, invited) {
+            const c = weddingData.couple;
+            const restored = rsvpDraft.restored;
+            byId('rsvp-confirm-title').textContent = restored ? 'Your RSVP' : 'Almost done! Please check your answers';
+            byId('rsvp-confirm-sub').innerHTML = restored
+                ? `Saved on this phone on ${esc(fmtSaved(rsvpDraft.savedAt))}. If you haven't sent it yet, tap the green button.`
+                : 'Your RSVP reaches the family once you press <strong>Send</strong> in WhatsApp.';
+            byId('rsvp-confirm-list').innerHTML = invited.filter(e => rsvpDraft.answers[e.id] !== undefined).map(evt => {
+                const v = rsvpDraft.answers[evt.id];
+                const yes = hh.isLivestream ? v === true : v > 0;
+                return `<li class="flex items-center justify-between gap-3 px-4 py-3 text-sm">
+                    <span><span class="font-semibold text-slate-900">${esc(evt.title)}</span> <span class="text-[11px] text-slate-500 whitespace-nowrap">${esc(fmtShortDay(evt.start, evt.zone))}</span></span>
+                    <span class="text-right font-semibold whitespace-nowrap ${yes ? 'text-emerald-800' : 'text-maroon-800'}">${yes ? '✓ ' : ''}${esc(answerText(hh, evt.id, v))}</span>
+                </li>`;
+            }).join('');
+            byId('rsvp-confirm-note').innerHTML = rsvpDraft.note
+                ? `<div class="bg-amber-50/70 p-3 rounded-xl border border-gold-400/40 text-sm text-slate-700"><span class="font-semibold text-emerald-950">Your note:</span> ${esc(rsvpDraft.note)}</div>` : '';
+
+            const p = normalizePhone(c.rsvpWhatsApp);
+            const message = buildRsvpMessage(hh, activeHouseholdKey, rsvpDraft.answers, rsvpDraft.note);
+            const btn = byId('btn-rsvp-whatsapp');
+            btn.href = whatsappUrl(c.rsvpWhatsApp, message);
+            btn.onclick = () => { rsvpDraft.sentAt = Date.now(); storeGuestRsvp(); showSentStatus(); };
+            const who = c.rsvpContactName ? esc(c.rsvpContactName) : 'the family';
+            byId('rsvp-wa-help').innerHTML = p.ok
+                ? `Opens WhatsApp with your answers ready to send to ${who} (${esc(p.e164)}).` + (IS_ADMIN ? ' <strong>Preview:</strong> nothing is sent unless you press send in WhatsApp.' : '')
+                : `Opens WhatsApp with your answers ready. Choose ${who}'s chat and press send.`;
+            showSentStatus();
+        }
+
+        function showSentStatus() {
+            const el = byId('rsvp-sent-status');
+            if (!rsvpDraft || !rsvpDraft.sentAt) { el.classList.add('hidden'); return; }
+            el.textContent = `WhatsApp opened ${fmtSaved(rsvpDraft.sentAt)}. If you pressed send there, you're all done. Thank you! 💛`;
+            el.classList.remove('hidden');
+        }
+        function fmtSaved(ms) {
+            return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }).format(new Date(ms));
+        }
+        function copyRsvpMessage() {
+            const hh = weddingData.households[activeHouseholdKey];
+            if (!hh || !rsvpDraft) return;
+            copyText(buildRsvpMessage(hh, activeHouseholdKey, rsvpDraft.answers, rsvpDraft.note), 'RSVP copied. Paste it into WhatsApp to the family.');
+        }
+        function editRsvp() {
+            const hh = weddingData.households[activeHouseholdKey];
+            if (!hh) return;
+            const keep = rsvpDraft;
+            rsvpDraft = null;
+            renderRsvpForm(hh, householdEvents(hh));
+            // keep their previous choices in the form
+            if (keep) {
+                Object.entries(keep.answers).forEach(([id, v]) => {
+                    const s = byId(`rsvp-${id}`);
+                    if (s) s.value = hh.isLivestream ? (v ? 'yes' : 'no') : String(v);
+                });
+                byId('guest-note').value = keep.note;
+            }
+            byId('rsvp-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
         // =========================================================================
@@ -1198,26 +1810,27 @@
             const tick = () => {
                 const hh = activeHouseholdKey ? weddingData.households[activeHouseholdKey] : null;
                 const now = Date.now();
-                const upcoming = hh ? householdEvents(hh).find(e => new Date(e.end).getTime() > now) : null;
-                const label = document.getElementById('countdown-label');
+                const list = hh && PAGE !== 'landing' ? householdEvents(hh) : eventsSorted();
+                const upcoming = list.find(e => new Date(endAfterStart(e) ? e.end : e.start).getTime() > now);
+                const label = byId('countdown-label');
                 const set = (d, h, m, s) => {
-                    document.getElementById('cd-days').innerText = String(d).padStart(2, '0');
-                    document.getElementById('cd-hours').innerText = String(h).padStart(2, '0');
-                    document.getElementById('cd-mins').innerText = String(m).padStart(2, '0');
-                    document.getElementById('cd-secs').innerText = String(s).padStart(2, '0');
+                    byId('cd-days').textContent = String(d).padStart(2, '0');
+                    byId('cd-hours').textContent = String(h).padStart(2, '0');
+                    byId('cd-mins').textContent = String(m).padStart(2, '0');
+                    byId('cd-secs').textContent = String(s).padStart(2, '0');
                 };
                 if (!upcoming) {
-                    label.innerText = 'Thank you for celebrating with us!';
+                    label.textContent = list.length ? 'Thank you for celebrating with us!' : 'Dates coming soon';
                     set(0, 0, 0, 0);
                     return;
                 }
                 const diff = new Date(upcoming.start).getTime() - now;
                 if (diff > 0) {
-                    label.innerText = `Countdown to ${upcoming.title}`;
+                    label.textContent = `Countdown to ${upcoming.title}`;
                     set(Math.floor(diff / 86400000), Math.floor((diff % 86400000) / 3600000),
                         Math.floor((diff % 3600000) / 60000), Math.floor((diff % 60000) / 1000));
                 } else {
-                    label.innerText = `${upcoming.title} is happening now!`;
+                    label.textContent = `${upcoming.title} is happening now!`;
                     set(0, 0, 0, 0);
                 }
             };
@@ -1246,15 +1859,29 @@
             out.push(current);
             return out.join('\r\n ');
         }
-        function calendarLocation(evt, hh) { return hh && hh.isLivestream ? 'Online livestream' : evt.venue; }
-
+        function calendarEnd(evt) { return endAfterStart(evt) ? evt.end : new Date(new Date(evt.start).getTime() + 3600000).toISOString(); }
+        function calendarLocation(evt, hh) {
+            if (hh && hh.isLivestream) return 'Online livestream';
+            const place = [evt.venue, evt.privateAddress ? evt.city : (evt.address || evt.city)].filter(Boolean).join(', ');
+            return evt.privateAddress ? `${place} (address shared on WhatsApp)` : place;
+        }
+        function calendarDetails(evt, hh) {
+            const stream = safeUrl(evt.livestreamUrl);
+            return [
+                evt.notes,
+                evt.dressCode ? `Dress code: ${evt.dressCode}` : '',
+                stream ? `Livestream: ${stream}` : (hh && hh.isLivestream ? 'The livestream link will be shared on WhatsApp.' : ''),
+                activeHouseholdKey ? `Your invitation: ${personalLink(activeHouseholdKey)}` : ''
+            ].filter(Boolean).join('\n') || 'Wedding celebration';
+        }
         function googleCalendarUrl(evt, hh) {
             const params = new URLSearchParams({
                 action: 'TEMPLATE',
                 text: `${coupleShort()} Wedding: ${evt.title}`,
-                dates: `${icsDate(evt.start)}/${icsDate(evt.end)}`,
-                details: evt.notes || 'Wedding celebration',
-                location: calendarLocation(evt, hh)
+                dates: `${icsDate(evt.start)}/${icsDate(calendarEnd(evt))}`,
+                details: calendarDetails(evt, hh),
+                location: calendarLocation(evt, hh),
+                ctz: evt.zone
             });
             return `https://calendar.google.com/calendar/render?${params.toString()}`;
         }
@@ -1264,6 +1891,7 @@
             const hh = weddingData.households[activeHouseholdKey];
             if (!hh) return;
             const events = householdEvents(hh).filter(e => eventId === undefined || e.id === eventId);
+            if (!events.length) return;
             const stamp = icsDate(new Date().toISOString());
             const uidBase = coupleShort().toLowerCase().replace(/[^a-z0-9]+/g, '-');
             const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Wedding Invitation Suite//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
@@ -1273,15 +1901,15 @@
                     `UID:${uidBase}-event-${evt.id}@wedding-invitation`,
                     `DTSTAMP:${stamp}`,
                     `DTSTART:${icsDate(evt.start)}`,
-                    `DTEND:${icsDate(evt.end)}`,
+                    `DTEND:${icsDate(calendarEnd(evt))}`,
                     `SUMMARY:${icsText(`${coupleShort()} Wedding: ${evt.title}`)}`,
-                    `DESCRIPTION:${icsText(evt.notes || 'Wedding celebration')}`,
+                    `DESCRIPTION:${icsText(calendarDetails(evt, hh))}`,
                     `LOCATION:${icsText(calendarLocation(evt, hh))}`,
                     'END:VEVENT'
                 );
             });
             lines.push('END:VCALENDAR');
-            const name = events.length === 1 ? events[0].title.replace(/[^A-Za-z0-9]+/g, '_') : 'Schedule';
+            const name = events.length === 1 ? (events[0].title.replace(/[^A-Za-z0-9]+/g, '_') || 'Event') : 'Schedule';
             downloadBlob(lines.map(icsFold).join('\r\n') + '\r\n', 'text/calendar;charset=utf-8', `Wedding_${name}.ics`);
             showToast(events.length === 1 ? `${events[0].title} added. Open the file to save it to your calendar.` : 'Calendar file ready. Open it to add all your events.');
         }
@@ -1300,40 +1928,65 @@
         // =========================================================================
         // HOST EDITOR: TABS
         // =========================================================================
+        const HOST_TABS = ['details', 'events', 'guests', 'whatsapp', 'printables', 'publish'];
         function switchHostTab(tabName, scroll) {
+            if (!IS_ADMIN) return;
+            if (activeViewMode !== 'host') switchViewMode('host');
             activeHostTab = tabName;
-            ['details', 'events', 'guests', 'whatsapp', 'printables'].forEach(t => {
-                document.getElementById(`host-tab-${t}`).classList.toggle('hidden', t !== tabName);
-                document.getElementById(`tab-btn-${t}`).className = t === tabName
+            HOST_TABS.forEach(t => {
+                const active = t === tabName;
+                byId(`host-tab-${t}`).classList.toggle('hidden', !active);
+                const btn = byId(`tab-btn-${t}`);
+                btn.className = active
                     ? 'tap py-3 px-4 whitespace-nowrap text-emerald-900 border-b-2 border-emerald-900 flex items-center gap-2'
                     : 'tap py-3 px-4 whitespace-nowrap text-slate-500 hover:text-slate-800 border-b-2 border-transparent flex items-center gap-2';
+                btn.setAttribute('aria-selected', String(active));
             });
-            if (scroll) document.getElementById(`tab-btn-${tabName}`).scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (scroll) byId(`tab-btn-${tabName}`).scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
         const inputClass = 'w-full mt-1 p-2.5 text-sm font-normal rounded-lg border border-slate-300 focus:ring-2 focus:ring-gold-500 focus:outline-none';
         const labelClass = 'block text-xs font-bold text-slate-700';
 
         // =========================================================================
-        // HOST EDITOR: COUPLE
+        // HOST EDITOR: COUPLE & RSVP CONTACT
         // =========================================================================
         function renderCoupleEditor() {
-            document.querySelectorAll('#couple-editor [data-couple]').forEach(input => {
+            document.querySelectorAll('#couple-editor [data-couple], #rsvp-contact-editor [data-couple]').forEach(input => {
                 input.value = weddingData.couple[input.dataset.couple] || '';
             });
+            updateRsvpPhoneHint();
+        }
+        function updateRsvpPhoneHint() {
+            const p = normalizePhone(weddingData.couple.rsvpWhatsApp);
+            const hint = byId('rsvp-phone-hint');
+            hint.textContent = !p.e164
+                ? '⚠ No number yet: guests will have to pick your chat in WhatsApp themselves.'
+                : p.ok ? `✓ RSVPs will be sent to ${p.e164}` : `⚠ Please add the country code, e.g. +92 or +1 (now: ${p.e164})`;
+            hint.className = `block mt-1 font-normal text-[11px] ${p.ok ? 'text-emerald-700' : 'text-maroon-800'}`;
         }
 
         // =========================================================================
         // HOST EDITOR: EVENTS
         // =========================================================================
+        function streamHint(value) {
+            if (!value) return { cls: 'text-slate-500', text: 'Optional. Paste a YouTube, Zoom or Facebook Live link and online guests get a “Watch live” button.' };
+            return safeUrl(value)
+                ? { cls: 'text-emerald-700', text: '✓ Guests will see a “Watch live” button.' }
+                : { cls: 'text-maroon-800', text: "⚠ This doesn't look like a web link (it should start with https://). It won't be shown to guests." };
+        }
+
         function renderEventsEditor() {
-            const wrap = document.getElementById('events-editor');
+            const wrap = byId('events-editor');
             const evs = eventsSorted();
             if (!evs.length) {
                 wrap.innerHTML = '<p class="text-sm text-slate-500 bg-white rounded-2xl border border-slate-200 p-6 text-center">No events yet. Tap <strong>Add an event</strong> to start.</p>';
                 return;
             }
-            wrap.innerHTML = evs.map(evt => `
+            wrap.innerHTML = evs.map(evt => {
+                const sh = streamHint(evt.livestreamUrl);
+                const zones = ZONES.some(z => z[0] === evt.zone) ? ZONES : [[evt.zone, evt.zone], ...ZONES];
+                return `
                 <div class="bg-white border border-slate-200 rounded-2xl p-4 md:p-5 space-y-4 shadow-sm" data-evt-card="${evt.id}">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
@@ -1344,7 +1997,7 @@
                     </div>
                     <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                         <label class="${labelClass}">Event name
-                            <input data-evt="${evt.id}" data-field="title" type="text" value="${esc(evt.title)}" class="${inputClass}">
+                            <input data-evt="${evt.id}" data-field="title" type="text" maxlength="60" value="${esc(evt.title)}" class="${inputClass}">
                         </label>
                         <label class="${labelClass}">Starts (venue time)
                             <input data-evt="${evt.id}" data-field="startLocal" type="datetime-local" value="${isoToZonedLocal(evt.start, evt.zone)}" class="${inputClass}">
@@ -1354,18 +2007,27 @@
                         </label>
                         <label class="${labelClass}">Venue's time zone
                             <select data-evt="${evt.id}" data-field="zone" class="${inputClass}">
-                                ${(ZONES.some(z => z[0] === evt.zone) ? ZONES : [[evt.zone, evt.zone], ...ZONES])
-                                    .map(([v, l]) => `<option value="${esc(v)}" ${v === evt.zone ? 'selected' : ''}>${esc(l)}</option>`).join('')}
+                                ${zones.map(([v, l]) => `<option value="${esc(v)}" ${v === evt.zone ? 'selected' : ''}>${esc(l)}</option>`).join('')}
                             </select>
                         </label>
                         <label class="${labelClass}">City (shown next to the time)
-                            <input data-evt="${evt.id}" data-field="city" type="text" value="${esc(evt.city)}" placeholder="e.g. Houston, TX" class="${inputClass}">
-                        </label>
-                        <label class="${labelClass}">Venue name &amp; address
-                            <input data-evt="${evt.id}" data-field="venue" type="text" value="${esc(evt.venue)}" class="${inputClass}">
+                            <input data-evt="${evt.id}" data-field="city" type="text" maxlength="60" value="${esc(evt.city)}" placeholder="e.g. Houston, TX" class="${inputClass}">
                         </label>
                         <label class="${labelClass}">Hosted by
-                            <input data-evt="${evt.id}" data-field="host" type="text" value="${esc(evt.host)}" placeholder="e.g. Bride's family" class="${inputClass}">
+                            <input data-evt="${evt.id}" data-field="host" type="text" maxlength="80" value="${esc(evt.host)}" placeholder="e.g. Bride's family" class="${inputClass}">
+                        </label>
+                        <label class="${labelClass}">Venue name
+                            <input data-evt="${evt.id}" data-field="venue" type="text" maxlength="120" value="${esc(evt.venue)}" placeholder="e.g. Grand Palace Banquet Hall" class="${inputClass}">
+                        </label>
+                        <label class="${labelClass} lg:col-span-2 ${evt.privateAddress ? 'hidden' : ''}" data-address-wrap>Street address (optional, for the map button)
+                            <input data-evt="${evt.id}" data-field="address" type="text" maxlength="160" value="${esc(evt.address)}" placeholder="e.g. 123 Main Street, Houston, TX" class="${inputClass}">
+                        </label>
+                        <label class="sm:col-span-2 lg:col-span-3 flex items-start gap-2 text-xs font-semibold text-slate-700 cursor-pointer bg-slate-50 rounded-lg p-2.5 border border-slate-200">
+                            <input data-evt="${evt.id}" data-field="privateAddress" type="checkbox" ${evt.privateAddress ? 'checked' : ''} class="w-4 h-4 mt-0.5 rounded text-emerald-700">
+                            <span>Private home: don't show an address<span class="block font-normal text-[11px] text-slate-500">Guests see “We'll share the exact address with you on WhatsApp”. No address is saved in the website.</span></span>
+                        </label>
+                        <label class="${labelClass}">Dress code (optional)
+                            <input data-evt="${evt.id}" data-field="dressCode" type="text" maxlength="120" value="${esc(evt.dressCode)}" placeholder="e.g. Something yellow" class="${inputClass}">
                         </label>
                         <label class="${labelClass}">Please RSVP by
                             <input data-evt="${evt.id}" data-field="rsvpDeadline" type="date" value="${esc(evt.rsvpDeadline)}" class="${inputClass}">
@@ -1375,32 +2037,35 @@
                                 ${ACCENTS.map(([v, l]) => `<option value="${v}" ${v === evt.accent ? 'selected' : ''}>${l}</option>`).join('')}
                             </select>
                         </label>
-                        <label class="${labelClass} sm:col-span-2 lg:col-span-3">Note for guests (dress code, kids, parking…)
-                            <textarea data-evt="${evt.id}" data-field="notes" rows="2" class="${inputClass}">${esc(evt.notes)}</textarea>
+                        <label class="${labelClass} sm:col-span-2 lg:col-span-3">Livestream link (optional)
+                            <input data-evt="${evt.id}" data-field="livestreamUrl" type="url" maxlength="500" value="${esc(evt.livestreamUrl)}" placeholder="https://…" class="${inputClass}">
+                            <span data-stream-hint class="block mt-1 font-normal text-[11px] ${sh.cls}">${esc(sh.text)}</span>
+                        </label>
+                        <label class="${labelClass} sm:col-span-2 lg:col-span-3">Note for guests (kids, parking, gifts…)
+                            <textarea data-evt="${evt.id}" data-field="notes" rows="2" maxlength="600" class="${inputClass}">${esc(evt.notes)}</textarea>
                         </label>
                     </div>
-                    <p class="text-xs text-maroon-800 ${new Date(evt.end) > new Date(evt.start) ? 'hidden' : ''}" data-warn>
+                    <p class="text-xs text-maroon-800 ${endAfterStart(evt) ? 'hidden' : ''}" data-warn>
                         <i class="fa-solid fa-triangle-exclamation mr-1"></i>The end is before the start. For events that go past midnight, set the end date to the next day.
                     </p>
-                </div>
-            `).join('');
+                </div>`;
+            }).join('');
         }
 
         function addEvent() {
+            if (weddingData.events.length >= LIMITS.events) { showToast(`You can have up to ${LIMITS.events} events.`); return; }
             const evs = eventsSorted();
             const last = evs[evs.length - 1];
-            const zone = last ? last.zone : 'America/Chicago';
-            let date;
-            if (last) {
-                date = new Date(new Date(isoToZonedLocal(last.start, zone).slice(0, 10) + 'T00:00:00Z').getTime() + 86400000).toISOString().slice(0, 10);
-            } else {
-                date = new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10);
-            }
+            const zone = last ? last.zone : DEFAULT_ZONE;
+            const date = last
+                ? new Date(new Date(isoToZonedLocal(last.start, zone).slice(0, 10) + 'T00:00:00Z').getTime() + 86400000).toISOString().slice(0, 10)
+                : new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10);
             const id = Math.max(0, ...weddingData.events.map(e => e.id)) + 1;
             weddingData.events.push({
                 id, title: 'New event',
                 start: zonedLocalToIso(`${date}T19:00`, zone), end: zonedLocalToIso(`${date}T23:00`, zone),
-                zone, city: last ? last.city : '', host: '', venue: '', notes: '',
+                zone, city: last ? last.city : '', host: '', venue: '', address: '', privateAddress: false,
+                dressCode: '', livestreamUrl: '', notes: '',
                 rsvpDeadline: last ? last.rsvpDeadline : '', accent: 'bg-gold-600'
             });
             saveDraft();
@@ -1420,6 +2085,7 @@
             Object.values(weddingData.households).forEach(hh => {
                 hh.eventsInvited = hh.eventsInvited.filter(x => x !== id);
                 if (hh.rsvps) delete hh.rsvps[id];
+                if (hh.seatsByEvent) delete hh.seatsByEvent[id];
             });
             if (activeCardEventId === id) activeCardEventId = weddingData.events[0] ? weddingData.events[0].id : null;
             saveDraft();
@@ -1441,27 +2107,76 @@
                 evt[field === 'startLocal' ? 'start' : 'end'] = zonedLocalToIso(input.value, evt.zone);
             } else if (field === 'zone') {
                 // Keep the same clock time, now read in the new time zone
+                if (!isValidZone(input.value)) return;
                 const s = card.querySelector('[data-field="startLocal"]').value;
                 const en = card.querySelector('[data-field="endLocal"]').value;
                 evt.zone = input.value;
                 if (s) evt.start = zonedLocalToIso(s, evt.zone);
                 if (en) evt.end = zonedLocalToIso(en, evt.zone);
+            } else if (field === 'privateAddress') {
+                evt.privateAddress = input.checked;
+                const wrap = card.querySelector('[data-address-wrap]');
+                wrap.classList.toggle('hidden', input.checked);
+                if (input.checked) { evt.address = ''; wrap.querySelector('input').value = ''; }
+            } else if (field === 'accent') {
+                if (!ACCENT_SET.has(input.value)) return;
+                evt.accent = input.value;
+                card.querySelector('[data-accent-dot]').className = `w-3 h-3 rounded-full ${input.value}`;
+            } else if (field === 'rsvpDeadline') {
+                evt.rsvpDeadline = /^\d{4}-\d{2}-\d{2}$/.test(input.value) ? input.value : '';
             } else {
                 evt[field] = input.value;
             }
             if (field === 'title') card.querySelector('[data-title]').textContent = input.value || 'New event';
-            if (field === 'accent') card.querySelector('[data-accent-dot]').className = `w-3 h-3 rounded-full ${input.value}`;
-            card.querySelector('[data-warn]').classList.toggle('hidden', new Date(evt.end) > new Date(evt.start));
+            if (field === 'livestreamUrl') {
+                const sh = streamHint(input.value);
+                const hint = card.querySelector('[data-stream-hint]');
+                hint.textContent = sh.text;
+                hint.className = `block mt-1 font-normal text-[11px] ${sh.cls}`;
+            }
+            card.querySelector('[data-warn]').classList.toggle('hidden', endAfterStart(evt));
             saveDraft();
             refreshViews();
-            if (field === 'title') renderHouseholdsEditor();
+            if (field === 'title' || field === 'startLocal') renderHouseholdsEditor();
         }
 
         // =========================================================================
         // HOST EDITOR: GUEST LIST
         // =========================================================================
+        function householdEventRow(key, hh, evt) {
+            const k = esc(key);
+            const inv = hh.eventsInvited.includes(evt.id);
+            let controls = '';
+            if (inv) {
+                const a = attendingCount(hh, evt.id);
+                const s = seatsFor(hh, evt.id);
+                let opts;
+                if (hh.isLivestream) opts = [['', 'No reply yet'], ['y', 'Watching online'], ['n', "Won't watch"]];
+                else {
+                    opts = [['', 'No reply yet']];
+                    for (let n = s; n >= 1; n--) opts.push([String(n), `${n} coming`]);
+                    opts.push(['0', "Can't come"]);
+                }
+                const cur = a === null ? '' : hh.isLivestream ? (a > 0 ? 'y' : 'n') : String(Math.min(a, s));
+                controls = `
+                    ${hh.isLivestream ? '' : `<label class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600">Seats
+                        <input data-hh="${k}" data-evt="${evt.id}" data-field="evtSeats" type="number" min="1" max="${LIMITS.seats}" value="${s}" class="w-16 p-1.5 text-sm rounded-md border border-slate-300 bg-white"></label>`}
+                    <select data-hh="${k}" data-evt="${evt.id}" data-field="evtReply" aria-label="${esc(hh.name)}: reply for ${esc(evt.title)}" class="p-1.5 text-xs rounded-md border border-slate-300 bg-white">
+                        ${opts.map(([v, l]) => `<option value="${v}" ${v === cur ? 'selected' : ''}>${l}</option>`).join('')}
+                    </select>`;
+            }
+            return `
+                <div class="flex flex-wrap items-center gap-2 p-2 rounded-lg border ${inv ? 'bg-emerald-50/60 border-emerald-300' : 'border-slate-200'}">
+                    <label class="flex-1 min-w-[9rem] inline-flex items-center gap-2 text-xs font-semibold text-slate-800 cursor-pointer">
+                        <input data-hh="${k}" data-field="event" value="${evt.id}" type="checkbox" ${inv ? 'checked' : ''} class="w-4 h-4 rounded text-emerald-700">
+                        <span>${esc(evt.title)} <span class="font-normal text-slate-500">${esc(fmtShortDay(evt.start, evt.zone))}</span></span>
+                    </label>
+                    ${controls}
+                </div>`;
+        }
+
         function renderHouseholdsEditor() {
-            const wrap = document.getElementById('households-editor');
+            const wrap = byId('households-editor');
             const keys = Object.keys(weddingData.households);
             if (!keys.length) {
                 wrap.innerHTML = '<p class="lg:col-span-2 text-sm text-slate-500 bg-white rounded-2xl border border-slate-200 p-6 text-center">No guests yet. Tap <strong>Add a family / group</strong>.</p>';
@@ -1470,58 +2185,65 @@
             const evs = eventsSorted();
             wrap.innerHTML = keys.map(key => {
                 const hh = weddingData.households[key];
+                const k = esc(key);
                 const phone = normalizePhone(hh.phone);
+                const isNew = !PUBLISHED_DATA.households[key];
+                const zoneOptions = [['', 'Nothing extra'],...ZONES.map(z => [z[0], z[1]])];
                 return `
-                <div class="bg-white border border-slate-200 rounded-2xl p-4 md:p-5 space-y-4 shadow-sm" data-hh-card="${esc(key)}">
-                    <div class="flex items-center justify-between gap-2">
-                        <h5 class="font-bold text-slate-900" data-hh-title>${esc(hh.name) || 'New family'}</h5>
-                        <button type="button" data-action="delete-household" data-hh="${esc(key)}" class="tap px-2 text-xs text-maroon-800 hover:underline"><i class="fa-regular fa-trash-can mr-1"></i>Remove</button>
+                <div class="bg-white border border-slate-200 rounded-2xl p-4 md:p-5 space-y-4 shadow-sm" data-hh-card="${k}">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <h5 class="font-bold text-slate-900" data-hh-title>${esc(hh.name) || 'New family'}</h5>
+                            ${isNew ? '<span class="inline-block mt-1 text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300">New: their link works once you publish (Step 6)</span>' : ''}
+                        </div>
+                        <button type="button" data-action="delete-household" data-hh="${k}" class="tap px-2 text-xs text-maroon-800 hover:underline"><i class="fa-regular fa-trash-can mr-1"></i>Remove</button>
                     </div>
                     <div class="grid gap-3 sm:grid-cols-2">
                         <label class="${labelClass} sm:col-span-2">Family or group name (used in their greeting: “Dear …”)
-                            <input data-hh="${esc(key)}" data-field="name" type="text" value="${esc(hh.name)}" class="${inputClass}">
+                            <input data-hh="${k}" data-field="name" type="text" maxlength="120" value="${esc(hh.name)}" class="${inputClass}">
                         </label>
                         <label class="${labelClass}">WhatsApp number
-                            <input data-hh="${esc(key)}" data-field="phone" type="tel" value="${esc(hh.phone)}" placeholder="e.g. 0300 1234567 or +1 713 555 0101" class="${inputClass}">
-                            <span data-phone-hint class="block mt-1 font-normal text-[11px] ${phone.ok ? 'text-emerald-700' : 'text-maroon-800'}">${phoneHint(phone)}</span>
+                            <input data-hh="${k}" data-field="phone" type="tel" maxlength="40" value="${esc(hh.phone)}" placeholder="e.g. 0300 1234567 or +1 713 555 0101" class="${inputClass}">
+                            <span data-phone-hint class="block mt-1 font-normal text-[11px] ${phone.ok ? 'text-emerald-700' : 'text-maroon-800'}">${esc(phoneHint(phone))}</span>
                         </label>
                         <label class="${labelClass}">Seats at each event
-                            <input data-hh="${esc(key)}" data-field="seats" type="number" min="1" max="50" value="${hh.isLivestream ? '' : esc(hh.seats)}" ${hh.isLivestream ? 'disabled' : ''} class="${inputClass} disabled:bg-slate-100">
-                            <span class="block mt-1 font-normal text-[11px] text-slate-500">How many people from this family can come to each event.</span>
+                            <input data-hh="${k}" data-field="seats" type="number" min="1" max="${LIMITS.seats}" value="${hh.isLivestream ? '' : hh.seats}" ${hh.isLivestream ? 'disabled' : ''} class="${inputClass} disabled:bg-slate-100">
+                            <span class="block mt-1 font-normal text-[11px] text-slate-500">People from this family per event. Change single events below.</span>
                         </label>
                         <label class="sm:col-span-2 flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
-                            <input data-hh="${esc(key)}" data-field="isLivestream" type="checkbox" ${hh.isLivestream ? 'checked' : ''} class="w-4 h-4 rounded text-emerald-700">
+                            <input data-hh="${k}" data-field="isLivestream" type="checkbox" ${hh.isLivestream ? 'checked' : ''} class="w-4 h-4 rounded text-emerald-700">
                             Watching online only (livestream, no seats)
+                        </label>
+                        <label class="${labelClass} sm:col-span-2">Also show event times in (optional)
+                            <select data-hh="${k}" data-field="timeZone" class="${inputClass}">
+                                ${zoneOptions.map(([v, l]) => `<option value="${esc(v)}" ${v === hh.timeZone ? 'selected' : ''}>${esc(l)}</option>`).join('')}
+                            </select>
+                            <span class="block mt-1 font-normal text-[11px] text-slate-500">Handy for family abroad, e.g. Pakistan time for relatives in Karachi.</span>
                         </label>
                     </div>
                     <fieldset>
-                        <legend class="${labelClass} mb-2">Invited to</legend>
-                        <div class="flex flex-wrap gap-2">
-                            ${evs.map(evt => `
-                                <label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 text-xs font-semibold cursor-pointer has-[:checked]:bg-emerald-50 has-[:checked]:border-emerald-300">
-                                    <input data-hh="${esc(key)}" data-field="event" value="${evt.id}" type="checkbox" ${hh.eventsInvited.includes(evt.id) ? 'checked' : ''} class="w-4 h-4 rounded text-emerald-700">
-                                    ${esc(evt.title)}
-                                </label>`).join('') || '<span class="text-xs text-slate-500">Add events in Step 2 first.</span>'}
+                        <legend class="${labelClass} mb-2">Invited to · seats · their reply</legend>
+                        <div class="space-y-2">
+                            ${evs.map(evt => householdEventRow(key, hh, evt)).join('') || '<span class="text-xs text-slate-500">Add events in Step 2 first.</span>'}
                         </div>
                     </fieldset>
+                    <label class="${labelClass}">Note from them (food, access, messages)
+                        <textarea data-hh="${k}" data-field="note" rows="2" maxlength="500" class="${inputClass}">${esc(hh.note)}</textarea>
+                    </label>
                     <div class="flex flex-wrap items-center gap-2 bg-slate-50 rounded-lg p-2.5 border border-slate-200">
                         <span class="text-[11px] font-bold text-slate-600 uppercase">Personal link</span>
                         <code class="text-[11px] text-gold-700 break-all flex-1">${esc(personalLink(key))}</code>
-                        <button type="button" data-action="copy-link" data-hh="${esc(key)}" class="tap px-3 rounded-lg bg-white border border-slate-300 text-xs font-semibold hover:bg-slate-100"><i class="fa-regular fa-copy mr-1"></i>Copy</button>
-                        <button type="button" data-action="preview-household" data-hh="${esc(key)}" class="tap px-3 rounded-lg bg-white border border-slate-300 text-xs font-semibold hover:bg-slate-100"><i class="fa-solid fa-eye mr-1"></i>Preview</button>
+                        <button type="button" data-action="copy-link" data-hh="${k}" class="tap px-3 rounded-lg bg-white border border-slate-300 text-xs font-semibold hover:bg-slate-100"><i class="fa-regular fa-copy mr-1"></i>Copy</button>
+                        <button type="button" data-action="preview-household" data-hh="${k}" class="tap px-3 rounded-lg bg-white border border-slate-300 text-xs font-semibold hover:bg-slate-100"><i class="fa-solid fa-eye mr-1"></i>Preview</button>
                     </div>
                 </div>`;
             }).join('');
         }
 
-        function phoneHint(phone) {
-            if (!phone.e164) return 'Add a number to send this family their link on WhatsApp.';
-            return phone.ok ? `✓ WhatsApp will use ${phone.e164}` : `⚠ Please add the country code, e.g. +92 or +1 (now: ${phone.e164})`;
-        }
-
         function addHousehold() {
+            if (Object.keys(weddingData.households).length >= LIMITS.households) { showToast('Your guest list is full.'); return; }
             const key = newHouseholdCode();
-            weddingData.households[key] = { name: 'New family', eventsInvited: [], seats: 2, phone: '', isLivestream: false, rsvps: {}, note: '' };
+            weddingData.households[key] = { name: 'New family', eventsInvited: [], seats: 2, seatsByEvent: {}, phone: '', isLivestream: false, timeZone: '', rsvps: {}, note: '' };
             saveDraft();
             renderHouseholdsEditor();
             refreshViews();
@@ -1539,6 +2261,20 @@
             refreshViews();
         }
 
+        // Keep answers and per-event seats within the family's seats
+        function tidyHousehold(hh) {
+            hh.seatsByEvent = hh.seatsByEvent || {};
+            hh.rsvps = hh.rsvps || {};
+            Object.keys(hh.seatsByEvent).forEach(id => {
+                if (!hh.eventsInvited.includes(Number(id)) || hh.seatsByEvent[id] === hh.seats || hh.isLivestream) delete hh.seatsByEvent[id];
+            });
+            Object.keys(hh.rsvps).forEach(id => {
+                const v = hh.rsvps[id];
+                if (!hh.eventsInvited.includes(Number(id))) delete hh.rsvps[id];
+                else if (typeof v === 'number' && v > seatsFor(hh, Number(id))) hh.rsvps[id] = seatsFor(hh, Number(id));
+            });
+        }
+
         function onHouseholdInput(e) {
             const input = e.target;
             const key = input.dataset.hh;
@@ -1546,6 +2282,9 @@
             const hh = weddingData.households[key];
             if (!hh || !field) return;
             const card = input.closest('[data-hh-card]');
+            const id = Number(input.dataset.evt);
+            hh.rsvps = hh.rsvps || {};
+            hh.seatsByEvent = hh.seatsByEvent || {};
 
             if (field === 'name') {
                 hh.name = input.value;
@@ -1557,44 +2296,75 @@
                 hint.textContent = phoneHint(p);
                 hint.className = `block mt-1 font-normal text-[11px] ${p.ok ? 'text-emerald-700' : 'text-maroon-800'}`;
             } else if (field === 'seats') {
-                const n = Math.max(1, Math.min(50, parseInt(input.value, 10) || 1));
-                hh.seats = n;
-                Object.keys(hh.rsvps || {}).forEach(id => { if (typeof hh.rsvps[id] === 'number' && hh.rsvps[id] > n) hh.rsvps[id] = n; });
+                const n = parseInt(input.value, 10);
+                if (!(n >= 1)) return;              // wait until a real number is typed
+                hh.seats = Math.min(LIMITS.seats, n);
+            } else if (field === 'evtSeats') {
+                const n = parseInt(input.value, 10);
+                if (!(n >= 1)) return;
+                hh.seatsByEvent[id] = Math.min(LIMITS.seats, n);
+            } else if (field === 'evtReply') {
+                const v = input.value;
+                if (v === '') delete hh.rsvps[id];
+                else hh.rsvps[id] = hh.isLivestream ? v === 'y' : Math.min(parseInt(v, 10) || 0, seatsFor(hh, id));
             } else if (field === 'isLivestream') {
                 hh.isLivestream = input.checked;
-                hh.seats = input.checked ? 0 : Math.max(1, hh.seats || 2);
+                hh.seats = input.checked ? 0 : 2;
+                hh.seatsByEvent = {};
                 hh.rsvps = {};  // answers change meaning (seats vs online), so ask again
                 saveDraft();
                 renderHouseholdsEditor();
                 refreshViews();
                 return;
+            } else if (field === 'timeZone') {
+                hh.timeZone = isValidZone(input.value) ? input.value : '';
             } else if (field === 'event') {
-                const id = Number(input.value);
                 hh.eventsInvited = input.checked
-                    ? [...new Set([...hh.eventsInvited, id])]
-                    : hh.eventsInvited.filter(x => x !== id);
-                if (!input.checked && hh.rsvps) delete hh.rsvps[id];
+                    ? [...new Set([...hh.eventsInvited, id || Number(input.value)])]
+                    : hh.eventsInvited.filter(x => x !== Number(input.value));
+                tidyHousehold(hh);
+                saveDraft();
+                renderHouseholdsEditor();
+                refreshViews();
+                return;
+            } else if (field === 'note') {
+                hh.note = input.value;
             }
             saveDraft();
             refreshViews();
         }
+        // Number boxes: tidy up and redraw once the host has finished typing
+        function onHouseholdChange(e) {
+            const field = e.target.dataset.field;
+            if (field !== 'seats' && field !== 'evtSeats') return;
+            const hh = weddingData.households[e.target.dataset.hh];
+            if (!hh) return;
+            tidyHousehold(hh);
+            saveDraft();
+            renderHouseholdsEditor();
+            refreshViews();
+        }
 
         function wireEditors() {
-            document.getElementById('couple-editor').addEventListener('input', e => {
+            const onCouple = e => {
                 const field = e.target.dataset.couple;
-                if (!field) return;
+                if (!field || !(field in COUPLE_FIELDS)) return;
                 weddingData.couple[field] = e.target.value;
+                if (field === 'rsvpWhatsApp') updateRsvpPhoneHint();
                 saveDraft();
                 refreshViews();
-            });
-            const eventsEditor = document.getElementById('events-editor');
+            };
+            byId('couple-editor').addEventListener('input', onCouple);
+            byId('rsvp-contact-editor').addEventListener('input', onCouple);
+            const eventsEditor = byId('events-editor');
             eventsEditor.addEventListener('input', onEventInput);
             eventsEditor.addEventListener('click', e => {
                 const btn = e.target.closest('[data-action="delete-event"]');
                 if (btn) deleteEvent(Number(btn.dataset.evt));
             });
-            const hhEditor = document.getElementById('households-editor');
+            const hhEditor = byId('households-editor');
             hhEditor.addEventListener('input', onHouseholdInput);
+            hhEditor.addEventListener('change', onHouseholdChange);
             hhEditor.addEventListener('click', e => {
                 const btn = e.target.closest('[data-action]');
                 if (!btn) return;
@@ -1603,42 +2373,105 @@
                 if (btn.dataset.action === 'copy-link') copyText(personalLink(key), 'Link copied');
                 if (btn.dataset.action === 'preview-household') { changeHousehold(key, true); switchViewMode('guest'); }
             });
-            document.getElementById('whatsapp-table-body').addEventListener('click', e => {
+            byId('whatsapp-table-body').addEventListener('click', e => {
                 const btn = e.target.closest('[data-action="copy-link"]');
                 if (btn) copyText(personalLink(btn.dataset.hh), 'Link copied');
             });
         }
 
         function copyText(text, message) {
+            const fallback = () => window.prompt('Copy this text:', text);
             if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(text).then(() => showToast(message), () => window.prompt('Copy this link:', text));
+                navigator.clipboard.writeText(text).then(() => showToast(message), fallback);
             } else {
-                window.prompt('Copy this link:', text);
+                fallback();
             }
         }
 
         // =========================================================================
-        // HOST: GUEST TABLE, STATS & WHATSAPP
+        // HOST: PASTE RSVPs FROM WHATSAPP
+        // Looks for the line every guest message ends with: [RSVP CODE | 1:4 2:0 4:y]
         // =========================================================================
-        function renderHostTables() {
-            const tbody = document.getElementById('household-table-body');
-            const keys = Object.keys(weddingData.households);
-            const evs = eventsSorted();
+        function importRsvpText() {
+            const box = byId('rsvp-import-text');
+            const text = box.value;
+            const re = /\[RSVP\s+([A-Za-z0-9]{1,12})\s*\|([^\]]*)\]/g;
+            const done = [], problems = [];
+            let m, prevEnd = 0;
+            while ((m = re.exec(text))) {
+                const segment = text.slice(prevEnd, m.index);
+                prevEnd = re.lastIndex;
+                const code = m[1].toUpperCase();
+                const hh = weddingData.households[code];
+                if (!hh) { problems.push(`An RSVP with code ${code} isn't on your guest list (was the family removed?).`); continue; }
+                hh.rsvps = hh.rsvps || {};
+                let count = 0;
+                for (const p of m[2].matchAll(/(\d+)\s*:\s*(\d+|y|n)/gi)) {
+                    const id = Number(p[1]);
+                    if (!hh.eventsInvited.includes(id)) continue;
+                    const v = p[2].toLowerCase();
+                    if (hh.isLivestream) hh.rsvps[id] = v === 'y' || (v !== 'n' && Number(v) > 0);
+                    else hh.rsvps[id] = v === 'y' ? seatsFor(hh, id) : v === 'n' ? 0 : Math.min(Number(v), seatsFor(hh, id));
+                    count++;
+                }
+                const notes = [...segment.matchAll(/^[^\S\n]*\*?Note:\*?[^\S\n]*(.+)$/gim)];
+                if (notes.length) hh.note = cleanStr(notes[notes.length - 1][1], 500);
+                done.push(`${hh.name}: ${plural(count, 'answer')} updated${notes.length ? ' + note' : ''}`);
+            }
+            const result = byId('rsvp-import-result');
+            if (!done.length && !problems.length) {
+                result.innerHTML = `<p class="text-xs text-maroon-800 bg-red-50 border border-red-200 rounded-lg p-3"><i class="fa-solid fa-triangle-exclamation mr-1"></i>No RSVP found. Please copy the whole WhatsApp message, including its last line that starts with <strong>[RSVP</strong>.</p>`;
+                return;
+            }
+            if (done.length) {
+                saveDraft();
+                renderHouseholdsEditor();
+                refreshViews();
+                box.value = '';
+            }
+            result.innerHTML =
+                (done.length ? `<ul class="text-xs text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-lg p-3 space-y-1">${done.map(d => `<li><i class="fa-solid fa-check mr-1"></i>${esc(d)}</li>`).join('')}</ul>` : '') +
+                (problems.length ? `<ul class="mt-2 text-xs text-maroon-800 bg-red-50 border border-red-200 rounded-lg p-3 space-y-1">${problems.map(d => `<li><i class="fa-solid fa-triangle-exclamation mr-1"></i>${esc(d)}</li>`).join('')}</ul>` : '');
+            if (done.length) showToast('Guest list updated. Publish (Step 6) when you like; RSVPs are only for you.');
+        }
 
-            tbody.innerHTML = keys.length ? '' : '<tr><td colspan="6" class="p-6 text-center text-slate-500">No guests yet.</td></tr>';
-            let guestsComing = 0, notes = 0;
+        // =========================================================================
+        // HOST: TOTALS, GUEST TABLE, STATS & WHATSAPP
+        // =========================================================================
+        function eventTotals() {
+            const keys = Object.keys(weddingData.households);
+            return eventsSorted().map(evt => {
+                const t = { evt, seats: 0, coming: 0, cant: 0, waiting: 0, online: 0, families: 0 };
+                keys.forEach(k => {
+                    const hh = weddingData.households[k];
+                    if (!hh.eventsInvited.includes(evt.id)) return;
+                    t.families++;
+                    const a = attendingCount(hh, evt.id);
+                    if (hh.isLivestream) { if (a === null) t.waiting++; else if (a > 0) t.online++; else t.cant++; return; }
+                    t.seats += seatsFor(hh, evt.id);
+                    if (a === null) t.waiting++; else if (a > 0) t.coming += a; else t.cant++;
+                });
+                return t;
+            });
+        }
+
+        function renderHostTables() {
+            const tbody = byId('household-table-body');
+            const keys = Object.keys(weddingData.households);
+            tbody.innerHTML = keys.length ? '' : '<tr><td colspan="5" class="p-6 text-center text-slate-500">No guests yet.</td></tr>';
+            let notes = 0, replied = 0;
 
             keys.forEach(key => {
                 const hh = weddingData.households[key];
                 const status = rsvpStatus(hh);
-                if (!hh.isLivestream) guestsComing += Math.max(0, ...hh.eventsInvited.map(id => attendingCount(hh, id) || 0));
+                if (status !== 'Waiting for reply') replied++;
                 if (hh.note) notes++;
-
                 const eventBadges = householdEvents(hh).map(evt => {
                     const a = attendingCount(hh, evt.id);
-                    const [cls, txt] = a === null ? ['bg-slate-50 text-slate-500 border-slate-200', '?']
+                    const s = seatsFor(hh, evt.id);
+                    const [cls, txt] = a === null ? ['bg-slate-50 text-slate-500 border-slate-200', hh.isLivestream ? '?' : `? / ${s}`]
                         : a === 0 ? ['bg-red-50 text-maroon-800 border-red-200', '✗']
-                        : ['bg-emerald-100 text-emerald-900 border-emerald-200', hh.isLivestream ? 'online' : a];
+                        : ['bg-emerald-100 text-emerald-900 border-emerald-200', hh.isLivestream ? 'online' : `${a} / ${s}`];
                     return `<span class="inline-block px-1.5 py-0.5 text-[10px] rounded font-semibold border mr-1 mb-1 ${cls}">${esc(evt.title)} · ${txt}</span>`;
                 }).join('') || '<span class="text-slate-400">No events</span>';
                 const phone = normalizePhone(hh.phone);
@@ -1652,7 +2485,6 @@
                         ${hh.isLivestream ? '<span class="block text-[10px] text-teal-700 font-normal">Watching online</span>' : ''}
                     </td>
                     <td class="p-3.5">${eventBadges}</td>
-                    <td class="p-3.5 text-center font-bold text-emerald-900">${hh.isLivestream ? '—' : hh.seats}</td>
                     <td class="p-3.5">
                         <span class="block text-slate-800 font-medium">${esc(phone.e164) || '—'}</span>
                         ${hh.phone && hh.phone !== phone.e164 ? `<span class="text-[10px] text-slate-400">typed as ${esc(hh.phone)}</span>` : ''}
@@ -1663,34 +2495,46 @@
                 tbody.appendChild(tr);
             });
 
-            // Biggest event = most seats reserved at one event
-            let biggest = null;
-            evs.forEach(evt => {
-                const seats = keys.reduce((sum, k) => {
-                    const hh = weddingData.households[k];
-                    return sum + (!hh.isLivestream && hh.eventsInvited.includes(evt.id) ? hh.seats : 0);
-                }, 0);
-                if (!biggest || seats > biggest.seats) biggest = { title: evt.title, seats };
-            });
+            const totals = eventTotals();
+            byId('event-totals-body').innerHTML = totals.length ? totals.map(t => `
+                <tr class="align-top">
+                    <td class="p-3"><span class="font-bold text-slate-900">${esc(t.evt.title)}</span> <span class="block text-[10px] text-slate-500">${esc(fmtShortDay(t.evt.start, t.evt.zone))} · ${plural(t.families, 'family', 'families')}</span></td>
+                    <td class="p-3 text-center font-semibold">${t.seats}</td>
+                    <td class="p-3 text-center font-bold text-emerald-800">${t.coming}${t.online ? `<span class="block text-[10px] font-semibold text-teal-700">+${plural(t.online, 'family', 'families')} online</span>` : ''}</td>
+                    <td class="p-3 text-center">${t.cant ? plural(t.cant, 'family', 'families') : '—'}</td>
+                    <td class="p-3 text-center ${t.waiting ? 'text-amber-800 font-semibold' : ''}">${t.waiting ? plural(t.waiting, 'family', 'families') : '—'}</td>
+                </tr>`).join('') : '<tr><td colspan="5" class="p-6 text-center text-slate-500">No events yet.</td></tr>';
 
+            const biggest = totals.reduce((best, t) => (!best || t.seats > best.seats ? t : best), null);
             const stat = (label, value, small, color) => `
                 <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm text-center">
                     <span class="text-xs text-slate-500 font-medium block">${label}</span>
                     <span class="text-2xl font-bold ${color}">${value}</span>
                     ${small ? `<span class="block text-[11px] text-slate-500">${small}</span>` : ''}
                 </div>`;
-            document.getElementById('guest-stats').innerHTML =
+            byId('guest-stats').innerHTML =
                 stat('Families invited', keys.length, '', 'text-slate-900') +
-                stat('Biggest event', biggest ? biggest.seats : 0, biggest ? `seats reserved at ${esc(biggest.title)}` : '', 'text-emerald-900') +
-                stat('Guests coming', guestsComing, 'people who said yes to at least one event', 'text-gold-600') +
-                stat('Notes to read', notes, 'food, access & messages', 'text-maroon-800');
+                stat('Replies received', replied, `${keys.length - replied} still to reply`, 'text-emerald-900') +
+                stat('Biggest event', biggest ? biggest.seats : 0, biggest ? `seats reserved at ${esc(biggest.evt.title)}` : '', 'text-gold-600') +
+                stat('Notes to read', notes, 'food, access &amp; messages', 'text-maroon-800');
 
             renderWhatsAppList();
         }
 
+        function headcountSummaryText() {
+            const lines = [`${coupleShort()}: RSVP summary (${fmtSaved(Date.now())})`, ''];
+            eventTotals().forEach(t => {
+                lines.push(`${t.evt.title} (${fmtShortDay(t.evt.start, t.evt.zone)}): ${t.coming} coming of ${t.seats} seats`
+                    + (t.online ? `, ${plural(t.online, 'family', 'families')} online` : '')
+                    + (t.waiting ? `, ${plural(t.waiting, 'family', 'families')} still to reply` : ''));
+            });
+            return lines.join('\n');
+        }
+        function copyHeadcountSummary() { copyText(headcountSummaryText(), 'Summary copied'); }
+
         function renderWhatsAppList() {
-            const tbody = document.getElementById('whatsapp-table-body');
-            const lang = document.getElementById('wa-lang-toggle').value;
+            const tbody = byId('whatsapp-table-body');
+            const lang = byId('wa-lang-toggle').value;
             const c = weddingData.couple;
             const keys = Object.keys(weddingData.households);
             tbody.innerHTML = keys.length ? '' : '<tr><td colspan="4" class="p-6 text-center text-slate-500">No guests yet.</td></tr>';
@@ -1702,18 +2546,19 @@
                     ? `السلام علیکم ${hh.name}! ${firstName(c.brideUr) || firstName(c.brideEn)} اور ${firstName(c.groomUr) || firstName(c.groomEn)} کی شادی کی تقریبات میں آپ کو دل سے مدعو کیا جاتا ہے۔ اپنی دعوت دیکھنے اور جواب دینے کے لیے یہ لنک کھولیں: ${link}`
                     : `Assalam-o-Alaikum ${hh.name}! With joy, ${coupleShort()} invite you to celebrate their wedding. Your personal invitation and RSVP: ${link}`;
                 const phone = normalizePhone(hh.phone);
-                const waUrl = phone.e164 ? `https://wa.me/${phone.e164.replace('+', '')}?text=${encodeURIComponent(message)}` : '';
+                const waUrl = phone.e164 ? `https://wa.me/${phone.e164.slice(1)}?text=${encodeURIComponent(message)}` : '';
+                const isNew = !PUBLISHED_DATA.households[key];
 
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
-                    <td class="p-3 font-bold text-slate-900">${esc(hh.name)}</td>
+                    <td class="p-3 font-bold text-slate-900">${esc(hh.name)}${isNew ? '<span class="block text-[10px] font-semibold text-amber-800">Publish first: link not live yet</span>' : ''}</td>
                     <td class="p-3 font-mono text-xs ${phone.ok ? '' : 'text-maroon-800'}">${phone.e164 ? esc(phone.e164) + (phone.ok ? '' : ' ⚠') : 'No number yet'}</td>
                     <td class="p-3">
                         <span class="font-mono text-xs text-gold-700">#h=${esc(key)}</span>
                         <button type="button" data-action="copy-link" data-hh="${esc(key)}" class="ml-2 text-[11px] font-semibold text-emerald-800 underline">Copy link</button>
                     </td>
                     <td class="p-3 text-right">
-                        ${waUrl ? `<a href="${waUrl}" target="_blank" rel="noopener" class="tap bg-emerald-700 hover:bg-emerald-800 text-white text-xs px-3 rounded-lg font-bold inline-flex items-center gap-1">
+                        ${waUrl ? `<a href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer" class="tap bg-emerald-700 hover:bg-emerald-800 text-white text-xs px-3 rounded-lg font-bold inline-flex items-center gap-1">
                             <i class="fa-brands fa-whatsapp"></i><span>Send</span></a>`
                             : '<span class="text-[11px] text-slate-400">Add a number in Step 3</span>'}
                     </td>
@@ -1728,18 +2573,20 @@
         function renderPrintables() {
             const evs = eventsSorted();
             if (!eventById(activeCardEventId)) activeCardEventId = evs[0] ? evs[0].id : null;
-            document.getElementById('card-event-buttons').innerHTML = evs.map(evt => `
+            byId('card-event-buttons').innerHTML = evs.map(evt => `
                 <button type="button" onclick="renderPrintableCard(${evt.id})" class="tap px-4 rounded-lg text-xs font-bold border transition ${evt.id === activeCardEventId
                     ? 'bg-emerald-900 text-white border-emerald-900' : 'bg-white text-emerald-900 border-emerald-900/30 hover:bg-emerald-50'}">${esc(evt.title)}</button>
             `).join('') || '<span class="text-xs text-slate-500">Add an event first.</span>';
 
             const evt = eventById(activeCardEventId);
             if (!evt) return;
-            document.getElementById('card-event-title').textContent = evt.title;
-            document.getElementById('card-couple').textContent = coupleShort();
-            document.getElementById('card-event-day').textContent = fmtDay(evt.start, evt.zone, true);
-            document.getElementById('card-event-time').textContent = `${fmtTime(evt.start, evt.zone)} – ${fmtTime(evt.end, evt.zone)}`;
-            document.getElementById('card-event-venue').textContent = evt.venue;
+            byId('card-event-title').textContent = evt.title;
+            byId('card-couple').textContent = coupleShort();
+            byId('card-event-day').textContent = fmtDay(evt.start, evt.zone, true);
+            byId('card-event-time').textContent = endAfterStart(evt) ? `${fmtTime(evt.start, evt.zone)} – ${fmtTime(evt.end, evt.zone)}` : fmtTime(evt.start, evt.zone);
+            // Private homes: venue name and city only, never a street address
+            byId('card-event-venue').textContent = [evt.venue, evt.privateAddress ? evt.city : (evt.address || evt.city)].filter(Boolean).join(', ');
+            byId('card-event-dress').textContent = evt.dressCode ? `Dress code: ${evt.dressCode}` : '';
         }
 
         function renderPrintableCard(id) {
@@ -1748,10 +2595,10 @@
         }
 
         function printCard() {
-            const art = document.getElementById('printable-card-art').cloneNode(true);
+            const art = byId('printable-card-art').cloneNode(true);
             art.removeAttribute('id');
             art.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
-            document.getElementById('print-trim').replaceChildren(art);
+            byId('print-trim').replaceChildren(art);
             document.body.classList.add('print-card-mode');
             const done = () => { document.body.classList.remove('print-card-mode'); window.removeEventListener('afterprint', done); };
             window.addEventListener('afterprint', done);
@@ -1769,22 +2616,26 @@
             };
             const evs = eventsSorted();
             const keys = Object.keys(weddingData.households);
-            const totals = evs.map(() => 0);
-            const rows = [['Family / Group', 'Link code', 'WhatsApp', 'Seats per event', ...evs.map(e => `${e.title} (coming)`), 'RSVP', 'Note from them']];
+            const totals = eventTotals();
+            const rows = [['Family / Group', 'Link code', 'WhatsApp chat', 'Seats per event', ...evs.map(e => `${e.title} (coming)`), 'RSVP', 'Note from them']];
 
             keys.forEach(key => {
                 const hh = weddingData.households[key];
-                const perEvent = evs.map((evt, i) => {
+                const r = seatRange(hh);
+                const perEvent = evs.map(evt => {
                     if (!hh.eventsInvited.includes(evt.id)) return '';
                     const a = attendingCount(hh, evt.id);
                     if (a === null) return 'No reply';
                     if (hh.isLivestream) return a > 0 ? 'Online' : 'No';
-                    totals[i] += a;
                     return a;
                 });
-                rows.push([hh.name, key, normalizePhone(hh.phone).e164, hh.isLivestream ? 'Online' : hh.seats, ...perEvent, rsvpStatus(hh), hh.note || '']);
+                const ph = normalizePhone(hh.phone);
+                // "wa.me/923001234567": plain text in Excel (no formula, no 9.2E+11), and opens their chat
+                rows.push([hh.name, key, ph.e164 ? `wa.me/${ph.e164.slice(1)}` : '', hh.isLivestream ? 'Online' : (r.same ? r.max : `${r.min}-${r.max}`), ...perEvent, rsvpStatus(hh), hh.note || '']);
             });
-            rows.push(['TOTAL COMING', '', '', '', ...totals, '', '']);
+            rows.push(['TOTAL COMING', '', '', '', ...totals.map(t => t.coming), '', '']);
+            rows.push(['SEATS RESERVED', '', '', '', ...totals.map(t => t.seats), '', '']);
+            rows.push(['FAMILIES STILL TO REPLY', '', '', '', ...totals.map(t => t.waiting), '', '']);
 
             const csv = '\uFEFF' + rows.map(r => r.map(v => typeof v === 'number' ? v : csvCell(v)).join(',')).join('\r\n') + '\r\n';
             downloadBlob(csv, 'text/csv;charset=utf-8', 'Wedding_Caterer_Headcount.csv');
@@ -1792,21 +2643,64 @@
         }
 
         // =========================================================================
-        // PUBLISH: download this website with your data baked in
+        // SAVE & PUBLISH: backup files and the website file
         // =========================================================================
+        function todayStamp() { return new Date().toISOString().slice(0, 10); }
+
+        function downloadBackup() {
+            const payload = { app: 'wedding-invitation', version: 2, savedAt: new Date().toISOString(), data: weddingData };
+            downloadBlob(JSON.stringify(payload, null, 2), 'application/json', `Wedding_Backup_${todayStamp()}.json`);
+            showToast('Backup downloaded. Keep it somewhere safe and private.');
+        }
+
+        function restoreBackup(input) {
+            const file = input.files && input.files[0];
+            input.value = '';
+            if (!file) return;
+            if (file.size > 2 * 1024 * 1024) { showToast("That file is too big to be a backup."); return; }
+            const reader = new FileReader();
+            reader.onload = () => {
+                let data, when = '';
+                try {
+                    const parsed = JSON.parse(String(reader.result));
+                    const raw = parsed && parsed.app === 'wedding-invitation' && parsed.data ? parsed.data : parsed;
+                    if (parsed && parsed.savedAt && Number.isFinite(Date.parse(parsed.savedAt))) when = ` from ${fmtSaved(Date.parse(parsed.savedAt))}`;
+                    data = sanitizeData(raw);
+                    if (!data.events.length && !Object.keys(data.households).length) throw new Error('empty');
+                } catch (e) {
+                    showToast("That doesn't look like a backup file from this invitation.");
+                    return;
+                }
+                const summary = `${plural(data.events.length, 'event')}, ${plural(Object.keys(data.households).length, 'family', 'families')}`;
+                if (!confirm(`Open this backup${when} (${summary})? It replaces what's in the editor now.`)) return;
+                weddingData = data;
+                activeHouseholdKey = Object.keys(data.households)[0] || null;
+                activeCardEventId = data.events[0] ? data.events[0].id : null;
+                saveDraft();
+                renderCoupleEditor();
+                renderEventsEditor();
+                renderHouseholdsEditor();
+                refreshViews();
+                showToast('Backup opened. Remember to publish when you are happy.');
+            };
+            reader.onerror = () => showToast("Couldn't read that file.");
+            reader.readAsText(file);
+        }
+
         async function downloadSiteFile() {
             try {
-                const res = await fetch(window.location.href.split('#')[0], { cache: 'no-store' });
+                const res = await fetch(siteBase(), { cache: 'no-store' });
                 if (!res.ok) throw new Error('fetch failed');
                 let html = await res.text();
                 const block = /(<script type="application\/json" id="wedding-data">)[\s\S]*?(<\/script>)/;
                 if (!block.test(html)) throw new Error('data block not found');
 
-                const json = JSON.stringify(weddingData, null, 2).replace(/</g, '\\u003c');
+                const clean = sanitizeData(weddingData);
+                const json = JSON.stringify(clean, null, 2).replace(/</g, '\\u003c');
                 html = html.replace(block, (_, open, close) => `${open}\n${json}\n    ${close}`);
 
                 // Update the link-preview text (WhatsApp / social) with the new names and dates
-                const c = weddingData.couple;
+                const c = clean.couple;
                 const titleText = escapeHtml(`${coupleShort()} — Wedding Invitation`);
                 const descText = escapeHtml(`You're invited! View your personal event schedule and RSVP. ${heroDateRange()}${c.locationLine ? ' • ' + c.locationLine : ''}.`);
                 html = html.replace(/<title>[\s\S]*?<\/title>/, () => `<title>${titleText}</title>`)
@@ -1815,17 +2709,20 @@
                     .replace(/(<meta name="description" content=")[^"]*(")/, (_, a, b) => a + escapeHtml(`${c.brideEn} & ${c.groomEn}'s wedding celebrations. ${heroDateRange()}. View your schedule and RSVP.`) + b);
 
                 downloadBlob(html, 'text/html;charset=utf-8', 'index.html');
-                showToast('Downloaded index.html. Send it to your designer or upload it to publish.');
+                const status = byId('publish-download-status');
+                status.textContent = `✓ index.html downloaded at ${fmtSaved(Date.now())}. Now do step 2 below.`;
+                status.classList.remove('hidden');
+                showToast('Downloaded index.html. Next: put it online (step 2).');
             } catch (err) {
-                showToast('Open your live invitation website (not a saved copy) to download the file.');
+                showToast('Open your invitation from its web address (not a saved copy) to download the file.');
             }
         }
 
         // Helper Toast Notification
         let toastTimer = null;
         function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-message').innerText = msg;
+            const toast = byId('toast');
+            byId('toast-message').textContent = msg;
             toast.classList.remove('translate-y-20', 'opacity-0');
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => {
