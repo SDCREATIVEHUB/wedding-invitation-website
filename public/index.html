@@ -6,6 +6,8 @@
     <title>Ayesha &amp; Hamza — Wedding Invitation</title>
     <meta name="description" content="Ayesha Siddiqui &amp; Hamza Qureshi's wedding celebrations — Dholki, Mayun, Mehndi, Nikah, Barat and Walima, 3–13 November 2027 in Texas &amp; New Jersey. View your schedule and RSVP.">
     <meta name="theme-color" content="#064e3b">
+    <!-- Private family invitation: keep it out of Google (WhatsApp link previews still work) -->
+    <meta name="robots" content="noindex, nofollow">
     <!-- Open Graph / WhatsApp & social link previews -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Ayesha &amp; Hamza — Wedding Invitation">
@@ -496,6 +498,13 @@
         <!-- VIEW 2: HOST EDITOR (only on the #admin address; removed for guests)      -->
         <!-- ========================================================================= -->
         <section id="host-view-section" class="no-print max-w-7xl mx-auto px-4 py-8 space-y-6 hidden">
+
+            <!-- Shown only when the file was opened from a computer instead of the website -->
+            <div id="local-file-warning" class="hidden bg-red-50 border-2 border-red-200 rounded-2xl p-4 text-sm text-maroon-900 flex items-start gap-3">
+                <i class="fa-solid fa-triangle-exclamation text-maroon-800 mt-0.5"></i>
+                <p><strong>You've opened a saved copy of the file, not your website.</strong> Guest links and WhatsApp messages made here won't work for guests.
+                    Please open your invitation's web address with <strong>#admin</strong> at the end instead. You can still use <strong>Open a backup file</strong> in Step 6 there.</p>
+            </div>
 
             <!-- Editor Header -->
             <div class="bg-emerald-900 text-white rounded-3xl p-6 md:p-8 shadow-xl flex flex-wrap justify-between items-center gap-4">
@@ -1318,7 +1327,14 @@
             return n === 0 ? "can't make it" : `${n} coming`;
         }
 
-        function siteBase() { return window.location.href.split('#')[0]; }
+        // The site's own address, worked out from wherever it's opened: no URL to type or fix.
+        // Drops tracking bits like ?fbclid=… and a trailing "index.html", so every link is clean.
+        function siteBase() {
+            const { protocol, origin, pathname, href } = window.location;
+            if (protocol !== 'http:' && protocol !== 'https:') return href.split(/[?#]/)[0];
+            return origin + pathname.replace(/index\.html?$/i, '');
+        }
+        const IS_WEB_ADDRESS = /^https?:$/.test(window.location.protocol);
         function personalLink(key) { return `${siteBase()}#h=${key}`; }
         function adminLink() { return `${siteBase()}#admin`; }
         function newHouseholdCode() {
@@ -1381,6 +1397,7 @@
             if (IS_ADMIN) {
                 byId('host-toolbar').classList.remove('hidden');
                 byId('admin-address').textContent = adminLink();
+                byId('local-file-warning').classList.toggle('hidden', IS_WEB_ADDRESS);
                 wireEditors();
                 renderCoupleEditor();
                 renderEventsEditor();

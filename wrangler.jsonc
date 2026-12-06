@@ -7,7 +7,10 @@
 
   // Static site: no server code, just files.
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    // A mistyped or cut-off address (e.g. /invite or /index) shows the invitation's
+    // welcome page instead of a bare "404 Not Found".
+    "not_found_handling": "single-page-application"
   },
 
   // Keep https://wedding-invitation-website.sdcreativehub.workers.dev on,

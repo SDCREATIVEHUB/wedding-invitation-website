@@ -26,6 +26,12 @@ README.md
 
 Give buyers the `#admin` address (the editor shows it with a **Copy** button so they can bookmark it).
 
+All links (personal guest links, WhatsApp messages, calendar files, the editor address) are built from the address the
+page is opened at, with tracking bits like `?fbclid=…` and a trailing `index.html` removed, so nobody types URLs.
+If the file is opened from a computer (`file://`) instead of the website, the editor shows a red warning, because links made there won't work for guests.
+Mistyped paths (e.g. `/invite`) show the welcome page instead of a 404 (`not_found_handling` in `wrangler.jsonc`),
+and the site asks search engines not to index it (`X-Robots-Tag` in `_headers` plus a robots meta tag).
+
 ## Editing content (no code needed)
 
 1. Open the site's address with `#admin` at the end.
