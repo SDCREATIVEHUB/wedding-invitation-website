@@ -1,0 +1,20 @@
+// Cloudflare Workers settings for the wedding invitation site.
+// Only the files inside ./public are published; README.md, .gitignore and this file stay private.
+{
+  // Must match the Worker's name in the Cloudflare dashboard.
+  "name": "wedding-invitation-website",
+  "compatibility_date": "2026-12-01",
+
+  // Static site: no server code, just files.
+  "assets": {
+    "directory": "./public"
+  },
+
+  // Keep https://wedding-invitation-website.sdcreativehub.workers.dev on,
+  // and allow preview links for non-main branches.
+  "workers_dev": true,
+  "preview_urls": true,
+
+  // Required by `npx wrangler preview` (Cloudflare's preview builds for non-main branches).
+  "previews": {}
+}

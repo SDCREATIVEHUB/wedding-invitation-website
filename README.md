@@ -6,12 +6,14 @@ Live: https://wedding-invitation-website.sdcreativehub.workers.dev/
 ## Folder structure
 
 ```
-index.html          the whole site (HTML + Tailwind classes + inline JS + wedding data)
-_headers            Cloudflare security/caching headers
+public/             everything in here is published (and nothing else)
+  index.html        the whole site (HTML + Tailwind classes + inline JS + wedding data)
+  _headers          Cloudflare security/caching headers
+  assets/
+    images/         photos, OG preview image (use lowercase-hyphenated names)
+wrangler.jsonc      Cloudflare settings (Worker name, publish folder, preview builds)
 .gitignore
 README.md
-assets/
-  images/           photos, OG preview image (use lowercase-hyphenated names)
 ```
 
 ## Two modes
@@ -28,7 +30,7 @@ assets/
    Edits save automatically **in that browser only** (localStorage draft).
 3. Tap **Publish: download website file**. This downloads `index.html` with your changes written into
    the `<script type="application/json" id="wedding-data">` block (and updated link-preview titles).
-4. Replace `index.html` in this folder with the downloaded file, then commit and push. Cloudflare redeploys
+4. Replace `public/index.html` with the downloaded file, then commit and push. Cloudflare redeploys
    in a minute or two.
 
 Guest links (`#h=…`) always show the published data, never a builder's unsaved draft.
@@ -52,7 +54,7 @@ Use Chrome/Edge, Margins: None, Scale: 100%.
 
 ## Images
 
-Put files in `assets/images/`, reference them with a relative path, and include `alt` text and size:
+Put files in `public/assets/images/`, reference them as `assets/images/...`, and include `alt` text and size:
 
 ```html
 <img src="assets/images/mehndi-stage.jpg" alt="Mehndi stage with marigold garlands"
@@ -64,8 +66,12 @@ uncomment the `og:image` block in the `<head>`.
 
 ## Deploy
 
-Connected in Cloudflare (Workers & Pages → `wedding-invitation-website`) to this repo's `main` branch.
-No build step. Every `git push` to `main` deploys to production.
+Connected in Cloudflare (Workers & Pages → `wedding-invitation-website`) to this repo. No build step;
+`wrangler.jsonc` tells Cloudflare to publish the `public/` folder.
+
+- Push to `main` → deploys the live site.
+- Push to any other branch → a preview build (`npx wrangler preview`); the preview link appears at the end of
+  the build log in Cloudflare and on the commit's check on GitHub.
 
 ## Known limitations
 
