@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wedding Invitation Website</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2420;--muted:#7a6f66;--gold:#b08d57;--cream:#faf6ef;--blush:#f1e4dc;--line:#e6dccd;--card:#fff}
+*{box-sizing:border-box;margin:0}
+body{font-family:Jost,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;font-weight:500}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{background:var(--ink);color:#fff;border:0;border-radius:999px;padding:.7em 1.4em;cursor:pointer;font-size:.95rem;transition:.2s;text-decoration:none;display:inline-flex;gap:.5em;align-items:center}
+.btn:hover{background:var(--gold)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.wa{background:#25a244}.btn.wa:hover{background:#1c8a37}
+.btn.sm{padding:.45em 1em;font-size:.85rem}
+input,select,textarea{width:100%;padding:.75em 1em;border:1px solid var(--line);border-radius:12px;background:#fff;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+label{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hide{display:none!important}
+
+/* ===== STUDIO ===== */
+#studio{max-width:880px;margin:0 auto;padding:0 20px 90px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;position:sticky;top:0;background:var(--cream);z-index:5;border-bottom:1px solid var(--line)}
+.top .brand{font-size:1.4rem}.saved{font-size:.8rem;color:#3b8c52}
+.welcome{padding:38px 0 10px;text-align:center}
+.welcome h1{font-size:2.6rem;line-height:1.1}.welcome p{color:var(--muted);margin-top:8px}
+.steps{display:flex;gap:8px;justify-content:center;margin:22px 0;flex-wrap:wrap}
+.steps a{padding:.4em 1em;border-radius:999px;border:1px solid var(--line);font-size:.85rem;color:var(--muted);text-decoration:none;background:#fff}
+section.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;margin:22px 0}
+section.panel>h2{font-size:1.8rem;display:flex;gap:.6em;align-items:center}
+section.panel>h2 .n{width:34px;height:34px;border-radius:50%;background:var(--gold);color:#fff;font:500 1rem Jost;display:grid;place-items:center}
+section.panel>p.help{color:var(--muted);margin:4px 0 18px;font-size:.95rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{margin-bottom:14px}.field label{display:block;margin-bottom:5px}
+.drop{border:2px dashed var(--gold);border-radius:18px;background:var(--blush);padding:28px;text-align:center;cursor:pointer;transition:.2s;color:var(--muted)}
+.drop.over{background:#ead6c6;transform:scale(1.01)}
+.drop b{display:block;color:var(--ink);font-size:1.05rem}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.thumb{position:relative;width:96px;height:96px;border-radius:12px;overflow:hidden;cursor:grab;border:3px solid transparent}
+.thumb.cover{border-color:var(--gold)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb button{position:absolute;top:3px;right:3px;border:0;background:#000a;color:#fff;border-radius:50%;width:22px;height:22px;cursor:pointer}
+.thumb em{position:absolute;bottom:0;left:0;right:0;background:var(--gold);color:#fff;font-size:.65rem;text-align:center;font-style:normal}
+.ev{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:start;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;background:#fffdfa}
+.ev.dragging{opacity:.4}.handle{cursor:grab;color:var(--gold);font-size:1.3rem;padding-top:8px;user-select:none}
+.ev .grid2{grid-template-columns:2fr 1fr 1fr}
+.ev .row2{grid-column:2;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.x{background:none;border:0;color:#b55;cursor:pointer;font-size:1.2rem}
+.groups{display:grid;gap:16px}
+.group{border:1px solid var(--line);border-radius:18px;padding:18px;background:#fffdfa}
+.group header{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.group .gn{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none}
+.group header input{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:.3em;font-size:1.1rem;font-weight:500;background:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{padding:.4em .9em;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:.88rem;user-select:none}
+.chip.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+.linkrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.linkrow code{flex:1;min-width:180px;background:#f3ece0;border-radius:10px;padding:.5em .8em;font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stat{font-size:.85rem;color:var(--muted);margin-top:8px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:.7em 1.4em;border-radius:999px;opacity:0;transition:.3s;pointer-events:none;z-index:99}
+.toast.show{opacity:1}
+@media(max-width:640px){#studio{padding:0 12px 80px}section.panel{padding:18px 14px;border-radius:18px}.ev{grid-template-columns:18px 1fr 24px;padding:12px 10px;gap:8px}.ev .row2{grid-column:auto}.top .brand{font-size:1.1rem}.group{padding:14px}.linkrow code{flex-basis:100%}.linkrow .btn{flex:1;justify-content:center}.wrap{padding:44px 16px}.te{padding:18px}.te::before{left:-31px}.tl{padding-left:22px}.count{gap:10px}.count b{font-size:1.9rem}.att{flex-direction:column;align-items:flex-start}.sec-t{font-size:2rem}.grid2,.ev .grid2{grid-template-columns:1fr}.welcome h1{font-size:2rem}.ev .row2{grid-template-columns:1fr}}
+
+/* ===== GUEST SITE ===== */
+#guest{background:var(--cream)}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;color:#fff;background:linear-gradient(#0005,#0009),var(--hero,radial-gradient(circle at 20% 15%,#c9a46a 0,transparent 45%),radial-gradient(circle at 85% 90%,#8a4b4b 0,transparent 50%),linear-gradient(135deg,#3b2a22,#5a3d30)) center/cover;padding:30px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:18px;border:1px solid #e8cf9faa;border-radius:4px;pointer-events:none}
+.hero .small{letter-spacing:.35em;text-transform:uppercase;font-size:.8rem;opacity:.9}
+.hero h1{font-size:clamp(3.2rem,12vw,7rem);line-height:1;margin:.25em 0;font-weight:400}
+.hero h1 i{font-size:.45em;display:block;margin:.1em 0;color:#e8cf9f}
+.hero .date{font-size:1.2rem;letter-spacing:.15em}
+.count{display:flex;gap:18px;justify-content:center;margin-top:30px}
+.count div{min-width:64px}.count b{display:block;font:400 2.4rem 'Cormorant Garamond'}.count span{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase}
+.scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);animation:b 2s infinite;font-size:1.4rem}
+@keyframes b{50%{transform:translate(-50%,8px)}}
+.wrap{max-width:760px;margin:0 auto;padding:70px 22px}
+.sec-t{text-align:center;font-size:2.4rem;margin-bottom:6px}
+.orn{text-align:center;color:var(--gold);letter-spacing:.5em;margin-bottom:34px}
+.greet{text-align:center;font-size:1.4rem;font-style:italic;font-family:'Cormorant Garamond';color:var(--muted)}
+.tl{position:relative;padding-left:30px;border-left:1px solid var(--gold);margin-left:10px}
+.te{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:22px;position:relative;opacity:0;transform:translateY(20px);transition:.7s}
+.te.in{opacity:1;transform:none}
+.te::before{content:"";position:absolute;left:-37px;top:30px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px var(--cream)}
+.te h3{font-size:1.7rem}.te .meta{color:var(--muted);font-size:.92rem;margin:4px 0 14px}
+.te .acts{display:flex;gap:8px;flex-wrap:wrap}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.rsvp{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px}
+.att{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.seg span{padding:.35em 1em;cursor:pointer;font-size:.88rem;user-select:none}
+.seg span.yes.on{background:#3b8c52;color:#fff}.seg span.no.on{background:#a55;color:#fff}
+.thanks{text-align:center;padding:30px 0}.thanks h3{font-size:2rem}
+footer.g{text-align:center;padding:40px;color:var(--muted);font-family:'Cormorant Garamond';font-size:1.2rem}
+.music{position:fixed;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer;z-index:9}
+.petal{position:absolute;top:-20px;width:10px;height:14px;background:#f3d6d0aa;border-radius:100% 0;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<!-- ================= STUDIO (what the buyer sees) ================= -->
+<div id="studio" class="hide">
+  <div class="top"><span class="brand serif">✦ Your Wedding Website</span><span class="saved" id="saved">✓ Saved automatically</span></div>
+  <div class="welcome">
+    <h1>Let's make your invitation</h1>
+    <p>Fill in 4 simple steps. Everything saves itself. At the end you get 4 links to send on WhatsApp.</p>
+    <div class="steps"><a href="#s1">1 · Your details</a><a href="#s2">2 · Events</a><a href="#s3">3 · Photos</a><a href="#s4">4 · Your 4 links</a></div>
+  </div>
+
+  <section class="panel" id="s1">
+    <h2><span class="n">1</span>Your details</h2><p class="help">Just type. That's it.</p>
+    <div class="grid2">
+      <div class="field"><label>Bride's name</label><input id="bride" placeholder="e.g. Ayesha"></div>
+      <div class="field"><label>Groom's name</label><input id="groom" placeholder="e.g. Omar"></div>
+    </div>
+    <div class="field"><label>A welcome message for your guests</label><textarea id="msg" rows="3" placeholder="Together with our families, we joyfully invite you..."></textarea></div>
+  </section>
+
+  <section class="panel" id="s2">
+    <h2><span class="n">2</span>Your events</h2><p class="help">Add each event of your wedding. Drag ⋮⋮ to reorder.</p>
+    <div id="events"></div>
+    <button class="btn ghost sm" id="addEv">+ Add an event</button>
+  </section>
+
+  <section class="panel" id="s3">
+    <h2><span class="n">3</span>Photos</h2><p class="help">Drag &amp; drop your photos here (or tap to choose). The first photo is your cover. Drag photos to reorder.</p>
+    <div class="drop" id="drop"><b>📷 Drop photos here</b>or tap to choose from your phone</div>
+    <input type="file" id="file" accept="image/*" multiple class="hide">
+    <div class="thumbs" id="thumbs"></div>
+  </section>
+
+  <section class="panel" id="s4">
+    <h2><span class="n">4</span>Your 4 invitation links</h2>
+    <p class="help">Each group of guests sees only the events you tick for them. Copy a link or tap the green button to send it on WhatsApp.</p>
+    <div class="groups" id="groups"></div>
+    <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <button class="btn ghost sm" id="csv">⬇ Download guest replies</button><span class="stat" id="rcount"></span>
+    </div>
+  </section>
+</div>
+
+<!-- ================= GUEST SITE ================= -->
+<div id="guest" class="hide"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s), uid=()=>Math.random().toString(36).slice(2,8);
+const KEY='wedsite_v1';
+const DEF={bride:'Ayesha',groom:'Omar',date:'',msg:'Together with our families, we joyfully invite you to celebrate the beginning of our forever.',
+ events:[
+  {id:'e1',name:'Welcome Dinner',time:'19:00',venue:'The Garden Terrace',addr:'12 Rose Avenue',day:0,dress:'Smart casual'},
+  {id:'e2',name:'Wedding Ceremony',time:'16:00',venue:'St. Mary\'s Hall',addr:'1 Church Road',day:1,dress:'Formal'},
+  {id:'e3',name:'Reception & Dinner',time:'20:00',venue:'Grand Ballroom, Palm Hotel',addr:'88 Palm Street',day:1,dress:'Black tie'},
+  {id:'e4',name:'Farewell Brunch',time:'11:00',venue:'Lakeside Café',addr:'5 Lake Drive',day:2,dress:'Relaxed'}],
+ groups:[
+  {id:'g1',name:'Family & Close Friends',ev:['e1','e2','e3','e4']},
+  {id:'g2',name:'Friends',ev:['e1','e2']},
+  {id:'g3',name:'Colleagues',ev:['e3','e4']},
+  {id:'g4',name:'Distant Relatives',ev:['e2']}],
+ photos:[],rsvps:[]};
+function fixDates(d){const b=new Date();b.setMonth(b.getMonth()+4);d.events.forEach(e=>{if(!e.date){const x=new Date(d.date?d.date+'T00:00':b);x.setDate(x.getDate()+(+e.day||0));e.date=x.toISOString().slice(0,10)}});return d}
+let D=fixDates(load());
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s)return s}catch(e){}
+ const d=JSON.parse(JSON.stringify(DEF));const t=new Date();t.setMonth(t.getMonth()+4);d.date=t.toISOString().slice(0,10);return d}
+let st;function save(){localStorage.setItem(KEY,JSON.stringify(D));const s=$('#saved');if(s){s.textContent='Saving…';clearTimeout(st);st=setTimeout(()=>s.textContent='✓ Saved automatically',500)}}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+const dayDate=e=>new Date(e.date+'T00:00');
+const fmt=d=>d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const t12=t=>{const[h,m]=t.split(':');const H=+h;return `${H%12||12}:${m} ${H<12?'AM':'PM'}`};
+
+/* ---- link encoding (demo: data travels inside the link; production stores on server) ---- */
+function pack(){const c={...D,photos:[],rsvps:[]};return btoa(unescape(encodeURIComponent(JSON.stringify(c))))}
+function unpack(h){return JSON.parse(decodeURIComponent(escape(atob(h))))}
+const base=()=>location.href.split('?')[0].split('#')[0];
+const linkFor=g=>`${base()}?g=${g.id}#${pack()}`;
+
+/* ================= STUDIO ================= */
+function studio(){
+  $('#studio').classList.remove('hide');
+  ['bride','groom','msg'].forEach(k=>{const el=$('#'+k);el.value=D[k];el.oninput=()=>{D[k]=el.value;save();renderGroups()}});
+  renderEvents();renderThumbs();renderGroups();
+  $('#addEv').onclick=()=>{const e={id:uid(),name:'New event',time:'18:00',venue:'',addr:'',date:(D.events[D.events.length-1]||{}).date||'',dress:''};D.events.push(e);save();renderEvents();renderGroups()};
+  const drop=$('#drop'),file=$('#file');
+  drop.onclick=()=>file.click();
+  ['dragenter','dragover'].forEach(n=>drop.addEventListener(n,e=>{e.preventDefault();drop.classList.add('over')}));
+  ['dragleave','drop'].forEach(n=>drop.addEventListener(n,e=>{e.preventDefault();drop.classList.remove('over')}));
+  drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+  file.onchange=()=>addFiles(file.files);
+  $('#csv').onclick=csv;
+}
+function renderEvents(){
+  const box=$('#events');box.innerHTML='';
+  D.events.forEach((e,i)=>{
+    const el=document.createElement('div');el.className='ev';el.draggable=true;el.dataset.i=i;
+    el.innerHTML=`<div class="handle">⋮⋮</div><div>
+      <div class="grid2"><div><label>Event name</label><input data-k="name" value="${esc(e.name)}"></div>
+      <div><label>Date</label><input type="date" data-k="date" value="${e.date}"></div>
+      <div><label>Time</label><input type="time" data-k="time" value="${e.time}"></div></div>
+      <div class="row2"><div><label>Venue</label><input data-k="venue" value="${esc(e.venue)}" placeholder="Venue name"></div>
+      <div><label>Address</label><input data-k="addr" value="${esc(e.addr)}" placeholder="Street, city"></div></div>
+      <div class="row2"><div><label>Dress code (optional)</label><input data-k="dress" value="${esc(e.dress)}"></div></div></div>
+      <button class="x" title="Remove">✕</button>`;
+    el.querySelectorAll('[data-k]').forEach(inp=>{inp.oninput=inp.onchange=()=>{e[inp.dataset.k]=inp.value;save();renderGroups()}});
+    el.querySelector('.x').onclick=()=>{if(D.events.length<2)return;D.events.splice(i,1);D.groups.forEach(g=>g.ev=g.ev.filter(x=>x!==e.id));save();renderEvents();renderGroups()};
+    el.ondragstart=ev=>{el.classList.add('dragging');ev.dataTransfer.setData('text/plain','ev'+i)};
+    el.ondragend=()=>el.classList.remove('dragging');
+    el.ondragover=ev=>ev.preventDefault();
+    el.ondrop=ev=>{const t=ev.dataTransfer.getData('text/plain');if(!t.startsWith('ev'))return;ev.preventDefault();const from=+t.slice(2);const[m]=D.events.splice(from,1);D.events.splice(i,0,m);save();renderEvents();renderGroups()};
+    box.appendChild(el)});
+}
+const esc=s=>(s||'').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+function addFiles(fl){[...fl].filter(f=>f.type.startsWith('image/')).forEach(f=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+  const s=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  D.photos.push(c.toDataURL('image/jpeg',.78));try{save()}catch(e){D.photos.pop();toast('Storage full – remove a photo')}renderThumbs()};im.src=r.result};r.readAsDataURL(f)})}
+function renderThumbs(){const b=$('#thumbs');b.innerHTML='';D.photos.forEach((p,i)=>{const t=document.createElement('div');t.className='thumb'+(i?'':' cover');t.draggable=true;
+  t.innerHTML=`<img src="${p}">${i?'':'<em>COVER</em>'}<button>✕</button>`;
+  t.querySelector('button').onclick=()=>{D.photos.splice(i,1);save();renderThumbs()};
+  t.ondragstart=e=>e.dataTransfer.setData('text/plain','ph'+i);t.ondragover=e=>e.preventDefault();
+  t.ondrop=e=>{const v=e.dataTransfer.getData('text/plain');if(!v.startsWith('ph'))return;e.preventDefault();e.stopPropagation();const[m]=D.photos.splice(+v.slice(2),1);D.photos.splice(i,0,m);save();renderThumbs()};
+  b.appendChild(t)})}
+function renderGroups(){
+  const box=$('#groups');box.innerHTML='';
+  D.groups.forEach((g,gi)=>{
+    const el=document.createElement('div');el.className='group';
+    const names=D.events.filter(e=>g.ev.includes(e.id)).length;
+    el.innerHTML=`<header><span class="gn">${gi+1}</span><input value="${esc(g.name)}" aria-label="Group name"></header>
+     <div class="chips">${D.events.map(e=>`<span class="chip ${g.ev.includes(e.id)?'on':''}" data-id="${e.id}">${g.ev.includes(e.id)?'✓ ':''}${esc(e.name)}</span>`).join('')}</div>
+     <div class="linkrow"><code>${linkFor(g).slice(0,60)}…</code>
+      <button class="btn sm" data-a="copy">Copy link</button>
+      <button class="btn wa sm" data-a="wa">Send on WhatsApp</button>
+      <button class="btn ghost sm" data-a="view">Preview</button></div>
+     <div class="stat">${names} event${names==1?'':'s'} shown · ${D.rsvps.filter(r=>r.g===g.id).length} replies</div>`;
+    el.querySelector('input').oninput=e=>{g.name=e.target.value;save()};
+    el.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const id=c.dataset.id;g.ev=g.ev.includes(id)?g.ev.filter(x=>x!==id):[...g.ev,id];save();renderGroups()});
+    el.querySelector('[data-a=copy]').onclick=()=>{navigator.clipboard.writeText(linkFor(g)).then(()=>toast('Link copied ✓'),()=>prompt('Copy this link:',linkFor(g)))};
+    el.querySelector('[data-a=wa]').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(`You're invited to ${D.bride} & ${D.groom}'s wedding 💍\nOpen your invitation: ${linkFor(g)}`),'_blank');
+    el.querySelector('[data-a=view]').onclick=()=>window.open(linkFor(g),'_blank');
+    box.appendChild(el)});
+  $('#rcount').textContent=D.rsvps.length+' replies so far';
+}
+function csv(){const rows=[['Name','Group','Guests','Attending','Note','Date']];D.rsvps.forEach(r=>{const g=D.groups.find(x=>x.id===r.g);rows.push([r.name,g?g.name:'',r.n,Object.entries(r.a).map(([id,v])=>(D.events.find(e=>e.id===id)||{}).name+': '+(v?'Yes':'No')).join(' | '),r.note,r.t])});
+  const b=new Blob([rows.map(r=>r.map(c=>`"${String(c||'').replace(/"/g,'""')}"`).join(',')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='guest-replies.csv';a.click()}
+
+/* ================= GUEST SITE ================= */
+function guest(gid,data,photosLocal){
+  D=data;const g=D.groups.find(x=>x.id===gid)||D.groups[0];
+  const evs=D.events.filter(e=>g.ev.includes(e.id));
+  const photos=(JSON.parse(localStorage.getItem(KEY)||'{}').photos)||[];
+  const el=$('#guest');el.classList.remove('hide');
+  document.title=`${D.bride} & ${D.groom} · Wedding`;
+  const first=dayDate(evs[0]||D.events[0]);
+  const heroImg=photos[0]?`style="--hero:url('${photos[0]}')"`:'';
+  const nm=n=>n.split(' ')[0];
+  el.innerHTML=`
+  <div class="hero" ${heroImg}>
+    ${Array.from({length:14},()=>`<i class="petal" style="left:${Math.random()*100}%;animation-duration:${8+Math.random()*8}s;animation-delay:${-Math.random()*12}s"></i>`).join('')}
+    <div><div class="small">We're getting married</div>
+    <h1>${esc(D.bride)}<i>&amp;</i>${esc(D.groom)}</h1>
+    <div class="date">${fmt(first).toUpperCase()}</div>
+    <div class="count" id="cd"></div></div><div class="scroll">⌄</div></div>
+  <div class="wrap"><p class="greet">${esc(D.msg)}</p></div>
+  <div class="wrap" style="padding-top:0"><h2 class="sec-t">You're invited to</h2><div class="orn">✦ ✦ ✦</div>
+    <div class="tl">${evs.map(e=>{const d=dayDate(e);return `<div class="te"><h3>${esc(e.name)}</h3>
+      <div class="meta">📅 ${fmt(d)}<br>🕐 ${t12(e.time)}<br>📍 ${esc(e.venue)}${e.addr?', '+esc(e.addr):''}${e.dress?'<br>👗 Dress code: '+esc(e.dress):''}</div>
+      <div class="acts"><a class="btn ghost sm" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.venue+' '+e.addr)}">Get directions</a>
+      <button class="btn ghost sm" data-ics="${e.id}">Add to calendar</button></div></div>`}).join('')}</div></div>
+  ${photos.length>1?`<div class="wrap" style="padding-top:0"><h2 class="sec-t">Our story</h2><div class="orn">✦ ✦ ✦</div><div class="gal">${photos.slice(1).map(p=>`<img src="${p}">`).join('')}</div></div>`:''}
+  <div class="wrap" style="padding-top:0"><h2 class="sec-t">Will you join us?</h2><div class="orn">✦ ✦ ✦</div><div class="rsvp" id="rsvp">
+    <div class="field"><label>Your name</label><input id="rn" placeholder="Full name"></div>
+    ${evs.map(e=>`<div class="att"><span>${esc(e.name)}</span><div class="seg" data-e="${e.id}"><span class="yes on">Joyfully accept</span><span class="no">Regretfully decline</span></div></div>`).join('')}
+    <div class="field" style="margin-top:16px"><label>Number of guests (including you)</label><select id="rg">${[1,2,3,4,5,6].map(n=>`<option>${n}</option>`).join('')}</select></div>
+    <div class="field"><label>Message / dietary needs (optional)</label><textarea id="rm" rows="2"></textarea></div>
+    <button class="btn" id="send" style="width:100%;justify-content:center">Send my reply</button></div></div>
+  <footer class="g">With love, ${esc(nm(D.bride))} &amp; ${esc(nm(D.groom))}</footer>`;
+  // countdown
+  const tgt=new Date(first.toDateString()+' '+((evs[0]||D.events[0]).time||'12:00'));
+  const tick=()=>{let s=Math.max(0,(tgt-new Date())/1000);const v=[['Days',86400],['Hours',3600],['Mins',60],['Secs',1]].map(([l,m])=>{const n=Math.floor(s/m);s-=n*m;return `<div><b>${n}</b><span>${l}</span></div>`});$('#cd').innerHTML=v.join('')};tick();setInterval(tick,1000);
+  // reveal
+  const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.2});el.querySelectorAll('.te').forEach(t=>io.observe(t));
+  // rsvp
+  el.querySelectorAll('.seg').forEach(s=>s.querySelectorAll('span').forEach(b=>b.onclick=()=>{s.querySelectorAll('span').forEach(x=>x.classList.remove('on'));b.classList.add('on')}));
+  $('#send').onclick=()=>{const n=$('#rn').value.trim();if(!n){toast('Please type your name');return}
+    const a={};el.querySelectorAll('.seg').forEach(s=>a[s.dataset.e]=s.querySelector('.yes').classList.contains('on'));
+    const store=JSON.parse(localStorage.getItem(KEY)||'null')||D;store.rsvps=store.rsvps||[];
+    store.rsvps.push({name:n,g:g.id,n:$('#rg').value,note:$('#rm').value,a,t:new Date().toLocaleString()});localStorage.setItem(KEY,JSON.stringify(store));
+    $('#rsvp').innerHTML=`<div class="thanks"><h3>Thank you, ${esc(n.split(' ')[0])}! 💛</h3><p>Your reply has been sent to ${esc(D.bride)} &amp; ${esc(D.groom)}.</p></div>`};
+  // calendar
+  el.querySelectorAll('[data-ics]').forEach(b=>b.onclick=()=>{const e=D.events.find(x=>x.id===b.dataset.ics),d=dayDate(e);const[h,m]=e.time.split(':');d.setHours(h,m);const z=x=>x.toISOString().replace(/[-:]|\.\d{3}/g,'');const end=new Date(d.getTime()+3*3600e3);
+    const ics=`BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:${e.name} – ${D.bride} & ${D.groom}\nDTSTART:${z(d)}\nDTEND:${z(end)}\nLOCATION:${e.venue} ${e.addr}\nEND:VEVENT\nEND:VCALENDAR`;
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='event.ics';a.click()});
+}
+
+/* ================= ROUTER ================= */
+const q=new URLSearchParams(location.search);
+if(q.get('g')){let data=D;try{if(location.hash.length>20)data=unpack(location.hash.slice(1))}catch(e){}guest(q.get('g'),data)}
+else studio();
+</script>
+</body>
+</html>

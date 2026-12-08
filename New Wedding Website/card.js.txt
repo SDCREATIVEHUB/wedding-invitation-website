@@ -1,0 +1,67 @@
+function sprig(x,ox,oy,len,ang,flip,col){
+  x.save();x.translate(ox,oy);x.rotate(ang);if(flip)x.scale(-1,1);x.strokeStyle=col;x.fillStyle=col;x.lineWidth=3.5;
+  x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(len*.18,-len*.5,len*.05,-len);x.stroke();
+  for(let i=1;i<=8;i++){const t=i/9,px=2*(1-t)*t*len*.18+t*t*len*.05,py=-(2*(1-t)*t*len*.5+t*t*len),s=1-t*.4,side=i%2?1:-1;
+    x.save();x.translate(px,py);x.rotate(side*-.95);x.beginPath();x.ellipse(side*26*s,0,30*s,10*s,0,0,7);x.fill();x.restore()}
+  x.beginPath();x.ellipse(len*.05,-len-16,10,26,0,0,7);x.fill();x.restore()}
+let _scratch;
+async function drawCard(){
+  if(!D)return;const my=++cardSeq;
+  await Promise.all(['300 100px "Cormorant Garamond"','italic 400 100px "Cormorant Garamond"','600 30px "Plus Jakarta Sans"','400 100px "Pinyon Script"'].map(f=>document.fonts.load(f).catch(()=>{})));
+  const sel=$('#cardGroup');
+  if(sel.options.length!==D.groups.length||[...sel.options].some((o,i)=>o.textContent!==(i+1)+'. '+(D.groups[i].name||'Group '+(i+1)))){const v=sel.value||0;sel.innerHTML=D.groups.map((g,i)=>`<option value="${i}">${i+1}. ${esc(g.name||'Group '+(i+1))}</option>`).join('');sel.value=v}
+  const g=D.groups[+sel.value||0];if(!g)return;
+  const evs=D.events.filter(e=>g.ev.includes(e.id)&&e.date).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  const img=D.photos[0]?await loadImg('/api/img/'+D.photos[0]):null;
+  if(my!==cardSeq)return;
+  const c=$('#card'),X=c.getContext('2d'),W=1500,H=2100,cx=W/2,n=evs.length,hasP=!!img;
+  const GOLD='#B8924A',DEEP='#8F6F33',INK='#1F2A22',MUTED='#6F7566',GREEN='#6F7F5E',SERIF='"Cormorant Garamond"',SANS='"Plus Jakarta Sans"';
+  const TOP=230,INH=H-460,PGAP=hasP?64:46;
+  const bride=D.bride||'Bride',groom=D.groom||'Groom';
+  const d2=e=>{const d=new Date(e.date+'T00:00');const[h,m]=e.time.split(':');return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'   ·   '+((+h)%12||12)+':'+m+' '+(+h<12?'AM':'PM')};
+
+  // paints the whole content block starting at y; returns where it ends. Run once on a scratch canvas to measure, once for real.
+  function paint(x,y,k,ph){
+    const sp=px=>{try{x.letterSpacing=px+'px'}catch(e){}};x.textAlign='center';x.textBaseline='alphabetic';
+    if(ph){
+      if(hasP){const pw=Math.min(580,ph*.78),px=cx-pw/2;x.save();x.beginPath();x.moveTo(px,y+ph);x.lineTo(px,y+pw/2);x.arc(cx,y+pw/2,pw/2,Math.PI,0);x.lineTo(px+pw,y+ph);x.closePath();x.clip();
+        const r=Math.max(pw/img.width,ph/img.height),w=img.width*r,h=img.height*r;x.drawImage(img,cx-w/2,y+(ph-h)/2,w,h);x.restore();
+        x.strokeStyle=GOLD;x.lineWidth=3;x.beginPath();x.moveTo(px-16,y+ph+16);x.lineTo(px-16,y+pw/2);x.arc(cx,y+pw/2,pw/2+16,Math.PI,0);x.lineTo(px+pw+16,y+ph+16);x.stroke()}
+      else{const R=Math.min(ph*.46,215),cy=y+ph/2;x.strokeStyle=GOLD;x.lineWidth=3;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();x.globalAlpha=.5;x.lineWidth=1.5;x.beginPath();x.arc(cx,cy,R+16,0,7);x.stroke();x.globalAlpha=1;
+        x.fillStyle=DEEP;x.font=`italic 400 ${Math.round(R*.78)}px ${SERIF}`;x.fillText(((D.bride||'A')[0]+' & '+(D.groom||'O')[0]).toUpperCase(),cx,cy+R*.26)}
+      y+=ph+PGAP}
+    x.fillStyle=MUTED;x.font=`600 28px ${SANS}`;sp(9);x.fillText('TOGETHER WITH THEIR FAMILIES',cx,y+28);sp(0);y+=72;
+    x.fillStyle=INK;let s=fitFont(x,bride,150,1100,SERIF,'300');y+=s*.78;x.fillText(bride,cx,y);
+    x.fillStyle=GOLD;x.font=`400 105px "Pinyon Script",${SERIF}`;y+=72;x.fillText('&',cx,y);
+    x.fillStyle=INK;s=fitFont(x,groom,150,1100,SERIF,'300');y+=s*.8;x.fillText(groom,cx,y);
+    y+=84;x.fillStyle=MUTED;x.font=`600 26px ${SANS}`;sp(9);x.fillText('INVITE YOU TO CELEBRATE',cx,y);sp(0);
+    y+=36;x.strokeStyle=GOLD;x.lineWidth=2;x.beginPath();x.moveTo(cx-130,y);x.lineTo(cx-18,y);x.moveTo(cx+18,y);x.lineTo(cx+130,y);x.stroke();
+    x.save();x.translate(cx,y);x.rotate(Math.PI/4);x.fillStyle=GOLD;x.fillRect(-6,-6,12,12);x.restore();y+=64;
+    const showAddr=n<=3,showDress=n<=2;
+    evs.forEach((e,i)=>{let t=y;
+      x.fillStyle=INK;fitFont(x,e.name,Math.round(72*k),1080,SERIF,'400');x.fillText(e.name,cx,t+64*k);
+      x.fillStyle=DEEP;x.font=`600 ${Math.round(27*k)}px ${SANS}`;sp(3);x.fillText(d2(e).toUpperCase(),cx,t+116*k);sp(0);
+      x.fillStyle=MUTED;let ly=t+166*k;
+      const v=e.venue+(!showAddr&&e.addr?', '+e.addr:'');
+      if(v){fitFont(x,v,Math.round(37*k),1080,SERIF,'italic 400');x.fillText(v,cx,ly);ly+=46*k}
+      if(showAddr&&e.addr){x.font=`400 ${Math.round(26*k)}px ${SANS}`;x.fillText(e.addr,cx,ly);ly+=40*k}
+      if(showDress&&e.dress){x.font=`italic 400 ${Math.round(33*k)}px ${SERIF}`;x.fillText('Dress code: '+e.dress,cx,ly);ly+=44*k}
+      y=ly-26*k;
+      if(i<n-1){y+=34*k;x.fillStyle=GOLD;x.save();x.translate(cx,y);x.rotate(Math.PI/4);x.fillRect(-5,-5,10,10);x.restore();y+=40*k}});
+    if(!n){x.fillStyle=MUTED;x.font=`italic 400 48px ${SERIF}`;x.fillText('Add your events in step 2',cx,y+60);y+=100}
+    y+=58;x.fillStyle=MUTED;x.font=`600 23px ${SANS}`;sp(7);x.fillText('KINDLY REPLY VIA YOUR PERSONAL INVITATION',cx,y);sp(0);
+    return y+8}
+
+  _scratch=_scratch||document.createElement('canvas');_scratch.width=W;_scratch.height=H;const S=_scratch.getContext('2d');
+  const base=k=>paint(S,0,k,0);                         // height of everything except the picture
+  let k=1.9;while(k>.6&&base(k)+(hasP?PGAP+400:0)>INH)k-=.05;   // biggest type that still leaves room
+  const bh=base(k);
+  let ph=hasP?Math.min(820,INH-bh-PGAP):Math.min(440,INH-bh-PGAP);
+  if(ph<(hasP?300:150))ph=0;
+  const total=bh+(ph?ph+PGAP:0),y0=TOP+(INH-total)/2;    // centred with equal space above and below
+
+  const bg=X.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#F8F3E9');bg.addColorStop(1,'#ECE4D2');X.fillStyle=bg;X.fillRect(0,0,W,H);
+  X.strokeStyle=GOLD;X.lineWidth=5;X.strokeRect(60,60,W-120,H-120);X.globalAlpha=.45;X.lineWidth=2;X.strokeRect(86,86,W-172,H-172);X.globalAlpha=1;
+  sprig(X,150,H-120,250,.32,false,GREEN);sprig(X,W-150,H-120,250,.32,true,GREEN);sprig(X,150,120,250,Math.PI-.32,true,GREEN);sprig(X,W-150,120,250,Math.PI-.32,false,GREEN);
+  paint(X,y0,k,ph);
+}

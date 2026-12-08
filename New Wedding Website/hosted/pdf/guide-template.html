@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Your Wedding Website Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+:root{--burg:#6B2329;--gold:#B8924A;--olive:#6F7F5E;--ink:#2b2420;--muted:#7a6f66;--cream:#FBF7F0}
+body{font-family:Jost,sans-serif;color:var(--ink);font-size:11pt;line-height:1.55}
+a{color:inherit;text-decoration:none}
+.page{width:210mm;height:297mm;background:radial-gradient(circle at 50% 30%,#fffdf9,var(--cream) 70%,#f3eadb);position:relative;page-break-after:always;overflow:hidden}
+.page::before{content:"";position:absolute;inset:6mm;border:.5mm solid var(--gold);border-radius:2mm;z-index:3;pointer-events:none}
+.page::after{content:"";position:absolute;inset:8.2mm;border:.2mm solid var(--gold);border-radius:1mm;z-index:3;pointer-events:none}
+.corner{position:absolute;top:9mm;width:50mm;z-index:1}
+.corner.l{left:9mm}.corner.r{right:9mm;transform:scaleX(-1)}
+.bloom{position:absolute;left:50%;transform:translateX(-50%);width:108mm;bottom:15mm;z-index:1}
+.in{position:relative;z-index:2;padding:0 24mm}
+.script{font-family:'Pinyon Script',cursive;color:var(--burg);font-weight:400}
+.serif{font-family:'Cormorant Garamond',serif}
+.kicker{text-align:center;letter-spacing:.32em;text-transform:uppercase;font-size:8.5pt;color:var(--olive);font-weight:500;padding-left:.32em}
+.div{display:block;width:62mm;margin:2mm auto}
+/* page 1 */
+.hero{padding-top:42mm;text-align:center}
+.hero h1{font-family:'Pinyon Script',cursive;font-weight:400;color:var(--burg);font-size:50pt;line-height:1.05;margin:3mm 0 1mm}
+.hero .lead{font:italic 400 15pt 'Cormorant Garamond',serif;color:var(--muted);line-height:1.35}
+.card{background:#fff;border:.3mm solid #e8dccb;border-radius:6mm;padding:7mm 9mm 8mm;margin:6mm 6mm 0;text-align:center;box-shadow:0 2mm 6mm rgba(107,35,41,.08)}
+.card small{display:block;letter-spacing:.24em;text-transform:uppercase;color:var(--olive);font-size:8pt;font-weight:500;margin-bottom:2.5mm;padding-left:.24em}
+.btn{display:inline-block;background:var(--burg);color:#fff!important;font:600 15pt 'Cormorant Garamond',serif;letter-spacing:.04em;padding:3.2mm 10mm;border-radius:12mm;box-shadow:0 1.4mm 3mm rgba(107,35,41,.3)}
+.url{margin-top:2.5mm;font:500 12pt 'Cormorant Garamond',serif;color:var(--muted)}
+.url a{border-bottom:.25mm solid var(--gold)}
+.sep{height:.25mm;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:6mm 0}
+.code{display:inline-block;font:600 25pt 'Cormorant Garamond',serif;letter-spacing:.16em;padding:1mm 9mm 1mm calc(9mm + .16em);color:var(--burg);background:#f6e9e4;border:.3mm dashed var(--gold);border-radius:3mm}
+.hint{margin:4mm 10mm 0;text-align:center;font:italic 400 12.5pt 'Cormorant Garamond',serif;color:var(--muted)}
+/* page 2 */
+.head2{padding-top:48mm;text-align:center}
+.head2 h2,.h2{font-family:'Pinyon Script',cursive;font-weight:400;color:var(--burg);font-size:34pt;line-height:1.1;text-align:center}
+.steps{margin-top:6mm}
+.step{display:flex;gap:6mm;align-items:flex-start;background:#fff;border:.3mm solid #e8dccb;border-left:1.4mm solid var(--gold);border-radius:4mm;padding:4.5mm 6mm;margin-bottom:4.5mm}
+.num{flex:none;width:12mm;height:12mm;border-radius:50%;background:var(--burg);color:#fff;font:600 17pt 'Cormorant Garamond',serif;display:flex;align-items:center;justify-content:center;border:.5mm solid var(--gold);box-shadow:0 0 0 1mm #fff,0 0 0 1.4mm var(--gold)}
+.step h3{font:600 16pt 'Cormorant Garamond',serif;line-height:1.1;color:var(--burg)}
+.step p{color:#5c524a;font-size:10.5pt;margin-top:.8mm}
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:3.5mm;margin:4mm 0 3mm}
+.g{background:#fff;border:.3mm solid #e8dccb;border-radius:4mm;padding:3.5mm 5mm;display:flex;gap:3.5mm;align-items:center}
+.g i{flex:none;font-style:normal;width:7mm;height:7mm;border-radius:50%;background:var(--olive);color:#fff;font:600 10pt 'Cormorant Garamond',serif;display:flex;align-items:center;justify-content:center}
+.g b{font:600 12.5pt 'Cormorant Garamond',serif;display:block;line-height:1.1}
+.g span{color:var(--muted);font-size:9.5pt;line-height:1.3;display:block}
+.note{text-align:center;color:#5c524a;font-size:10.5pt}
+/* page 3 */
+.faq{margin-top:5mm}
+.q{padding:3.2mm 0 3.2mm 9mm;position:relative;border-bottom:.2mm solid #eadfce}
+.q::before{content:"♡";position:absolute;left:0;top:3mm;color:var(--burg);font-size:11pt}
+.q>b{font:600 13pt 'Cormorant Garamond',serif;color:var(--burg);display:block;line-height:1.2}
+.q span{color:#5c524a;font-size:10.3pt}
+.cheers{margin-top:4mm;text-align:center}
+.cheers .script{font-size:28pt}
+.cheers p{font:italic 400 12.5pt 'Cormorant Garamond',serif;color:var(--muted)}
+.pg{position:absolute;bottom:11mm;left:0;right:0;text-align:center;font:500 7.5pt Jost;letter-spacing:.3em;color:var(--gold);z-index:4}
+</style></head><body>
+
+<!-- PAGE 1: welcome -->
+<div class="page">
+  <img class="corner l" src="{{CORNER}}" alt=""><img class="corner r" src="{{CORNER}}" alt="">
+  <div class="in hero">
+    <div class="kicker">With love, from SD Creative Hub</div>
+    <h1>Your Wedding Website<br>is Ready</h1>
+    <img class="div" src="{{DIVIDER}}" alt="">
+    <p class="lead">Thank you! You don't need to be good with computers.<br>If you can use WhatsApp, you can do this.</p>
+
+    <div class="card">
+      <small>Your website</small>
+      <a class="btn" href="{{URL}}">Open My Website &nbsp;&rarr;</a>
+      <div class="url"><a href="{{URL}}">{{LINK}}</a></div>
+      <div class="sep"></div>
+      <small>Your access code</small>
+      <div class="code">{{CODE}}</div>
+    </div>
+    <p class="hint">Tap the button, type your code, press Start,<br>and your invitation begins to bloom.</p>
+  </div>
+  <img class="bloom" src="{{FOOTER}}" alt="">
+  <div class="pg">1 &nbsp;·&nbsp; 3</div>
+</div>
+
+<!-- PAGE 2: steps -->
+<div class="page">
+  <img class="corner l" src="{{CORNER}}" alt=""><img class="corner r" src="{{CORNER}}" alt="">
+  <div class="in head2">
+    <div class="kicker">How it works</div>
+    <h2>Three easy steps</h2>
+    <img class="div" src="{{DIVIDER}}" alt="">
+  </div>
+  <div class="in steps" style="padding-top:0">
+    <div class="step"><div class="num">1</div><div><h3>Open your link and type your code</h3><p>Tap <a href="{{URL}}" style="border-bottom:.25mm solid var(--gold)"><b>Open My Website</b></a> on page 1, type your access code, then press <b>Start</b>.</p></div></div>
+    <div class="step"><div class="num">2</div><div><h3>Fill in the 4 simple steps</h3><p><b>1</b> Your details &nbsp;·&nbsp; <b>2</b> Your events &nbsp;·&nbsp; <b>3</b> Photos &nbsp;·&nbsp; <b>4</b> Your invitation links.<br>Just type, like filling in a form. Nothing to install and nothing to save: <b>everything saves by itself.</b></p></div></div>
+    <div class="step"><div class="num">3</div><div><h3>Send your links on WhatsApp</h3><p>Tap the green <b>Send on WhatsApp</b> button, choose your guests, and send. That's it!</p></div></div>
+
+    <div class="h2" style="font-size:28pt;margin-top:6mm">Four links, four groups of guests</div>
+    <p class="note">You decide which events each group can see. For example:</p>
+    <div class="groups">
+      <div class="g"><i>1</i><div><b>Link 1</b><span>Guests invited to everything</span></div></div>
+      <div class="g"><i>2</i><div><b>Link 2</b><span>Guests invited to the first two events</span></div></div>
+      <div class="g"><i>3</i><div><b>Link 3</b><span>Guests invited to the last two events</span></div></div>
+      <div class="g"><i>4</i><div><b>Link 4</b><span>Guests invited to just one event</span></div></div>
+    </div>
+    <p class="note">Each guest sees <b>only</b> the events meant for them, and replies with one tap.<br>Your guests don't need an account or an app.</p>
+  </div>
+  <div class="pg">2 &nbsp;·&nbsp; 3</div>
+</div>
+
+<!-- PAGE 3: good to know -->
+<div class="page">
+  <img class="corner l" src="{{CORNER}}" alt=""><img class="corner r" src="{{CORNER}}" alt="">
+  <div class="in head2">
+    <div class="kicker">Handy answers</div>
+    <h2>Good to know</h2>
+    <img class="div" src="{{DIVIDER}}" alt="">
+  </div>
+  <div class="in faq" style="padding-top:0">
+    <div class="q"><b>Where do my guests' replies go?</b><span>They appear in <b>step 4</b> of your page: who is coming, who declined, how many guests and their notes. It updates by itself, and you can download it as a spreadsheet.</span></div>
+    <div class="q"><b>Can I change things later?</b><span>Yes, edit anything, any time. Your links stay the same.</span></div>
+    <div class="q"><b>How do I come back later?</b><span>Tap <b>Save my progress</b> at the top to see your passcode. If you lose your place, open your website, tap <b>"Already started?"</b> and type the passcode.</span></div>
+    <div class="q"><b>Who can see my links?</b><span>Keep your personal link private, because anyone who has it can edit your website. Your guest links are safe to share.</span></div>
+    <div class="q" style="border-bottom:0"><b>Need a hand?</b><span>Send us a message on Etsy and we'll reply as soon as we can.</span></div>
+    <div class="cheers"><div class="script">Congratulations!</div><p>We wish you a beautiful wedding and a lifetime of happiness.</p></div>
+  </div>
+  <img class="bloom" src="{{FOOTER}}" alt="" style="width:90mm">
+  <div class="pg">3 &nbsp;·&nbsp; 3</div>
+</div>
+</body></html>

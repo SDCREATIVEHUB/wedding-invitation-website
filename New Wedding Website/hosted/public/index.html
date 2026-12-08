@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Your Wedding Website</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Allura&family=Great+Vibes&family=Playfair+Display+SC&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- ENTRY: access code from the Etsy PDF -->
+<div id="gate" class="gate hide">
+  <h1 class="serif">Create your wedding invitation</h1>
+  <p>Type the access code from your PDF to begin.</p>
+  <div class="box">
+    <label for="code">Your access code</label>
+    <input id="code" placeholder="e.g. ABC-1234" autocomplete="off" autocapitalize="characters">
+    <button class="btn" id="start">Start</button>
+    <div class="err" id="gerr"></div>
+  </div>
+  <details><summary>Already started? Continue where you left off</summary>
+    <div class="box" style="margin-top:12px">
+      <label for="resume">Your passcode or your personal link</label>
+      <input id="resume" placeholder="e.g. AB-1234">
+      <button class="btn ghost" id="resumeBtn">Continue</button>
+      <div class="err" id="rerr"></div>
+    </div>
+  </details>
+</div>
+
+<!-- STUDIO -->
+<div id="studio" class="hide">
+  <div class="top"><span class="brand serif">✦ Your Wedding Website</span>
+    <span class="saved" id="saved">✓ Saved automatically</span>
+    <button class="btn ghost sm" id="saveBtn">Save my progress</button></div>
+  <div class="welcome">
+    <h1>Let's make your invitation</h1>
+    <p>Work down the page, step by step. Everything saves itself. You get 4 links to send on WhatsApp, plus two printable cards.</p>
+    <div class="steps"><a href="#s1">1 · Your details</a><a href="#s2">2 · Events</a><a href="#s3">3 · Photos</a><a href="#s4">4 · Your 4 links</a><a href="#s5">5 · Invitation card</a><a href="#s6">6 · Save the Date</a></div>
+  </div>
+
+  <section class="panel" id="s1">
+    <h2><span class="n">1</span>Your details</h2><p class="help">Just type. That's it.</p>
+    <div class="grid2">
+      <div class="field"><label>Bride's name</label><input id="bride" maxlength="30" placeholder="e.g. Ayesha" autocapitalize="words"><small class="cnt" data-for="bride"></small></div>
+      <div class="field"><label>Groom's name</label><input id="groom" maxlength="30" placeholder="e.g. Omar" autocapitalize="words"><small class="cnt" data-for="groom"></small></div>
+    </div>
+    <div class="field"><label>A welcome message for your guests</label><textarea id="msg" rows="3" maxlength="300"></textarea><small class="cnt" data-for="msg"></small></div>
+  </section>
+
+  <section class="panel" id="s2">
+    <h2><span class="n">2</span>Your events</h2><p class="help">Add each event of your wedding. Drag ⋮⋮ to reorder.</p>
+    <div id="events"></div>
+    <button class="btn ghost sm" id="addEv">+ Add an event</button> <span class="stat" id="evCount"></span>
+  </section>
+
+  <section class="panel" id="s3">
+    <h2><span class="n">3</span>Photos</h2><p class="help">Use any photos you like, any shape or size. <b>Tap a photo to preview exactly how it will look</b> on a phone and a computer, and to pick the spot that must always stay visible (like faces). Photo 1 is your cover photo (it is also used on the cards). The rest appear in full in your photo wall. Drag photos to reorder.</p>
+    <div class="drop" id="drop"><b>📷 Drop photos here</b>or tap to choose from your phone</div>
+    <input type="file" id="file" accept="image/*" multiple class="hide">
+    <div class="stat" id="phCount"></div>
+    <div class="thumbs" id="thumbs"></div>
+  </section>
+
+  <section class="panel" id="s4">
+    <h2><span class="n">4</span>Your 4 invitation links</h2>
+    <p class="help">Each group of guests sees only the events you tick for them. Copy a link or tap the green button to send it on WhatsApp.</p>
+    <div class="groups" id="groups"></div>
+    <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <button class="btn ghost sm" id="csv">⬇ Download guest replies</button><span class="stat" id="rcount"></span>
+    </div>
+    <div id="replyList" class="replylist"></div>
+  </section>
+
+  <section class="panel" id="s5">
+    <h2><span class="n">5</span>Printable invitation card</h2>
+    <p class="help">A ready-made card for each group, to print or send as an image. It updates as you type.</p>
+    <div class="field"><label>Card for</label><select id="cardGroup"></select></div>
+    <div class="cardwrap"><canvas id="card" width="1500" height="2100"></canvas></div>
+    <div class="printbtns"><button class="btn" data-print="card" data-mode="pdf">⬇ Print PDF (with bleed)</button><button class="btn ghost" data-print="card" data-mode="png">⬇ PNG (5×7 in)</button><button class="btn ghost" data-print="card" data-mode="pngbleed">⬇ PNG with bleed</button></div><p class="help printhelp">Taking it to a print shop? Send them the <b>PDF</b>. It is 5×7 in with 0.125 in bleed already added.</p>
+  </section>
+  <section class="panel" id="s6">
+    <h2><span class="n">6</span>Save the Date card</h2>
+    <p class="help">A matching Save the Date to send first, before the invitation. It uses your names, date and cover photo and updates as you type.</p>
+    <div class="cardwrap"><canvas id="std" width="1500" height="2100"></canvas></div>
+    <div class="printbtns"><button class="btn" data-print="std" data-mode="pdf">⬇ Print PDF (with bleed)</button><button class="btn ghost" data-print="std" data-mode="png">⬇ PNG (5×7 in)</button><button class="btn ghost" data-print="std" data-mode="pngbleed">⬇ PNG with bleed</button></div>
+  </section>
+</div>
+
+<div id="modal" class="modal hide"><div>
+  <h3>Your progress is saved ✓</h3>
+  <p>You never need to press save. To come back later, use either of these.</p>
+  <label>Your passcode</label><div class="big" id="pc"></div>
+  <div class="row"><button class="btn" id="copyLink">Copy my personal link</button><button class="btn wa" id="waSelf">Send it to myself</button></div>
+  <div class="row"><button class="btn ghost" id="closeM">Close</button></div>
+</div></div>
+<div id="phm" class="modal hide"><div class="phbox">
+  <h3 id="phT"></h3><p id="phH"></p>
+  <div class="pick" id="pick"><img id="pickImg" alt=""><i id="dot"></i></div>
+  <div class="prevs" id="prevs"></div>
+  <div class="row"><button class="btn" id="phDone">Done</button><button class="btn ghost" id="phCover">Use as my cover</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s), uid=()=>Math.random().toString(36).slice(2,8);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TK='wed_token';
+let token=null,passcode='',slug=null,D=null,replies=[];
+// LIMITS: keep in step with MAX in functions/api/[[path]].js
+const LIMITS={events:6,groups:4,photos:12,name:30,msg:300,evName:40,venue:60,addr:100,dress:40,group:40};
+const api=async(path,opt={})=>{const r=await fetch('/api/'+path,opt);let j={};try{j=await r.json()}catch(e){}if(!r.ok){const er=new Error(j.error||'Please try again');er.status=r.status;throw er}return j};
+const hasLetter=s=>/\p{L}/u.test(String(s||''));
+/* what must be fixed before the links can be shared (saving is never blocked) */
+function problems(){const p=[];
+  if(!hasLetter(D.bride))p.push({id:'bride',m:"Please type the bride's name"});
+  if(!hasLetter(D.groom))p.push({id:'groom',m:"Please type the groom's name"});
+  D.events.forEach((e,i)=>{const n=i+1;
+    if(!String(e.name||'').trim())p.push({ev:i,k:'name',m:`Event ${n}: please give it a name`});
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(e.date||''))p.push({ev:i,k:'date',m:`Event ${n}: please choose a date`});
+    if(!/^\d{2}:\d{2}$/.test(e.time||''))p.push({ev:i,k:'time',m:`Event ${n}: please choose a time`})});
+  D.groups.forEach((g,i)=>{if(!String(g.name||'').trim())p.push({grp:i,m:`Group ${i+1}: please give it a name`})});
+  return p}
+function showProblems(){const p=problems();
+  document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
+  document.querySelectorAll('.errmsg').forEach(x=>x.remove());
+  p.forEach(x=>{let el=null;
+    if(x.id)el=$('#'+x.id);else if(x.ev!=null){const row=document.querySelectorAll('#events .ev')[x.ev];el=row&&row.querySelector(`[data-k=${x.k}]`)}
+    else if(x.grp!=null){const g=document.querySelectorAll('#groups .group')[x.grp];el=g&&g.querySelector('input')}
+    if(el){el.classList.add('bad');if(!el.parentNode.querySelector('.errmsg')){const m=document.createElement('div');m.className='errmsg';m.textContent=x.m.replace(/^(Event|Group) \d+: /,'').replace(/^./,c=>c.toUpperCase());el.parentNode.appendChild(m)}}});
+  return p}
+function guard(){const p=showProblems();if(!p.length)return true;toast(p[0].m);const f=document.querySelector('.bad');if(f){f.scrollIntoView({block:'center',behavior:'smooth'});f.focus({preventScroll:true})}return false}
+const post=(p,b)=>api(p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1900)}
+
+/* ---------- entry ---------- */
+async function boot(){
+  const q=new URLSearchParams(location.search);
+  token=q.get('edit')||localStorage.getItem(TK);
+  if(token){try{await openStudio(token);return}catch(e){localStorage.removeItem(TK)}}
+  $('#gate').classList.remove('hide');
+}
+$('#start').onclick=async()=>{$('#gerr').textContent='';try{const r=await post('claim',{code:$('#code').value});await openStudio(r.token)}catch(e){$('#gerr').textContent=e.message}};
+$('#code').onkeydown=e=>{if(e.key==='Enter')$('#start').click()};
+$('#resumeBtn').onclick=async()=>{$('#rerr').textContent='';try{const r=await post('resume',{text:$('#resume').value});await openStudio(r.token)}catch(e){$('#rerr').textContent=e.message}};
+
+async function openStudio(t){
+  const r=await api('site/'+t);token=t;passcode=r.passcode;slug=r.slug;D=r.data;
+  localStorage.setItem(TK,t);history.replaceState(null,'','?edit='+t); // permanent personal link from minute one
+  $('#gate').classList.add('hide');$('#studio').classList.remove('hide');initStudio();
+  loadReplies();
+}
+
+/* ---------- autosave ---------- */
+let timer,saving=false,dirty=false;
+function changed(){dirty=true;$('#saved').textContent='Saving…';clearTimeout(timer);timer=setTimeout(flush,900)}
+async function flush(){
+  if(saving){timer=setTimeout(flush,500);return}
+  saving=true;dirty=false;
+  try{
+    const r=await api('site/'+token,{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({data:D})});
+    slug=r.slug;D.groups.forEach(g=>{const s=r.data.groups.find(x=>x.id===g.id);if(s)g.key=s.key});
+    $('#saved').textContent='✓ Saved automatically';renderGroups();
+  }catch(e){
+    if(e.status>=400&&e.status<500){$('#saved').textContent='⚠ '+e.message;dirty=true;toast(e.message)} // a rule was broken: retrying cannot help, the next edit saves again
+    else{$('#saved').textContent='⚠ Not saved – check your internet';dirty=true;timer=setTimeout(flush,4000)}}
+  saving=false;
+}
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault()}});
+
+/* ---------- studio ---------- */
+let inited=false;
+function initStudio(){
+  const upCnt=k=>{const c=document.querySelector(`.cnt[data-for=${k}]`),el=$('#'+k);if(c)c.textContent=el.value.length+' / '+el.maxLength};
+  ['bride','groom','msg'].forEach(k=>{const el=$('#'+k);el.value=(D[k]||'').slice(0,el.maxLength);upCnt(k);if(!inited)el.oninput=()=>{D[k]=el.value;upCnt(k);el.classList.remove('bad');const m=el.parentNode.querySelector('.errmsg');if(m)m.remove();changed()}});
+  renderEvents();renderThumbs();renderGroups();
+  if(inited)return;inited=true;
+  $('#addEv').onclick=()=>{if(D.events.length>=LIMITS.events){toast('You can add up to '+LIMITS.events+' events');return}const last=D.events[D.events.length-1]||{};D.events.push({id:uid(),name:'New event',date:last.date||'',time:'18:00',venue:'',addr:'',dress:''});renderEvents();renderGroups();changed()};
+  const drop=$('#drop'),file=$('#file');
+  drop.onclick=()=>file.click();
+  ['dragenter','dragover'].forEach(n=>drop.addEventListener(n,e=>{e.preventDefault();drop.classList.add('over')}));
+  ['dragleave','drop'].forEach(n=>drop.addEventListener(n,e=>{e.preventDefault();drop.classList.remove('over')}));
+  drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+  file.onchange=()=>{addFiles(file.files);file.value=''};
+  $('#csv').onclick=csv;
+  $('#saveBtn').onclick=()=>{$('#pc').textContent=passcode;$('#modal').classList.remove('hide')};
+  $('#closeM').onclick=()=>$('#modal').classList.add('hide');
+  const me=()=>location.origin+'/?edit='+token;
+  $('#copyLink').onclick=()=>copy(me());
+  $('#waSelf').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent('My wedding invitation page (keep this safe): '+me()+'\nPasscode: '+passcode),'_blank');
+}
+function copy(t){navigator.clipboard.writeText(t).then(()=>toast('Copied ✓'),()=>prompt('Copy this:',t))}
+/* the main event: the one the buyer picked, otherwise the earliest dated event */
+function mainEvent(){const ok=D.events.find(e=>e.id===D.main&&e.date);if(ok)return ok;return [...D.events].filter(e=>e.date).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0]||null}
+const effMain=()=>{const m=mainEvent();return m?m.id:''};
+function renderEvents(){
+  const box=$('#events');box.innerHTML='';
+  const full=D.events.length>=LIMITS.events;$('#addEv').disabled=full;$('#evCount').textContent=D.events.length+' of '+LIMITS.events+' events'+(full?' (maximum reached)':'');
+  D.events.forEach((e,i)=>{
+    const el=document.createElement('div');el.className='ev';el.draggable=true;
+    el.innerHTML=`<div class="handle">⋮⋮</div><div>
+      <div class="grid2"><div><label>Event name</label><input data-k="name" maxlength="40" value="${esc(e.name)}"></div>
+      <div><label>Date</label><input type="date" data-k="date" value="${esc(e.date)}"></div>
+      <div><label>Time</label><input type="time" data-k="time" value="${esc(e.time)}"></div></div>
+      <div class="row2"><div><label>Venue</label><input data-k="venue" maxlength="60" value="${esc(e.venue)}" placeholder="Venue name"></div>
+      <div><label>Address</label><input data-k="addr" maxlength="100" value="${esc(e.addr)}" placeholder="Street, city"></div></div>
+      <div class="row2"><div><label>Dress code (optional)</label><input data-k="dress" maxlength="40" value="${esc(e.dress)}"></div></div>
+      <label class="mainev"><input type="radio" name="mainev"${effMain()===e.id?' checked':''}> <b>★ Main event.</b> Its date is shown first on the invitation, the countdown and the Save the Date.</label></div>
+      <button class="x" title="Remove">✕</button>`;
+    el.querySelectorAll('[data-k]').forEach(inp=>{inp.oninput=inp.onchange=()=>{e[inp.dataset.k]=inp.value;inp.classList.remove('bad');const m=inp.parentNode.querySelector('.errmsg');if(m)m.remove();changed();if(inp.dataset.k==='name')renderGroups()}});
+    el.querySelector('.mainev input').onchange=()=>{D.main=e.id;changed()};
+    el.querySelector('.x').onclick=()=>{if(D.events.length<2)return;if(D.main===e.id)D.main='';D.events.splice(i,1);D.groups.forEach(g=>g.ev=g.ev.filter(x=>x!==e.id));renderEvents();renderGroups();changed()};
+    el.ondragstart=ev=>{el.classList.add('dragging');ev.dataTransfer.setData('text/plain','ev'+i)};
+    el.ondragend=()=>el.classList.remove('dragging');
+    el.ondragover=ev=>ev.preventDefault();
+    el.ondrop=ev=>{const t=ev.dataTransfer.getData('text/plain');if(!t.startsWith('ev'))return;ev.preventDefault();const[m]=D.events.splice(+t.slice(2),1);D.events.splice(i,0,m);renderEvents();renderGroups();changed()};
+    box.appendChild(el)});
+}
+
+/* photos: shrink in the browser, upload to storage */
+function shrink(f){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{
+  const s=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(res,'image/jpeg',.82)};im.src=r.result};r.readAsDataURL(f)})}
+let uploading=0;
+async function addFiles(fl){
+  for(const f of [...fl]){
+    if(!/^image\/(jpeg|png|webp|heic|heif)$/i.test(f.type)){toast('Only photos can be added (JPG, PNG, WebP)');continue}
+    if(f.size>20e6){toast('That photo is too big (max 20 MB)');continue}
+    if(D.photos.length+uploading>=LIMITS.photos){toast('Maximum '+LIMITS.photos+' photos');break}
+    uploading++;renderThumbs();
+    try{const blob=await shrink(f);const r=await api('photo/'+token,{method:'POST',body:blob});D.photos.push(r.key);changed()}
+    catch(e){toast(e.message||'Could not upload that photo')}
+    uploading--;renderThumbs();
+  }
+}
+function coverPlan(w,h,vw,vh){const s=Math.max(vw/w,vh/h);return 'frame'}
+const roleOf=i=>i===0?'COVER':'GALLERY';
+const fpos=k=>{const f=(D.focus||{})[k]||[50,38];return f[0]+'% '+f[1]+'%'};
+let phI=-1;
+function openPh(i){phI=i;D.focus=D.focus||{};const k=D.photos[i],r=roleOf(i);
+  $('#phm').classList.remove('hide');
+  $('#phT').textContent=r==='COVER'?'Your cover photo':r==='PORTRAIT'?'Arched portrait':'Gallery photo';
+  $('#phH').textContent=r==='GALLERY'?'This photo is shown in full in your gallery. Nothing is cut off.':'Tap or drag on the photo to mark the most important spot (faces). It always stays in view.';
+  $('#dot').style.display=r==='GALLERY'?'none':'';$('#phCover').style.display=i===0?'none':'';
+  const im=$('#pickImg');im.onload=drawPrev;im.src='/api/img/'+k;if(im.complete&&im.naturalWidth)drawPrev()}
+function drawPrev(){const k=D.photos[phI];if(!k)return;const src='/api/img/'+k,im=$('#pickImg'),w=im.naturalWidth,h=im.naturalHeight,f=(D.focus||{})[k]||[50,38],pos=fpos(k),r=roleOf(phI);
+  const d=$('#dot');d.style.left=f[0]+'%';d.style.top=f[1]+'%';
+  let H='';
+  if(r==='COVER')H=[['Phone',92,199],['Computer',240,143]].map(([n,W,Hh])=>`<div><div class="mb pv" style="width:${W}px;height:${Hh}px"><div class="pp"><img src="${src}" style="max-width:${Math.round(W*.6)}px;max-height:${Math.round(Hh*.5)}px"></div></div><small>${n}: whole photo shown</small></div>`).join('');
+  else if(r==='PORTRAIT')H=`<div><div class="mb arch" style="width:120px;height:172px;background:url('${src}') ${pos}/cover"></div><small>Arched portrait</small></div>`;
+  else H=`<div><div class="mb full" style="width:150px;height:${Math.round(150*h/w)}px;background:url('${src}') center/cover"></div><small>Shown in full</small></div>`;
+  $('#prevs').innerHTML=H}
+(()=>{const pk=document.getElementById('pick');let dr=false;
+  const setF=e=>{if(phI<0||phI>2)return;const b=pk.getBoundingClientRect();D.focus=D.focus||{};D.focus[D.photos[phI]]=[Math.round(Math.max(0,Math.min(100,(e.clientX-b.left)/b.width*100))),Math.round(Math.max(0,Math.min(100,(e.clientY-b.top)/b.height*100)))];drawPrev()};
+  pk.onpointerdown=e=>{dr=true;pk.setPointerCapture(e.pointerId);setF(e)};pk.onpointermove=e=>{if(dr)setF(e)};pk.onpointerup=()=>{dr=false};
+  document.getElementById('phDone').onclick=()=>{$('#phm').classList.add('hide');phI=-1;changed();renderThumbs();if(typeof scheduleCard==='function')scheduleCard()};
+  document.getElementById('phCover').onclick=()=>{const[m]=D.photos.splice(phI,1);D.photos.unshift(m);$('#phm').classList.add('hide');phI=-1;changed();renderThumbs();if(typeof scheduleCard==='function')scheduleCard()};
+})();
+function renderThumbs(){const b=$('#thumbs');b.innerHTML='';
+  const pc=D.photos.length+uploading;$('#phCount').textContent=pc+' of '+LIMITS.photos+' photos'+(pc>=LIMITS.photos?' (maximum reached)':'');$('#drop').style.opacity=pc>=LIMITS.photos?.45:'';
+  D.photos.forEach((k,i)=>{const t=document.createElement('div');t.className='thumb'+(i?'':' cover');t.draggable=true;
+    t.innerHTML=`<img src="/api/img/${esc(k)}"><em class="${i<1?'':i<3?'s':'g'}">${roleOf(i)} · TAP</em><button>✕</button>`;t.onclick=e=>{if(e.target.tagName!=='BUTTON')openPh(i)};
+    t.querySelector('button').onclick=async()=>{D.photos.splice(i,1);renderThumbs();changed();try{await api('photo/'+token+'/'+k,{method:'DELETE'})}catch(e){}};
+    t.ondragstart=e=>e.dataTransfer.setData('text/plain','ph'+i);t.ondragover=e=>e.preventDefault();
+    t.ondrop=e=>{const v=e.dataTransfer.getData('text/plain');if(!v.startsWith('ph'))return;e.preventDefault();e.stopPropagation();const[m]=D.photos.splice(+v.slice(2),1);D.photos.splice(i,0,m);renderThumbs();changed()};
+    b.appendChild(t)});
+  for(let i=0;i<uploading;i++){const t=document.createElement('div');t.className='thumb load';t.textContent='Uploading…';b.appendChild(t)}}
+
+/* groups & links */
+const linkFor=g=>`${location.origin}/w/${slug}/${g.key}`;
+function renderGroups(){
+  const box=$('#groups');box.innerHTML='';
+  if(!slug){box.innerHTML='<div class="notice">Type your names in step 1 and your 4 links will appear here ✨</div>';return}
+  D.groups.forEach((g,gi)=>{
+    const el=document.createElement('div');el.className='group';const n=D.events.filter(e=>g.ev.includes(e.id)).length;
+    const rc=replies.filter(r=>r.group_id===g.id).length;
+    el.innerHTML=`<header><span class="gn">${gi+1}</span><input value="${esc(g.name)}" maxlength="40" aria-label="Group name"></header>
+     <label class="showname"><input type="checkbox" ${g.show!==false?'checked':''}> Show this group name at the top of the invitation</label>
+     <div class="chips">${D.events.map(e=>`<span class="chip ${g.ev.includes(e.id)?'on':''}" data-id="${esc(e.id)}">${g.ev.includes(e.id)?'✓ ':''}${esc(e.name)}</span>`).join('')}</div>
+     <div class="linkrow"><code>✓ Link ready. Tap Copy or Send on WhatsApp.</code>
+      <button class="btn sm" data-a="copy">Copy link</button><button class="btn wa sm" data-a="wa">Send on WhatsApp</button><button class="btn ghost sm" data-a="view">Preview</button></div>
+     <div class="stat">${n} event${n==1?'':'s'} shown · ${rc} ${rc==1?'reply':'replies'}</div>`;
+    el.querySelector('input').oninput=e=>{g.name=e.target.value;changed()};
+    el.querySelector('.showname input').onchange=e=>{g.show=e.target.checked;changed()};
+    el.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const id=c.dataset.id;g.ev=g.ev.includes(id)?g.ev.filter(x=>x!==id):[...g.ev,id];renderGroups();changed()});
+    el.querySelector('[data-a=copy]').onclick=()=>guard()?copy(linkFor(g)):0;
+    el.querySelector('[data-a=wa]').onclick=()=>guard()?window.open('https://wa.me/?text='+encodeURIComponent(`You're invited to ${cap(D.bride)} & ${cap(D.groom)}'s wedding 💍\nOpen your invitation: ${linkFor(g)}`),'_blank'):0;
+    el.querySelector('[data-a=view]').onclick=()=>guard()?window.open(linkFor(g),'_blank'):0;
+    box.appendChild(el)});
+  $('#rcount').textContent=replies.length+(replies.length==1?' reply':' replies')+' so far';
+  renderReplyList();
+}
+function renderReplyList(){const box=$('#replyList');if(!box)return;
+  if(!replies.length){box.innerHTML='<p class="stat">No replies yet. When a guest answers from their invitation, it will appear here automatically.</p>';return}
+  const evName=id=>((D.events.find(e=>e.id===id)||{}).name||'Event');
+  const yesG=replies.filter(r=>Object.values(r.answers||{}).some(v=>v)).reduce((s,r)=>s+(+r.guests||0),0);
+  const noR=replies.filter(r=>!Object.values(r.answers||{}).some(v=>v)).length;
+  const list=[...replies].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+  box.innerHTML=`<div class="replysum"><b>${yesG}</b> guest${yesG==1?'':'s'} attending · <b>${noR}</b> declined · <b>${replies.length}</b> repl${replies.length==1?'y':'ies'}</div>`+list.map(r=>{
+    const g=D.groups.find(x=>x.id===r.group_id);
+    const ans=Object.entries(r.answers||{}).map(([id,v])=>`<span class="ans ${v?'y':'n'}">${v?'✓':'✗'} ${esc(evName(id))}</span>`).join('');
+    return `<div class="reply"><div class="rtop"><b>${esc(r.name)}</b><span>${+r.guests||0} guest${(+r.guests||0)==1?'':'s'}${g?' · '+esc(g.name):''}</span></div><div class="rans">${ans}</div>${r.note?`<div class="rnote">“${esc(r.note)}”</div>`:''}<div class="rdate">${esc(new Date(r.created_at).toLocaleString())}</div></div>`}).join('')}
+async function loadReplies(){try{replies=(await api('responses/'+token)).rsvps;renderGroups()}catch(e){}}
+setInterval(()=>token&&!$('#studio').classList.contains('hide')&&loadReplies(),60000);
+function csv(){const rows=[['Name','Group','Guests','Answers','Note','Date']];
+  replies.forEach(r=>{const g=D.groups.find(x=>x.id===r.group_id);rows.push([r.name,g?g.name:'',r.guests,Object.entries(r.answers).map(([id,v])=>((D.events.find(e=>e.id===id)||{}).name||'?')+': '+(v?'Yes':'No')).join(' | '),r.note,new Date(r.created_at).toLocaleString()])});
+  const b=new Blob([rows.map(r=>r.map(c=>`"${String(c??'').replace(/"/g,'""')}"`).join(',')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='guest-replies.csv';a.click()}
+/* ---------- printable card: 5x7 in at 300 dpi = 1500x2100 ---------- */
+let cardT,cardSeq=0;
+const scheduleCard=()=>{clearTimeout(cardT);cardT=setTimeout(()=>{drawCard();drawSTD()},250)};
+const _changed=changed;changed=function(){_changed();scheduleCard()};
+function fitFont(ctx,txt,max,w,font,style=''){let s=max;do{ctx.font=`${style} ${s}px ${font}`;s-=4}while(ctx.measureText(txt).width>w&&s>40);return s}
+const loadImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+function sprig(x,ox,oy,len,ang,flip,col){
+  x.save();x.translate(ox,oy);x.rotate(ang);if(flip)x.scale(-1,1);x.strokeStyle=col;x.fillStyle=col;x.lineWidth=3.5;
+  x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(len*.18,-len*.5,len*.05,-len);x.stroke();
+  for(let i=1;i<=8;i++){const t=i/9,px=2*(1-t)*t*len*.18+t*t*len*.05,py=-(2*(1-t)*t*len*.5+t*t*len),s=1-t*.4,side=i%2?1:-1;
+    x.save();x.translate(px,py);x.rotate(side*-.95);x.beginPath();x.ellipse(side*26*s,0,30*s,10*s,0,0,7);x.fill();x.restore()}
+  x.beginPath();x.ellipse(len*.05,-len-16,10,26,0,0,7);x.fill();x.restore()}
+let ART=null;
+async function loadArt(){if(ART)return ART;const[a,b,c,d]=await Promise.all(['corner','spray','divider','footer'].map(n=>loadImg('/art/print/'+n+'.png')));return(ART={corner:a,spray:b,divider:c,footer:d})}
+function artCorners(X,W,H,cw){const c=ART&&ART.corner,s=ART&&ART.spray;if(c){const ch=cw*c.height/c.width;X.drawImage(c,-44,-40,cw,ch);X.save();X.translate(W,0);X.scale(-1,1);X.drawImage(c,-44,-40,cw,ch);X.restore()}
+  if(s){const sh=cw*1.15,sw=sh*s.width/s.height;X.drawImage(s,-40,H-sh+42,sw,sh);X.save();X.translate(W,0);X.scale(-1,1);X.drawImage(s,-40,H-sh+42,sw,sh);X.restore()}}
+const cap=s=>String(s||'').replace(/(^|[\s\-'’.])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()); // ayesha khan -> Ayesha Khan (rest of each word left as typed)
+const spt=(x,txt,cx,y,px)=>{try{x.letterSpacing=px+'px'}catch(e){}x.fillText(txt,cx+px/2,y);try{x.letterSpacing='0px'}catch(e){}}; // letter-spaced text, re-centred (canvas adds a trailing gap)
+let _scratch;
+async function drawCard(opt){
+  if(!D)return;const my=opt?cardSeq:++cardSeq;
+  await Promise.all(['500 60px "CormNum"','italic 400 60px "CormNum"','600 60px "CormNum"','300 100px "Cormorant Garamond"','italic 400 100px "Cormorant Garamond"','600 30px "Cormorant Garamond"','500 30px "Cormorant Garamond"','400 100px "Pinyon Script"'].map(f=>document.fonts.load(f,'0123456789Aa').catch(()=>{})));
+  const sel=$('#cardGroup');
+  if(sel.options.length!==D.groups.length||[...sel.options].some((o,i)=>o.textContent!==(i+1)+'. '+(D.groups[i].name||'Group '+(i+1)))){const v=sel.value||0;sel.innerHTML=D.groups.map((g,i)=>`<option value="${i}">${i+1}. ${esc(g.name||'Group '+(i+1))}</option>`).join('');sel.value=v}
+  const g=D.groups[+sel.value||0];if(!g)return;
+  const evs=D.events.filter(e=>g.ev.includes(e.id)&&e.date).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  const img=D.photos[0]?await loadImg('/api/img/'+D.photos[0]):null;
+  await loadArt();
+  if(!opt&&my!==cardSeq)return;
+  const W=1500,H=2100,B=opt&&opt.bleed?37.5:0,c=(opt&&opt.canvas)||$('#card');c.width=W+2*B;c.height=H+2*B;const X=c.getContext('2d'),cx=W/2,n=evs.length,hasP=!!img;
+  const BURG='#6B2329',GOLD='#B8924A',DEEP='#8F6F33',INK='#1F2A22',MUTED='#6F7566',GREEN='#6F7F5E',SERIF='"CormNum","Cormorant Garamond"',SANS='"CormNum","Cormorant Garamond"';
+  const TOP=440,INH=H-660,PGAP=hasP?64:46;
+  const bride=cap(D.bride)||'Bride',groom=cap(D.groom)||'Groom';
+  const d2=e=>{const d=new Date(e.date+'T00:00');const[h,m]=e.time.split(':');return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+((+h)%12||12)+':'+m+' '+(+h<12?'AM':'PM')};
+
+  // paints the whole content block starting at y; returns where it ends. Run once on a scratch canvas to measure, once for real.
+  function paint(x,y,k,ph){
+    const sp=px=>{try{x.letterSpacing=px+'px'}catch(e){}};x.textAlign='center';x.textBaseline='alphabetic';
+    if(ph){
+      if(hasP){const pw=Math.min(580,ph*.78),px=cx-pw/2;x.save();x.beginPath();x.moveTo(px,y+ph);x.lineTo(px,y+pw/2);x.arc(cx,y+pw/2,pw/2,Math.PI,0);x.lineTo(px+pw,y+ph);x.closePath();x.clip();
+        const r=Math.max(pw/img.width,ph/img.height),w=img.width*r,h=img.height*r,fo=(D.focus||{})[D.photos[0]]||[50,38];x.drawImage(img,cx-pw/2+(pw-w)*fo[0]/100,y+(ph-h)*fo[1]/100,w,h);x.restore();
+        x.strokeStyle=GOLD;x.lineWidth=3;x.beginPath();x.moveTo(px-16,y+ph+16);x.lineTo(px-16,y+pw/2);x.arc(cx,y+pw/2,pw/2+16,Math.PI,0);x.lineTo(px+pw+16,y+ph+16);x.stroke()}
+      else{const R=Math.min(ph*.46,215),cy=y+ph/2;x.strokeStyle=GOLD;x.lineWidth=3;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();x.globalAlpha=.5;x.lineWidth=1.5;x.beginPath();x.arc(cx,cy,R+16,0,7);x.stroke();x.globalAlpha=1;
+        x.fillStyle=DEEP;x.font=`italic 400 ${Math.round(R*.78)}px ${SERIF}`;x.fillText(((bride||'A')[0]+' & '+(groom||'O')[0]).toUpperCase(),cx,cy+R*.26)}
+      y+=ph+PGAP}
+    x.fillStyle=MUTED;x.font=`600 32px ${SANS}`;spt(x,'TOGETHER WITH THEIR FAMILIES',cx,y+28,8);y+=72;
+    x.fillStyle=BURG;const NS=n>=4?105:n>=3?125:150;let s=fitFont(x,bride,Math.round(NS*1.12),1100,'"Pinyon Script"','400');y+=s*.78;x.fillText(bride,cx,y);
+    x.fillStyle=DEEP;x.font=`400 105px "Pinyon Script",${SERIF}`;y+=72;x.fillText('&',cx,y);
+    x.fillStyle=BURG;s=fitFont(x,groom,Math.round(NS*1.12),1100,'"Pinyon Script"','400');y+=s*.8;x.fillText(groom,cx,y);
+    y+=84;x.fillStyle=MUTED;x.font=`600 31px ${SANS}`;spt(x,'INVITE YOU TO CELEBRATE',cx,y,8);
+    if(ART&&ART.divider){const dw=640,dh=dw*ART.divider.height/ART.divider.width;x.drawImage(ART.divider,cx-dw/2,y+8,dw,dh);y+=dh+46}
+    else{y+=36;x.strokeStyle=GOLD;x.lineWidth=2;x.beginPath();x.moveTo(cx-130,y);x.lineTo(cx+130,y);x.stroke();y+=64}
+
+    const showAddr=n<=3,showDress=n<=2;
+    const sk=Math.max(k,.85);evs.forEach((e,i)=>{let t=y;
+      x.fillStyle=INK;fitFont(x,e.name,Math.max(48,Math.round(72*k)),1080,SERIF,'400');x.fillText(e.name,cx,t+64*sk);
+      x.fillStyle=BURG;x.font=`600 ${Math.max(31,Math.round(27*k))}px ${SANS}`;spt(x,d2(e).toUpperCase(),cx,t+116*sk,2);
+      x.fillStyle='#4B5146';let ly=t+166*sk;
+      const v=e.venue+(!showAddr&&e.addr?', '+e.addr:'');
+      if(v){fitFont(x,v,Math.max(40,Math.round(37*k)),1080,SERIF,'italic 400');x.fillText(v,cx,ly);ly+=50*sk}
+      if(showAddr&&e.addr){let as=Math.max(34,Math.round(28*k));do{x.font=`500 ${as}px ${SANS}`;as-=2}while(x.measureText(e.addr).width>960&&as>22);x.fillText(e.addr,cx,ly);ly+=44*sk}
+      if(showDress&&e.dress){x.font=`italic 400 ${Math.max(36,Math.round(33*k))}px ${SERIF}`;x.fillText('Dress code: '+e.dress,cx,ly);ly+=48*sk}
+      y=ly-26*sk;
+      if(i<n-1){y+=34*sk;x.fillStyle=GOLD;x.save();x.translate(cx,y);x.rotate(Math.PI/4);x.fillRect(-5,-5,10,10);x.restore();y+=40*sk}});
+    if(!n){x.fillStyle=MUTED;x.font=`italic 400 48px ${SERIF}`;x.fillText('Add your events in step 2',cx,y+60);y+=100}
+    y+=58;x.fillStyle=MUTED;x.font=`600 30px ${SANS}`;spt(x,'KINDLY REPLY VIA YOUR PERSONAL INVITATION',cx,y,4);
+    return y+8}
+
+  _scratch=_scratch||document.createElement('canvas');_scratch.width=W;_scratch.height=H;const S=_scratch.getContext('2d');
+  const base=k=>paint(S,0,k,0);                         // height of everything except the picture
+  let k=1.45;while(k>.45&&base(k)+(hasP?PGAP+370:0)>INH)k-=.05;   // biggest type that still leaves room
+  const bh=base(k);window.__k=k;
+  let ph=hasP?Math.min(820,INH-bh-PGAP):Math.min(440,INH-bh-PGAP);
+  if(ph<(hasP?300:150))ph=0;
+  const total=bh+(ph?ph+PGAP:0),y0=Math.max(TOP,TOP+(INH-total)/2);    // centred with equal space above and below
+
+  X.translate(B,B);const bg=X.createLinearGradient(0,-B,0,H+B);bg.addColorStop(0,'#F9F4EA');bg.addColorStop(1,'#EFE6D6');X.fillStyle=bg;X.fillRect(-B,-B,W+2*B,H+2*B);
+  X.strokeStyle=GOLD;X.globalAlpha=.55;X.lineWidth=3;X.strokeRect(60,60,W-120,H-120);X.globalAlpha=.3;X.lineWidth=1.5;X.strokeRect(80,80,W-160,H-160);X.globalAlpha=1;
+  paint(X,y0,k,ph);
+  artCorners(X,W,H,500);
+}
+
+/* ---------- Save the Date card (5x7) ---------- */
+const STD_FONTS={head:'Pinyon Script',names:'Pinyon Script',caps:'Cormorant Garamond',hand:'Cormorant Garamond',handStyle:'italic 400',headScale:1,namesScale:1};
+async function drawSTD(opt){
+  const FN=Object.assign({},STD_FONTS,window.STDF||{});
+  if(!D)return;
+  await Promise.all(['500 60px "CormNum"','italic 400 60px "CormNum"','600 60px "CormNum"','300 100px "Cormorant Garamond"','italic 400 100px "Cormorant Garamond"','600 30px "Cormorant Garamond"','500 30px "Cormorant Garamond"','400 100px "'+FN.head+'"','400 100px "'+FN.names+'"',FN.handStyle+' 100px "CormNum","'+FN.hand+'"','400 100px "CormNum","'+FN.caps+'"'].map(f=>document.fonts.load(f,'0123456789Aa').catch(()=>{})));
+  await loadArt();
+  const img=D.photos[0]?await loadImg('/api/img/'+D.photos[0]):null;
+  const W=1500,H=2100,B=opt&&opt.bleed?37.5:0,c=(opt&&opt.canvas)||$('#std');c.width=W+2*B;c.height=H+2*B;const X=c.getContext('2d'),cx=W/2;X.translate(B,B);
+  const BURG='#6B2329',GOLD='#B8924A',INK='#1F2A22',MUTED='#6F7566',SERIF='"CormNum","Cormorant Garamond"',SANS='"CormNum","Cormorant Garamond"';
+const evs=D.events.filter(e=>e.date).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));const e0=mainEvent();
+  const d=e0?new Date(e0.date+'T00:00'):null;
+  const bg=X.createLinearGradient(0,-B,0,H+B);bg.addColorStop(0,'#F9F4EA');bg.addColorStop(1,'#EFE6D6');X.fillStyle=bg;X.fillRect(-B,-B,W+2*B,H+2*B);
+  X.strokeStyle=GOLD;X.globalAlpha=.55;X.lineWidth=3;X.strokeRect(60,60,W-120,H-120);X.globalAlpha=.3;X.lineWidth=1.5;X.strokeRect(80,80,W-160,H-160);X.globalAlpha=1;
+  const sp=px=>{try{X.letterSpacing=px+'px'}catch(e){}};X.textAlign='center';X.textBaseline='alphabetic';
+  // footer garland sits on the bottom edge
+  const F=ART&&ART.footer;let artTop=H-90;if(F){const fw=1240,fh=fw*F.height/F.width;X.drawImage(F,cx-fw/2,H-fh+42,fw,fh);artTop=H-fh+42}
+  if(ART&&ART.corner){const c2=ART.corner,cw=520,ch=cw*c2.height/c2.width;X.drawImage(c2,-44,-40,cw,ch);X.save();X.translate(W,0);X.scale(-1,1);X.drawImage(c2,-44,-40,cw,ch);X.restore()}
+  const hasP=!!img,pw=hasP?Math.min(560,img.width>img.height?560:420):0;
+  let ph=0,ih=0;if(hasP){ih=Math.min(pw*img.height/img.width,380);ph=ih+26+84}
+  const bride=cap(D.bride)||'Bride',groom=cap(D.groom)||'Groom';
+  const headH=980-120,total=headH+(hasP?ph+40:0),top0=395,bottom0=artTop-30;
+  let y=top0+Math.max(0,(bottom0-top0-total)/2);
+  X.fillStyle=MUTED;X.font=FN.handStyle+' 62px "CormNum","'+FN.hand+'",'+SERIF;X.fillText('Join us for a celebration',cx,y+6);y+=92;
+  X.fillStyle=BURG;const ts=fitFont(X,'Save the Date',250*FN.headScale,1120,'"'+FN.head+'"','400');y+=ts*.62;X.fillText('Save the Date',cx,y);y+=ts*.12;
+  const nm=bride+' & '+groom;X.fillStyle=BURG;try{X.wordSpacing='18px'}catch(e){}const s=fitFont(X,nm,150*FN.namesScale,1100,'"'+FN.names+'"','400');y+=s*.95+30;X.fillText(nm,cx,y);try{X.wordSpacing='0px'}catch(e){}
+  if(d){y+=84;X.fillStyle=MUTED;X.font='600 48px "CormNum","'+FN.caps+'",'+SERIF;spt(X,d.toLocaleDateString('en-GB',{weekday:'long'}).toUpperCase(),cx,y,10);
+    y+=108;X.fillStyle=BURG;const dt=d.getDate()+' '+d.toLocaleDateString('en-GB',{month:'long'}).toUpperCase()+' '+d.getFullYear();let dz=104;sp(6);while(dz>50){X.font='600 '+dz+'px "CormNum","'+FN.caps+'",'+SERIF;if(X.measureText(dt).width<=1100)break;dz-=4}sp(0);spt(X,dt,cx,y,6);
+    const v=e0.venue;if(v){y+=86;X.fillStyle=INK;fitFont(X,v,64,1080,'"CormNum","'+FN.hand+'"',FN.handStyle);X.fillText(v,cx,y)}}
+  else{y+=90;X.fillStyle=MUTED;X.font=FN.handStyle+' 64px "CormNum","'+FN.hand+'",'+SERIF;X.fillText('Add your date in step 2',cx,y)}
+  y+=74;X.fillStyle=MUTED;X.font=FN.handStyle+' 58px "CormNum","'+FN.hand+'",'+SERIF;X.fillText('Formal invitation to follow',cx,y);
+  if(hasP){y+=56;const px=cx-pw/2,iw=ih*img.width/img.height;const fw=Math.min(pw,iw)+52;const bx=cx-fw/2;
+    X.save();X.translate(cx,y+ph/2);X.rotate(-.035);X.translate(-cx,-(y+ph/2));
+    X.shadowColor='rgba(40,25,20,.32)';X.shadowBlur=34;X.shadowOffsetY=14;X.fillStyle='#fff';X.fillRect(bx,y,fw,ph);X.shadowColor='transparent';
+    const iwd=fw-52,ihd=Math.min(ih,iwd*img.height/img.width);const fo=(D.focus||{})[D.photos[0]]||[50,38];
+    X.drawImage(img,bx+26,y+26,iwd,iwd*img.height/img.width);X.restore()}
+}
+const _sched2=scheduleCard;
+
+$('#cardGroup').onchange=drawCard;
+
+/* ---------- print downloads: PNG, PNG with bleed, PDF with bleed (5x7 in @300dpi, 0.125 in bleed) ---------- */
+const saveBlob=(b,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+const toBlob=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
+async function makePDF(c){ // one page, the card as a full-page JPEG at 300 dpi, with TrimBox/BleedBox so printers can find the cut line
+  const jpg=new Uint8Array(await (await toBlob(c,'image/jpeg',.97)).arrayBuffer());
+  const pw=c.width/300*72,ph=c.height/300*72,b=37.5/300*72,f=n=>n.toFixed(2),enc=new TextEncoder(),parts=[],off=[];let len=0;
+  const add=x=>{const u=typeof x==='string'?enc.encode(x):x;parts.push(u);len+=u.length};
+  const obj=(n,body)=>{off[n]=len;add(n+' 0 obj\n'+body+'\nendobj\n')};
+  add('%PDF-1.4\n');
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+  obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+f(pw)+' '+f(ph)+'] /BleedBox [0 0 '+f(pw)+' '+f(ph)+'] /TrimBox ['+f(b)+' '+f(b)+' '+f(pw-b)+' '+f(ph-b)+'] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>');
+  off[4]=len;add('4 0 obj\n<< /Type /XObject /Subtype /Image /Width '+c.width+' /Height '+c.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n');add(jpg);add('\nendstream\nendobj\n');
+  const cs='q '+f(pw)+' 0 0 '+f(ph)+' 0 0 cm /Im0 Do Q';
+  obj(5,'<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream');
+  const x0=len;let xr='xref\n0 6\n0000000000 65535 f \n';for(let i=1;i<=5;i++)xr+=String(off[i]).padStart(10,'0')+' 00000 n \n';
+  add(xr+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+x0+'\n%%EOF');
+  return new Blob(parts,{type:'application/pdf'});
+}
+async function printOut(kind,mode){ // kind: 'card' | 'std'; mode: 'png' | 'pngbleed' | 'pdf'
+  const draw=kind==='card'?drawCard:drawSTD,c=document.createElement('canvas');
+  await draw({canvas:c,bleed:mode!=='png'});
+  const g=D.groups[+$('#cardGroup').value||0]||{},base=kind==='card'?'invitation-'+((g.name||'card').replace(/\W+/g,'-').toLowerCase()):'save-the-date';
+  if(mode==='pdf')saveBlob(await makePDF(c),base+'-print-with-bleed.pdf');
+  else saveBlob(await toBlob(c,'image/png'),base+(mode==='pngbleed'?'-with-bleed':'')+'.png');
+}
+document.querySelectorAll('[data-print]').forEach(b=>b.onclick=async()=>{const t=b.textContent;b.disabled=true;b.textContent='Preparing…';try{await printOut(b.dataset.print,b.dataset.mode)}catch(e){toast('Could not prepare the file. Please try again.')}b.disabled=false;b.textContent=t});
+const _open=openStudio;openStudio=async function(t){await _open(t);drawCard();drawSTD()};
+boot();
+</script>
+</body>
+</html>
+

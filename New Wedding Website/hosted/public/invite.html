@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>You're invited</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/guest.css">
+</head>
+<body class="locked guest">
+<div id="guest"></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const [,,slug,key]=location.pathname.split('/');
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)};
+const fmt=d=>d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const t12=t=>{const[h,m]=t.split(':');const H=+h;return `${H%12||12}:${m} ${H<12?'AM':'PM'}`};
+const when=e=>new Date(e.date+'T00:00');
+
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* petals: a gentle fall across the screen, or a burst from a point (after the RSVP is sent) */
+function petals(n,from){if(RM)return;const box=document.createElement('div');box.className='g-petals';document.body.appendChild(box);
+  const cols=['#6B1F2A','#A03646','#C79CA1','#E3B7BC','#8E9B6B','#F4EEE3'];
+  for(let i=0;i<n;i++){const p=document.createElement('i'),s=7+Math.random()*9;
+    const x=from?from.x:Math.random()*innerWidth,y=from?from.y:-24;
+    p.style.cssText=`left:${x}px;top:${y}px;width:${s}px;height:${s*1.35}px;background:${cols[i%cols.length]};--dx:${((Math.random()-.5)*(from?340:180)).toFixed(0)}px;--dy:${from?(-110-Math.random()*170).toFixed(0):innerHeight+60}px;--r:${(Math.random()*720-360).toFixed(0)}deg;animation-duration:${(from?1.5+Math.random()*.6:3.4+Math.random()*2.2).toFixed(2)}s;animation-delay:${(Math.random()*(from?.12:1.4)).toFixed(2)}s`;
+    if(from)p.className='burst';box.appendChild(p)}
+  setTimeout(()=>box.remove(),from?2800:7600)}
+
+/* painted botanical illustrations (transparent PNGs in /art) */
+const bloom=(w,k='corner')=>`<img src="/art/${k}.png" width="${w}" alt="" decoding="async">`;
+
+fetch(`/api/public/${encodeURIComponent(slug)}/${encodeURIComponent(key)}`).then(r=>r.ok?r.json():Promise.reject()).then(render).catch(()=>{
+  document.body.classList.remove('locked');
+  $('#guest').innerHTML='<div class="gate"><h1 class="serif">Link not found</h1><p>Please ask the couple to send your invitation link again.</p></div>'});
+
+const cap=s=>String(s||'').replace(/(^|[\s\-'’.])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
+function render(D){D.bride=cap(D.bride);D.groom=cap(D.groom);
+  const evs=D.events.filter(e=>e.date).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  document.title=`${D.bride} & ${D.groom}`;
+  const main=evs.find(e=>e.id===D.main)||evs[0]; // the couple's chosen main event, else the earliest one this group sees
+  const first=main?when(main):null, ph=D.photos.map(k=>'/api/img/'+k);
+  const cover=ph[0], more=ph.slice(1);
+  const ini=s=>(s||'').trim().charAt(0).toUpperCase(), mono=`${ini(D.bride)}&amp;${ini(D.groom)}`;
+  const b1=esc(D.bride), g1=esc(D.groom);
+  const tilt=i=>[-2.4,1.8,-1.2,2.6,-2,1.4][i%6];
+  $('#guest').innerHTML=`
+  <div id="intro" role="button" tabindex="0" aria-label="Open your invitation">
+    <div class="i-top"><small>Introducing</small><b>${esc(D.bride.split(' ')[0])} &amp; ${esc(D.groom.split(' ')[0])}</b></div>
+    <div class="i-env">
+      <div class="i-body"></div>
+      <div class="i-card"><span>${b1}<br>&amp;<br>${g1}</span></div>
+      <div class="i-front"></div><div class="i-flap"><i class="f-out"></i><i class="f-in"></i></div>
+      <div class="i-seal">${mono}</div>
+      <div class="i-bloom a">${bloom(170)}</div><div class="i-bloom b">${bloom(110,'spray')}</div>
+    </div>
+    <div class="i-note">Tap to open&hellip;</div>
+  </div>
+
+  <header class="g-hero">
+    <div class="g-fl tl">${bloom(230)}</div><div class="g-fl tr">${bloom(230)}</div>
+    <div class="g-in">
+      <span class="g-k g-rv">Together with their families</span>
+      ${D.group?`<div class="g-pass g-rv">${esc(D.group)}</div>`:''}
+      <div class="g-stage">
+        <div class="g-cards g-rv">
+          <div class="g-olive"><small>Please join us for<br>the wedding of</small><b>${b1}</b><i>&amp;</i><b>${g1}</b></div>
+          ${first?`<div class="g-cream"><div class="dd">${first.getDate()}</div><div class="mm">${first.toLocaleDateString('en-GB',{month:'long'})}</div><div class="yy">${first.getFullYear()}</div>${main.time?`<div class="at">at ${t12(main.time)}</div>`:''}${main.venue?`<div class="vn">${esc(main.venue)}</div>`:''}</div>`:''}
+          <a class="g-circle" href="#events"><span>Tap for the</span><em>Details</em></a>
+        </div>
+        ${cover?`<figure class="g-pol g-cover g-rv" data-big="${cover}" style="--r:-2.2deg"><img src="${cover}" alt="${b1} and ${g1}"></figure>`:''}
+      </div>
+    </div>
+  </header>
+
+  ${first?`<section class="g-count"><div class="g-script">See you soon</div><div class="g-cd" id="cd"></div></section>`:''}
+
+  ${D.msg?`<section class="g-wrap"><p class="g-welcome g-rv">${esc(D.msg)}</p></section>`:''}
+
+  <section id="events" class="g-wrap"><div class="g-head g-rv"><img class="g-divimg" src="/art/divider.png" alt=""><span class="g-k">The celebrations</span><h2 class="g-script big">Order of the Day</h2></div>
+    ${evs.map((e,ei)=>{const d=when(e),open=e===main;return `<article class="g-ev g-rv${open?' open':''}" style="--d:${ei*110}ms"><div class="g-date"><b>${d.getDate()}</b><span>${d.toLocaleDateString('en-GB',{month:'short'})}</span></div>
+      <div class="g-evt"><div class="g-time">${d.toLocaleDateString('en-GB',{weekday:'long'})} &middot; ${t12(e.time)}</div><h3>${esc(e.name)}</h3>
+      <button class="g-tog" type="button" aria-expanded="${open}"><span>${open?'Hide details':'Tap for details'}</span><i></i></button>
+      <div class="g-more"><div>
+      <div class="g-where">${esc(e.venue)}${e.addr?'<br>'+esc(e.addr):''}</div>
+      ${e.dress?`<div class="g-dress"><span>Dress code</span>${esc(e.dress)}</div>`:''}
+      <div class="g-acts"><a class="g-btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.venue+' '+e.addr)}">Directions</a>
+      <button class="g-btn ghost" data-ics="${esc(e.id)}">Add to calendar</button></div></div></div></div></article>`}).join('')}
+  </section>
+
+  ${more.length?`<section class="g-wrap wide"><div class="g-head g-rv"><img class="g-divimg" src="/art/divider.png" alt=""><span class="g-k">Our moments</span><h2 class="g-script big">Our Story</h2></div>
+    <div class="g-polwall">${more.map((p,i)=>`<figure class="g-pol g-rv" data-big="${p}" tabindex="0" style="--r:${tilt(i)}deg;--d:${(i%3)*140}ms"><img loading="lazy" src="${p}" alt="Our moments, photo ${i+1}"></figure>`).join('')}</div></section>`:''}
+
+  <section class="g-wrap" id="rsvp-sec"><div class="g-rsvpcard g-rv">
+    <div class="g-seal sm">${mono}</div>
+    <div class="g-head"><span class="g-script mid">Kindly reply</span><h2 class="g-rsvp-t">RSVP</h2></div>
+    <div class="g-rsvp" id="rsvp">
+    <div class="g-field"><label>Full name</label><input id="rn" maxlength="60" placeholder="Your name" autocomplete="name"></div>
+    ${evs.map(e=>`<div class="g-att"><span>${esc(e.name)}</span><div class="gseg" data-e="${esc(e.id)}"><span class="gy">I'll be there</span><span class="gn">Can't make it</span></div></div>`).join('')}
+    <div class="g-field" style="margin-top:20px"><label>Party size</label><select id="rg">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option>${n}</option>`).join('')}</select></div>
+    <div class="g-field"><label class="soft">A note or dietary needs (optional)</label><textarea id="rm" maxlength="200"></textarea></div>
+    <button class="g-btn solid" id="send" style="width:100%">Send my reply</button></div></div></section>
+
+  <img class="g-footart" src="/art/footer.png" alt=""><footer class="g-foot">
+    <div class="g-script">${esc(D.bride.split(' ')[0])} &amp; ${esc(D.groom.split(' ')[0])}</div>${first?`<div class="g-fd">${first.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</div>`:''}</footer>`;
+
+  // envelope
+  const env=$('#intro');
+  const openEnv=()=>{if(env.classList.contains('open'))return;env.classList.add('open');setTimeout(()=>petals(28),500);setTimeout(()=>{document.body.classList.remove('locked');env.remove();scrollTo(0,0)},matchMedia('(prefers-reduced-motion:reduce)').matches?300:2100)};
+  env.onclick=openEnv;env.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')openEnv()};
+
+  /* countdown: built once, each number rolls in when it changes */
+  if(first){const tgt=new Date(main.date+'T'+main.time),U=[['Days',86400],['Hours',3600],['Minutes',60],['Seconds',1]];
+    $('#cd').innerHTML=U.map(([l])=>`<div><b><em></em></b><span>${l}</span></div>`).join('<i>:</i>');
+    const cells=[...document.querySelectorAll('#cd b em')];
+    const tick=()=>{let s=Math.max(0,(tgt-new Date())/1000);U.forEach(([l,m],k)=>{const n=Math.floor(s/m);s-=n*m;const v=String(n).padStart(2,'0'),c=cells[k];
+      if(c.textContent!==v){c.textContent=v;if(!RM){c.classList.remove('roll');void c.offsetWidth;c.classList.add('roll')}}})};tick();setInterval(tick,1000)}
+  const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.1});
+  document.querySelectorAll('.g-rv').forEach(t=>io.observe(t));
+
+  /* "Tap for the details" glides to the programme */
+  const circ=$('.g-circle');if(circ)circ.onclick=e=>{e.preventDefault();$('#events').scrollIntoView({behavior:RM?'auto':'smooth'})};
+
+  /* event cards open and close; the main event starts open */
+  document.querySelectorAll('.g-ev').forEach(card=>{const btn=card.querySelector('.g-tog');
+    const set=o=>{card.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.querySelector('span').textContent=o?'Hide details':'Tap for details'};
+    card.addEventListener('click',e=>{if(e.target.closest('.g-acts'))return;set(!card.classList.contains('open'))})});
+
+  /* photo gallery: swipe, arrows, keyboard */
+  const gal=[...document.querySelectorAll('[data-big]')].map(e=>e.dataset.big);
+  const openGal=i=>{const lb=document.createElement('div');lb.className='lightbox g-gal';
+    lb.innerHTML=`<img alt=""><button class="gx" type="button" aria-label="Close">&times;</button>${gal.length>1?'<button class="gp" type="button" aria-label="Previous photo">&lsaquo;</button><button class="gnx" type="button" aria-label="Next photo">&rsaquo;</button>':''}<div class="gc"></div>`;
+    const im=lb.querySelector('img');
+    const show=k=>{i=(k+gal.length)%gal.length;im.classList.remove('in');im.src=gal[i];lb.querySelector('.gc').textContent=gal.length>1?`${i+1} / ${gal.length}`:'';requestAnimationFrame(()=>requestAnimationFrame(()=>im.classList.add('in')))};
+    const kd=e=>{if(e.key==='Escape')close();if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)};
+    const close=()=>{lb.remove();removeEventListener('keydown',kd)};
+    lb.onclick=e=>{if(e.target===lb||e.target.classList.contains('gx'))close()};
+    const gp=lb.querySelector('.gp'),gn=lb.querySelector('.gnx');if(gp){gp.onclick=e=>{e.stopPropagation();show(i-1)};gn.onclick=e=>{e.stopPropagation();show(i+1)}}
+    let sx=null;lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+    lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>45)show(i+(dx<0?1:-1))});
+    addEventListener('keydown',kd);document.body.appendChild(lb);show(i)};
+  document.querySelectorAll('[data-big]').forEach((el,i)=>{el.addEventListener('click',()=>openGal(i));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGal(i)}})});
+
+  /* polaroids tilt toward the mouse on computers */
+  if(!RM&&matchMedia('(hover:hover) and (pointer:fine)').matches)document.querySelectorAll('.g-pol').forEach(el=>{
+    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transition='transform .12s';el.style.transform=`perspective(800px) rotateY(${x*12}deg) rotateX(${-y*12}deg) scale(1.03)`});
+    el.addEventListener('pointerleave',()=>{el.style.transition='';el.style.transform=''})});
+  document.querySelectorAll('.gseg').forEach(s=>s.querySelectorAll('span').forEach(b=>b.onclick=()=>{s.querySelectorAll('span').forEach(x=>x.classList.remove('on'));b.classList.add('on')}));
+  $('#send').onclick=async()=>{const name=$('#rn').value.replace(/\s+/g,' ').trim();if(name.length<2||!/\p{L}/u.test(name)){$('#rn').focus();return toast('Please type your full name')}
+    document.querySelectorAll('.g-att').forEach(r=>r.classList.remove('miss'));
+    const unanswered=[...document.querySelectorAll('.gseg')].filter(s=>!s.querySelector('.on'));
+    if(unanswered.length){unanswered.forEach(s=>s.closest('.g-att').classList.add('miss'));unanswered[0].closest('.g-att').scrollIntoView({block:'center',behavior:'smooth'});return toast('Please choose for each event')}
+    const a={};document.querySelectorAll('.gseg').forEach(s=>a[s.dataset.e]=s.querySelector('.gy').classList.contains('on'));
+    $('#send').disabled=true;
+    try{const r=await fetch(`/api/rsvp/${encodeURIComponent(slug)}/${encodeURIComponent(key)}`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name,a,n:$('#rg').value,note:$('#rm').value})});
+      if(!r.ok){let m='';try{m=(await r.json()).error}catch(x){}throw new Error(m||'')}
+      $('#rsvp').innerHTML=`<div class="g-thanks"><div class="g-seal sm">&#10003;</div><h3 class="g-script big">Thank you, ${esc(name.split(' ')[0])}</h3><p>Your reply has been sent to ${b1} &amp; ${g1}.</p></div>`;
+      const sr=$('.g-thanks .g-seal').getBoundingClientRect();petals(34,{x:sr.left+sr.width/2,y:sr.top+sr.height/2})}
+    catch(e){$('#send').disabled=false;toast(e.message||'Could not send. Please try again.')}};
+  document.querySelectorAll('[data-ics]').forEach(b=>b.onclick=()=>{const e=evs.find(x=>x.id===b.dataset.ics);const d=new Date(e.date+'T'+e.time),end=new Date(d.getTime()+3*3600e3);
+    const z=x=>x.toISOString().replace(/[-:]|\.\d{3}/g,'');const c=s=>String(s).replace(/[,;\n]/g,' ');
+    const ics=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nSUMMARY:${c(e.name)} - ${c(D.bride)} & ${c(D.groom)}\r\nDTSTART:${z(d)}\r\nDTEND:${z(end)}\r\nLOCATION:${c(e.venue+' '+e.addr)}\r\nEND:VEVENT\r\nEND:VCALENDAR`;
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='event.ics';a.click()});
+}
+</script>
+</body>
+</html>
