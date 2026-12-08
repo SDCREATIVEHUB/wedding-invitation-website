@@ -175,7 +175,7 @@ Not confirmed (I could not read Etsy's handbook pages, they blocked me): the exa
 ### Honesty checklist (tick before uploading each image)
 - [ ] The screen or card shows MY real file, not anything drawn by AI.
 - [ ] The text I added is true (no "music", no "Canva", no "unlimited").
-- [ ] The couple photos are not described as real clients (the description says they are sample images).
+- [ ] The couple photos are not described as real clients (the description says they are licensed stock sample photos; see `stock-photos/LICENSE-RECORD.md`).
 - [ ] No real access code, no phone numbers, no real names anywhere.
 - [ ] Image 17 is an untouched real photo.
 - [ ] I did not copy another seller's image or layout.

@@ -80,7 +80,9 @@ Painted burgundy roses, hydrangea, calla lilies and eucalyptus on soft cream, wi
 - Need help? Message us on Etsy and we will reply as soon as we can.
 
 **HOW THIS WAS MADE (AI disclosure)**
-The artwork, layout and sample images in this listing were created with the help of AI tools, then reviewed, edited and set up by us at SD Creative Hub. The couple photos in the demo (Anna & Chris) are AI-generated sample images, not real clients. The website, invitation card and Save the Date you receive are exactly as shown: every screen in our listing images is a real screenshot of the product.
+The floral artwork and layout in this listing were created with the help of AI tools, then reviewed, edited and set up by us at SD Creative Hub. The couple photos in the demo ("Anna & Chris") are licensed stock photos used as samples. They are models, not our clients, and they do not endorse this shop. You add your own photos. The website, invitation card and Save the Date you receive are exactly as shown: every screen in our listing images is a real screenshot of the product.
+
+Sample photos: Alexander Mass / Pexels.
 
 *[Seller to decide before publishing: (1) how long the website stays online after the wedding, (2) your refund wording. Etsy does not allow refunds on digital items by default, so state your policy.]*
 
@@ -88,7 +90,9 @@ The artwork, layout and sample images in this listing were created with the help
 
 ## 4. Listing images (ready)
 
-Folder: `ETSY-ASSETS/listing/`. 3000 x 2250 px JPG (4:3). Built from the real product screenshots by `mockups/render.js`; re-make them any time with `node capture.js` then `node render.js` inside `mockups/`.
+Folder: `ETSY-ASSETS/listing/`. 3000 x 2250 px JPG (4:3). Built from the real product screenshots by `mockups/render.js`; re-make them any time with `node phone.js`, `node capture.js`, `node cards.js` then `node render.js` inside `mockups/`.
+
+The couple photos are licensed Pexels photos, not AI. The record and the files are in `ETSY-ASSETS/stock-photos/` (LICENSE-RECORD.md). Keep it in case Etsy ever asks where the photos came from.
 
 | # | File | Shows | Alt text to paste in Etsy |
 |---|---|---|---|
