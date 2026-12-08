@@ -69,7 +69,7 @@
     <p class="help">Each group of guests sees only the events you tick for them. Copy a link or tap the green button to send it on WhatsApp.</p>
     <div class="groups" id="groups"></div>
     <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-      <button class="btn ghost sm" id="csv">⬇ Download guest replies</button><span class="stat" id="rcount"></span>
+      <button class="btn ghost sm" id="csv">⬇ Download guest replies (Excel)</button><span class="stat" id="rcount"></span>
     </div>
     <div id="replyList" class="replylist"></div>
   </section>
@@ -184,7 +184,7 @@ function initStudio(){
   ['dragleave','drop'].forEach(n=>drop.addEventListener(n,e=>{e.preventDefault();drop.classList.remove('over')}));
   drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
   file.onchange=()=>{addFiles(file.files);file.value=''};
-  $('#csv').onclick=csv;
+  $('#csv').onclick=downloadReplies;
   $('#saveBtn').onclick=()=>{$('#pc').textContent=passcode;$('#modal').classList.remove('hide')};
   $('#closeM').onclick=()=>$('#modal').classList.add('hide');
   const me=()=>location.origin+'/?edit='+token;
@@ -291,21 +291,110 @@ function renderGroups(){
   $('#rcount').textContent=replies.length+(replies.length==1?' reply':' replies')+' so far';
   renderReplyList();
 }
+let rPage=1,rFilter='all';const R_PER=10;
+const isYes=r=>Object.values(r.answers||{}).some(v=>v);
 function renderReplyList(){const box=$('#replyList');if(!box)return;
   if(!replies.length){box.innerHTML='<p class="stat">No replies yet. When a guest answers from their invitation, it will appear here automatically.</p>';return}
   const evName=id=>((D.events.find(e=>e.id===id)||{}).name||'Event');
-  const yesG=replies.filter(r=>Object.values(r.answers||{}).some(v=>v)).reduce((s,r)=>s+(+r.guests||0),0);
-  const noR=replies.filter(r=>!Object.values(r.answers||{}).some(v=>v)).length;
-  const list=[...replies].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
-  box.innerHTML=`<div class="replysum"><b>${yesG}</b> guest${yesG==1?'':'s'} attending · <b>${noR}</b> declined · <b>${replies.length}</b> repl${replies.length==1?'y':'ies'}</div>`+list.map(r=>{
+  const yesL=replies.filter(isYes),noL=replies.filter(r=>!isYes(r));
+  const yesG=yesL.reduce((s,r)=>s+(+r.guests||0),0);
+  const all=[...replies].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+  const list=rFilter==='yes'?all.filter(isYes):rFilter==='no'?all.filter(r=>!isYes(r)):all;
+  const pages=Math.max(1,Math.ceil(list.length/R_PER));rPage=Math.min(Math.max(1,rPage),pages);
+  const from=(rPage-1)*R_PER,shown=list.slice(from,from+R_PER);
+  const tab=(f,label,n)=>`<button type="button" class="rtab${rFilter===f?' on':''}" data-f="${f}">${label} <i>${n}</i></button>`;
+  const pager=pages>1?`<div class="pager"><button type="button" class="btn ghost sm" data-p="-1"${rPage===1?' disabled':''}>‹ Newer</button><span>Showing <b>${from+1}–${from+shown.length}</b> of <b>${list.length}</b> · Page ${rPage} of ${pages}</span><button type="button" class="btn ghost sm" data-p="1"${rPage===pages?' disabled':''}>Older ›</button></div>`:'';
+  box.innerHTML=`<div class="replysum"><b>${yesG}</b> guest${yesG==1?'':'s'} attending · <b>${noL.length}</b> declined · <b>${replies.length}</b> repl${replies.length==1?'y':'ies'}</div>`
+   +`<div class="rtabs">${tab('all','All',replies.length)}${tab('yes','Coming',yesL.length)}${tab('no','Not coming',noL.length)}</div>`
+   +(shown.length?shown.map(r=>{
     const g=D.groups.find(x=>x.id===r.group_id);
     const ans=Object.entries(r.answers||{}).map(([id,v])=>`<span class="ans ${v?'y':'n'}">${v?'✓':'✗'} ${esc(evName(id))}</span>`).join('');
-    return `<div class="reply"><div class="rtop"><b>${esc(r.name)}</b><span>${+r.guests||0} guest${(+r.guests||0)==1?'':'s'}${g?' · '+esc(g.name):''}</span></div><div class="rans">${ans}</div>${r.note?`<div class="rnote">“${esc(r.note)}”</div>`:''}<div class="rdate">${esc(new Date(r.created_at).toLocaleString())}</div></div>`}).join('')}
+    return `<div class="reply"><div class="rtop"><b>${esc(r.name)}</b><span>${+r.guests||0} guest${(+r.guests||0)==1?'':'s'}${g?' · '+esc(g.name):''}</span></div><div class="rans">${ans}</div>${r.note?`<div class="rnote">“${esc(r.note)}”</div>`:''}<div class="rdate">${esc(new Date(r.created_at).toLocaleString())}</div></div>`}).join(''):'<p class="stat">No replies in this list yet.</p>')
+   +pager;
+  box.querySelectorAll('.rtab').forEach(b=>b.onclick=()=>{rFilter=b.dataset.f;rPage=1;renderReplyList()});
+  box.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{rPage+=+b.dataset.p;renderReplyList();box.scrollIntoView({behavior:'smooth',block:'start'})});
+}
 async function loadReplies(){try{replies=(await api('responses/'+token)).rsvps;renderGroups()}catch(e){}}
 setInterval(()=>token&&!$('#studio').classList.contains('hide')&&loadReplies(),60000);
-function csv(){const rows=[['Name','Group','Guests','Answers','Note','Date']];
-  replies.forEach(r=>{const g=D.groups.find(x=>x.id===r.group_id);rows.push([r.name,g?g.name:'',r.guests,Object.entries(r.answers).map(([id,v])=>((D.events.find(e=>e.id===id)||{}).name||'?')+': '+(v?'Yes':'No')).join(' | '),r.note,new Date(r.created_at).toLocaleString()])});
-  const b=new Blob([rows.map(r=>r.map(c=>`"${String(c??'').replace(/"/g,'""')}"`).join(',')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='guest-replies.csv';a.click()}
+/* ---------- Excel download: a real .xlsx built in the browser (no library, no upload) ---------- */
+const XL={
+  esc:s=>String(s??'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g,'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
+  col:n=>{let s='';n++;while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s},
+  crc(u){if(!XL.T){XL.T=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;XL.T[n]=c>>>0}}
+    let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=XL.T[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0},
+  zip(files){const te=new TextEncoder(),parts=[],cen=[];let off=0;
+    for(const [name,str] of files){const n=te.encode(name),d=te.encode(str),crc=XL.crc(d);
+      const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);h.setUint32(14,crc,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,n.length,true);
+      parts.push(h.buffer,n,d);
+      const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(14,0x21,true);c.setUint32(16,crc,true);c.setUint32(20,d.length,true);c.setUint32(24,d.length,true);c.setUint16(28,n.length,true);c.setUint32(42,off,true);
+      cen.push(c.buffer,n);off+=30+n.length+d.length}
+    const size=cen.reduce((s,x)=>s+x.byteLength,0),e=new DataView(new ArrayBuffer(22));
+    e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,size,true);e.setUint32(16,off,true);
+    return new Blob([...parts,...cen,e.buffer],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})},
+  sheet(s){ // s:{rows:[[{v,s}|value]], widths, freeze, filter}
+    const last=Math.max(1,...s.rows.map(r=>r.length));
+    const body=s.rows.map((row,ri)=>`<row r="${ri+1}"${s.tall&&s.tall.includes(ri)?' ht="24" customHeight="1"':''}>`+row.map((c,ci)=>{
+      if(c==null)return'';const o=typeof c==='object'?c:{v:c},ref=XL.col(ci)+(ri+1),st=o.s?` s="${o.s}"`:'';
+      if(o.v===''||o.v==null)return `<c r="${ref}"${st}/>`;
+      return typeof o.v==='number'?`<c r="${ref}"${st}><v>${o.v}</v></c>`:`<c r="${ref}"${st} t="inlineStr"><is><t xml:space="preserve">${XL.esc(o.v)}</t></is></c>`}).join('')+'</row>').join('');
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">`
+      +`<sheetViews><sheetView workbookViewId="0">${s.freeze?`<pane ySplit="${s.freeze}" topLeftCell="A${s.freeze+1}" activePane="bottomLeft" state="frozen"/>`:''}</sheetView></sheetViews>`
+      +`<sheetFormatPr defaultRowHeight="15"/><cols>${(s.widths||[]).map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols>`
+      +`<sheetData>${body}</sheetData>${s.filter?`<autoFilter ref="A${s.filter}:${XL.col(last-1)}${Math.max(s.filter,s.rows.length)}"/>`:''}</worksheet>`},
+  book(sheets){const ns='http://schemas.openxmlformats.org';
+    const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="${ns}/spreadsheetml/2006/main">`
+     +`<fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="15"/><color rgb="FF6B2329"/><name val="Calibri"/></font></fonts>`
+     +`<fills count="6"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>`
+     +['FF6B2329','FFDDEFD3','FFF6DADA','FFF6EFE4'].map(c=>`<fill><patternFill patternType="solid"><fgColor rgb="${c}"/><bgColor indexed="64"/></patternFill></fill>`).join('')+`</fills>`
+     +`<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top/><bottom style="thin"><color rgb="FFE5D9C6"/></bottom><diagonal/></border></borders>`
+     +`<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="9">`
+     +`<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>`
+     +`<xf numFmtId="0" fontId="2" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>`
+     +`<xf numFmtId="0" fontId="1" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="top"/></xf>`
+     +`<xf numFmtId="0" fontId="0" fillId="4" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="top"/></xf>`
+     +`<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>`
+     +`<xf numFmtId="0" fontId="1" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>`
+     +`<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="top"/></xf>`
+     +`<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/>`
+     +`<xf numFmtId="0" fontId="1" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf>`
+     +`</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+    const names=sheets.map((s,i)=>s.filter?`<definedName name="_xlnm._FilterDatabase" localSheetId="${i}" hidden="1">'${XL.esc(s.name)}'!$A$${s.filter}:$${XL.col(Math.max(1,...s.rows.map(r=>r.length))-1)}$${Math.max(s.filter,s.rows.length)}</definedName>`:'').join('');
+    return XL.zip([
+      ['[Content_Types].xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="${ns}/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+      ['_rels/.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="${ns}/package/2006/relationships"><Relationship Id="rId1" Type="${ns}/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+      ['xl/workbook.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="${ns}/spreadsheetml/2006/main" xmlns:r="${ns}/officeDocument/2006/relationships"><bookViews><workbookView/></bookViews><sheets>${sheets.map((s,i)=>`<sheet name="${XL.esc(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets>${names?`<definedNames>${names}</definedNames>`:''}</workbook>`],
+      ['xl/_rels/workbook.xml.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="${ns}/package/2006/relationships">${sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="${ns}/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="${ns}/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+      ['xl/styles.xml',styles],
+      ...sheets.map((s,i)=>[`xl/worksheets/sheet${i+1}.xml`,XL.sheet(s)])])}
+};
+// style ids: 1 header · 2 yes · 3 no · 4 text · 5 bold text · 6 centred · 7 title · 8 label
+function repliesWorkbook(){
+  const evs=D.events||[],gi=id=>D.groups.findIndex(g=>g.id===id);
+  const p2=n=>String(n).padStart(2,'0'),stamp=d=>{const t=new Date(d);return `${t.getFullYear()}-${p2(t.getMonth()+1)}-${p2(t.getDate())} ${p2(t.getHours())}:${p2(t.getMinutes())}`};
+  const list=[...replies].sort((a,b)=>(gi(a.group_id)-gi(b.group_id))||String(a.name).localeCompare(String(b.name)));
+  const head=['Guest name','Group','Party size',...evs.map(e=>e.name||'Event'),'Note','Replied on'].map(v=>({v,s:1}));
+  const rows=list.map(r=>{const g=D.groups.find(x=>x.id===r.group_id);
+    return [{v:r.name,s:5},{v:g?g.name:'',s:4},{v:+r.guests||0,s:6},
+      ...evs.map(e=>{const a=(r.answers||{})[e.id];return a===undefined?{v:'Not invited',s:6}:{v:a?'Yes':'No',s:a?2:3}}),
+      {v:r.note||'',s:4},{v:stamp(r.created_at),s:6}]});
+  const sheet1={name:'Guest replies',rows:[head,...rows],freeze:1,filter:1,tall:[0],
+    widths:[26,22,11,...evs.map(e=>Math.min(26,Math.max(13,(e.name||'').length+4))),42,17]};
+  const yes=replies.filter(isYes);
+  const sum=[[{v:`${cap(D.bride)} & ${cap(D.groom)}: guest replies`,s:7}],[{v:'Downloaded '+stamp(Date.now())}],[],
+    ['Event','Date','Time','Guests coming','Replies: yes','Replies: no'].map(v=>({v,s:1})),
+    ...evs.map(e=>{const inv=replies.filter(r=>(r.answers||{})[e.id]!==undefined),y=inv.filter(r=>r.answers[e.id]);
+      const dt=e.date?new Date(e.date+'T12:00'):null,tm=/^(\d{1,2}):(\d{2})$/.exec(e.time||'');
+      return [{v:e.name||'Event',s:5},{v:dt&&!isNaN(dt)?dt.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}):(e.date||''),s:6},{v:tm?`${(+tm[1]%12)||12}:${tm[2]} ${+tm[1]<12?'AM':'PM'}`:(e.time||''),s:6},{v:y.reduce((s,r)=>s+(+r.guests||0),0),s:2},{v:y.length,s:6},{v:inv.length-y.length,s:6}]}),
+    [],
+    [{v:'Total replies',s:8},{v:replies.length,s:6}],
+    [{v:'Guests coming (to at least one event)',s:8},{v:yes.reduce((s,r)=>s+(+r.guests||0),0),s:6}],
+    [{v:'Replies that declined everything',s:8},{v:replies.length-yes.length,s:6}]];
+  const sheet2={name:'Summary',rows:sum,widths:[38,17,10,15,13,13],tall:[3]};
+  return XL.book([sheet2,sheet1]);
+}
+function downloadReplies(){if(!replies.length){toast('No replies yet. Once guests answer, you can download them here.');return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(repliesWorkbook());
+  a.download=(slug||'wedding')+'-guest-replies.xlsx';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 /* ---------- printable card: 5x7 in at 300 dpi = 1500x2100 ---------- */
 let cardT,cardSeq=0;
 const scheduleCard=()=>{clearTimeout(cardT);cardT=setTimeout(()=>{drawCard();drawSTD()},250)};
