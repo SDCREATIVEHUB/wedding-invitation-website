@@ -11,8 +11,10 @@ const edge = ['C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe
 if (!edge) { console.error('Microsoft Edge not found'); process.exit(1); }
 const out = path.join(__dirname, 'output'); fs.mkdirSync(out, { recursive: true });
 const art = f => 'data:image/png;base64,' + fs.readFileSync(path.join(__dirname, '..', 'public', 'art', f)).toString('base64');
-let tpl = fs.readFileSync(path.join(__dirname, 'guide-template.html'), 'utf8')
-  .split('{{CORNER}}').join(art('corner.png')).split('{{DIVIDER}}').join(art('divider.png')).split('{{FOOTER}}').join(art('footer.png'));
+const img = f => 'data:image/png;base64,' + fs.readFileSync(path.join(__dirname, 'img', f)).toString('base64'); // studio screenshots (passcode shown is a made-up example)
+let tpl =fs.readFileSync(path.join(__dirname, 'guide-template.html'), 'utf8')
+  .split('{{CORNER}}').join(art('corner.png')).split('{{DIVIDER}}').join(art('divider.png')).split('{{FOOTER}}').join(art('footer.png'))
+  .split('{{TOPBAR}}').join(img('topbar.png')).split('{{SAVEBOX}}').join(img('save-box.png')).split('{{GATE}}').join(img('gate.png'));
 for (const c of (name ? codes.slice(0, 1) : codes)) {
   const safe = c.replace(/[^\w-]/g, '');
   const pdf = name ? name + '.pdf' : 'Wedding-Website-Guide-' + safe + '.pdf';

@@ -55,6 +55,39 @@ a{color:inherit;text-decoration:none}
 .cheers{margin-top:4mm;text-align:center}
 .cheers .script{font-size:28pt}
 .cheers p{font:italic 400 12.5pt 'Cormorant Garamond',serif;color:var(--muted)}
+/* pages 3-4: save and come back */
+.must{display:inline-block;margin-top:5mm;background:var(--burg);color:#fff;font:600 10.5pt Jost;letter-spacing:.06em;padding:2.4mm 6mm;border-radius:10mm}
+.banner{background:#f6e9e4;border:.4mm solid var(--burg);border-radius:5mm;padding:5mm 7mm;text-align:center;margin:5mm 0 5mm}
+.banner b.big{display:block;font:600 17pt 'Cormorant Garamond',serif;color:var(--burg);line-height:1.2}
+.banner p{color:#4d433c;font-size:10.8pt;margin-top:1.5mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.kc{background:#fff;border:.3mm solid #e8dccb;border-radius:4mm;padding:4.5mm 5mm;text-align:center}
+.kc.mine{border:.6mm solid var(--olive);background:#f7f9f1}
+.kc small{display:block;letter-spacing:.2em;text-transform:uppercase;color:var(--olive);font-size:7.5pt;font-weight:500}
+.kc .cd{font:600 17pt 'Cormorant Garamond',serif;color:var(--burg);letter-spacing:.1em;margin:1mm 0 1.5mm}
+.kc .when{display:inline-block;font:600 9pt Jost;letter-spacing:.08em;text-transform:uppercase;padding:1mm 3.5mm;border-radius:6mm;background:#efe6da;color:var(--ink)}
+.kc.mine .when{background:var(--olive);color:#fff}
+.kc p{color:#5c524a;font-size:9.8pt;line-height:1.4;margin-top:2mm}
+.sub{font:600 17pt 'Cormorant Garamond',serif;color:var(--burg);margin:6mm 0 3mm;text-align:center}
+.shotrow{display:flex;gap:6mm;align-items:flex-start}
+.shot{flex:none;border-radius:3mm;box-shadow:0 1.5mm 4mm rgba(0,0,0,.14);border:.3mm solid #e2d6c4;display:block}
+.mini{flex:1}
+.mini .st{display:flex;gap:3mm;margin-bottom:3.6mm;align-items:flex-start}
+.mini .st i{flex:none;font-style:normal;width:7.5mm;height:7.5mm;border-radius:50%;background:var(--burg);color:#fff;font:600 11pt 'Cormorant Garamond',serif;display:flex;align-items:center;justify-content:center}
+.mini .st div{font-size:10.3pt;color:#4d433c;line-height:1.4}
+.mini .st b{color:var(--ink)}
+.write{margin-top:1.5mm;border:.4mm dashed var(--gold);border-radius:2.5mm;height:10mm;background:#fff;position:relative}
+.write::before{content:"My passcode:";position:absolute;left:3mm;top:2.6mm;font:italic 400 10.5pt 'Cormorant Garamond',serif;color:var(--muted)}
+.way{background:#fff;border:.3mm solid #e8dccb;border-left:1.4mm solid var(--olive);border-radius:4mm;padding:4mm 6mm;margin-bottom:4mm}
+.way h3{font:600 14.5pt 'Cormorant Garamond',serif;color:var(--burg);line-height:1.15}
+.way h3 em{font-style:normal;font:500 8pt Jost;letter-spacing:.14em;text-transform:uppercase;color:var(--olive);display:block;margin-bottom:.8mm}
+.way p{font-size:10.3pt;color:#4d433c;margin-top:1mm;line-height:1.45}
+.warn{background:#fff4f2;border:.5mm solid #b3413f;border-radius:4mm;padding:4mm 6mm;display:flex;gap:4mm;align-items:flex-start;margin-top:4mm}
+.warn .x{flex:none;width:9mm;height:9mm;border-radius:50%;background:#b3413f;color:#fff;font:700 13pt Jost;display:flex;align-items:center;justify-content:center}
+.warn b.t{display:block;font:600 13pt 'Cormorant Garamond',serif;color:#8f2a28;line-height:1.2}
+.warn p{font-size:10.2pt;color:#4d433c;margin-top:.8mm;line-height:1.4}
+.p1note{margin:4mm 14mm 0;background:#f6e9e4;border:.3mm solid var(--burg);border-radius:3mm;padding:2.6mm 5mm;text-align:center;font-size:10pt;color:#4d433c}
+.p1note b{color:var(--burg)}
 .pg{position:absolute;bottom:11mm;left:0;right:0;text-align:center;font:500 7.5pt Jost;letter-spacing:.3em;color:var(--gold);z-index:4}
 </style></head><body>
 
@@ -76,9 +109,10 @@ a{color:inherit;text-decoration:none}
       <div class="code">{{CODE}}</div>
     </div>
     <p class="hint">Tap the button, type your code, press Start,<br>and your invitation begins to bloom.</p>
+    <p class="p1note"><b>Important:</b> this access code is only for your <b>first visit</b>.<br>To come back later you'll use your own passcode. See <b>pages 3 and 4</b>.</p>
   </div>
-  <img class="bloom" src="{{FOOTER}}" alt="">
-  <div class="pg">1 &nbsp;·&nbsp; 3</div>
+  <img class="bloom" src="{{FOOTER}}" alt="" style="width:90mm">
+  <div class="pg">1 &nbsp;·&nbsp; 5</div>
 </div>
 
 <!-- PAGE 2: steps -->
@@ -91,7 +125,7 @@ a{color:inherit;text-decoration:none}
   </div>
   <div class="in steps" style="padding-top:0">
     <div class="step"><div class="num">1</div><div><h3>Open your link and type your code</h3><p>Tap <a href="{{URL}}" style="border-bottom:.25mm solid var(--gold)"><b>Open My Website</b></a> on page 1, type your access code, then press <b>Start</b>.</p></div></div>
-    <div class="step"><div class="num">2</div><div><h3>Fill in the 4 simple steps</h3><p><b>1</b> Your details &nbsp;·&nbsp; <b>2</b> Your events &nbsp;·&nbsp; <b>3</b> Photos &nbsp;·&nbsp; <b>4</b> Your invitation links.<br>Just type, like filling in a form. Nothing to install and nothing to save: <b>everything saves by itself.</b></p></div></div>
+    <div class="step"><div class="num">2</div><div><h3>Fill in the simple steps</h3><p><b>1</b> Your details &nbsp;·&nbsp; <b>2</b> Your events &nbsp;·&nbsp; <b>3</b> Photos &nbsp;·&nbsp; <b>4</b> Your invitation links &nbsp;·&nbsp; <b>5–6</b> Your printable cards.<br>Just type, like filling in a form. Nothing to install: <b>everything saves by itself.</b> Before you leave, keep your passcode safe (<b>page 3</b>).</p></div></div>
     <div class="step"><div class="num">3</div><div><h3>Send your links on WhatsApp</h3><p>Tap the green <b>Send on WhatsApp</b> button, choose your guests, and send. That's it!</p></div></div>
 
     <div class="h2" style="font-size:28pt;margin-top:6mm">Four links, four groups of guests</div>
@@ -104,7 +138,68 @@ a{color:inherit;text-decoration:none}
     </div>
     <p class="note">Each guest sees <b>only</b> the events meant for them, and replies with one tap.<br>Your guests don't need an account or an app.</p>
   </div>
-  <div class="pg">2 &nbsp;·&nbsp; 3</div>
+  <div class="pg">2 &nbsp;·&nbsp; 5</div>
+</div>
+
+<!-- PAGE 3: keep your passcode (first visit) -->
+<div class="page">
+  <img class="corner l" src="{{CORNER}}" alt=""><img class="corner r" src="{{CORNER}}" alt="">
+  <div class="in head2" style="padding-top:40mm">
+    <div class="kicker">Please read: very important</div>
+    <h2>Never start from zero</h2>
+    <img class="div" src="{{DIVIDER}}" alt="">
+  </div>
+  <div class="in" style="padding-top:0">
+    <div class="banner">
+      <b class="big">Everything you type is saved by itself, all the time.</b>
+      <p>You never lose your work. But to <b>find it again</b> next time, you need <b>one thing</b>:<br>your own <b>passcode</b>. It's shown on your website the moment you start.</p>
+    </div>
+    <div class="two">
+      <div class="kc"><small>Access code</small><div class="cd">{{CODE}}</div><span class="when">Use once</span><p>Printed on page 1 of this guide.<br>Only for your <b>very first visit</b>. It makes a <b>new, empty</b> website.</p></div>
+      <div class="kc mine"><small>Your passcode</small><div class="cd">AB-1234</div><span class="when">Use every time</span><p>Your own code, shown on your website (yours will be different).<br>It opens <b>your</b> website, <b>exactly as you left it</b>.</p></div>
+    </div>
+    <div class="sub">Do this once, on your first visit</div>
+    <div class="shotrow">
+      <div style="flex:none;width:62mm">
+        <img class="shot" src="{{TOPBAR}}" alt="" style="width:62mm;margin-bottom:3mm">
+        <img class="shot" src="{{SAVEBOX}}" alt="" style="width:62mm">
+      </div>
+      <div class="mini">
+        <div class="st"><i>1</i><div>Tap the <b>Save my progress</b> button at the <b>top of the page</b>.</div></div>
+        <div class="st"><i>2</i><div>A box opens with <b>your passcode</b> (it looks like AB-1234). Write it down here:<div class="write"></div></div></div>
+        <div class="st"><i>3</i><div>Tap the green <b>Send it to myself</b> button and send the message to <b>yourself</b> on WhatsApp. Now your website's link is saved safely in your own chat.</div></div>
+        <div class="st"><i>4</i><div>Tap <b>Close</b> and carry on. You can open this box again at any time.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="pg">3 &nbsp;·&nbsp; 5</div>
+</div>
+
+<!-- PAGE 4: coming back -->
+<div class="page">
+  <img class="corner l" src="{{CORNER}}" alt=""><img class="corner r" src="{{CORNER}}" alt="">
+  <div class="in head2" style="padding-top:40mm">
+    <div class="kicker">Next time you visit</div>
+    <h2>Coming back to your website</h2>
+    <img class="div" src="{{DIVIDER}}" alt="">
+  </div>
+  <div class="in" style="padding-top:2mm">
+    <div class="way"><h3><em>Easiest</em>Open the link you sent yourself</h3><p>Open your WhatsApp chat with yourself and tap the link. Your website opens with everything just as you left it.</p></div>
+    <div class="way"><h3><em>On the same phone or computer</em>Just open your website</h3><p>Tap <b>Open My Website</b> on page 1. It usually remembers you and opens straight to your invitation.</p></div>
+    <div class="way" style="margin-bottom:0"><h3><em>On a new phone or computer, or if you see "Create your wedding invitation"</em>Use your passcode</h3>
+      <div class="shotrow" style="margin-top:2.5mm">
+        <img class="shot" src="{{GATE}}" alt="" style="width:54mm">
+        <div class="mini" style="padding-top:1mm">
+          <div class="st"><i>1</i><div>Open your website and look <b>under</b> the Start button.</div></div>
+          <div class="st"><i>2</i><div>Tap <b>Already started? Continue where you left off</b>.</div></div>
+          <div class="st"><i>3</i><div>Type <b>your passcode</b> (or paste the link you sent yourself).</div></div>
+          <div class="st" style="margin-bottom:0"><i>4</i><div>Tap <b>Continue</b>. Everything you made is back.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="warn"><div class="x">!</div><div><b class="t">Don't type the access code again to come back</b><p>The access code always makes a <b>new, empty</b> website. Your work isn't gone; it's waiting behind <b>your passcode</b>.<br><b>Lost your passcode?</b> Message us on Etsy with your names and wedding date, and we'll help you find your website.</p></div></div>
+  </div>
+  <div class="pg">4 &nbsp;·&nbsp; 5</div>
 </div>
 
 <!-- PAGE 3: good to know -->
@@ -118,12 +213,12 @@ a{color:inherit;text-decoration:none}
   <div class="in faq" style="padding-top:0">
     <div class="q"><b>Where do my guests' replies go?</b><span>They appear in <b>step 4</b> of your page: who is coming, who declined, how many guests and their notes. It updates by itself, and you can download it as a spreadsheet.</span></div>
     <div class="q"><b>Can I change things later?</b><span>Yes, edit anything, any time. Your links stay the same.</span></div>
-    <div class="q"><b>How do I come back later?</b><span>Tap <b>Save my progress</b> at the top to see your passcode. If you lose your place, open your website, tap <b>"Already started?"</b> and type the passcode.</span></div>
+    <div class="q"><b>How do I come back later?</b><span>Use <b>your passcode</b>, not the access code. Pages 3 and 4 show you exactly how, step by step.</span></div>
     <div class="q"><b>Who can see my links?</b><span>Keep your personal link private, because anyone who has it can edit your website. Your guest links are safe to share.</span></div>
     <div class="q" style="border-bottom:0"><b>Need a hand?</b><span>Send us a message on Etsy and we'll reply as soon as we can.</span></div>
     <div class="cheers"><div class="script">Congratulations!</div><p>We wish you a beautiful wedding and a lifetime of happiness.</p></div>
   </div>
   <img class="bloom" src="{{FOOTER}}" alt="" style="width:90mm">
-  <div class="pg">3 &nbsp;·&nbsp; 3</div>
+  <div class="pg">5 &nbsp;·&nbsp; 5</div>
 </div>
 </body></html>
