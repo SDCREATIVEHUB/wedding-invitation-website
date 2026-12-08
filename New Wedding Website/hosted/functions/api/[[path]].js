@@ -71,10 +71,16 @@ export async function onRequest({ request, env }) {
       const max = 100; // sites one access code may create. One shared code is printed in the Etsy PDF, so this is the total for ALL buyers using it; rotate the code (and swap the PDF) when it nears this number.
       const { n } = await env.DB.prepare('SELECT COUNT(*) n FROM sites WHERE code=?').bind(c).first();
       if (n >= max) return bad('This code has already been used. Please contact us for help.', 403);
-      const id = rand(10), token = rand(32), now = Date.now();
-      const passcode = (rand(2, 'ABCDEFGHJKMNPQRSTUVWXYZ') + '-' + rand(4, '23456789'));
-      await env.DB.prepare('INSERT INTO sites(id,token,passcode,code,data,created_at,updated_at) VALUES(?,?,?,?,?,?,?)')
-        .bind(id, token, passcode, c, JSON.stringify(DEFAULT_DATA()), now, now).run();
+      const now = Date.now(); let id = '', token = '', passcode = '';
+      for (let i = 0; i < 6 && !passcode; i++) { // passcode/token/slug are UNIQUE: on a rare clash, draw fresh values and try again
+        const nid = rand(10), ntok = rand(32), npc = rand(2, 'ABCDEFGHJKMNPQRSTUVWXYZ') + '-' + rand(4, '23456789');
+        try {
+          await env.DB.prepare('INSERT INTO sites(id,token,passcode,code,data,created_at,updated_at) VALUES(?,?,?,?,?,?,?)')
+            .bind(nid, ntok, npc, c, JSON.stringify(DEFAULT_DATA()), now, now).run();
+          id = nid; token = ntok; passcode = npc;
+        } catch (e) { if (!/UNIQUE|constraint/i.test(String(e && e.message))) throw e; }
+      }
+      if (!passcode) return bad('Something went wrong. Please try again.', 500);
       return json({ token, passcode });
     }
 
