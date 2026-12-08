@@ -1,5 +1,7 @@
 # START HERE: Etsy listing images, step by step
 
+> **Update 2026-12-09: the 12 finished listing images are in `listing/`** (3000 x 2250 px, built from the real screenshots, no AI scenes). Upload order, alt text, title, tags and description are in `../ETSY_LISTING.md`. The only image still missing is **your own real, unedited photo** (Etsy requires one). The Flow + Canva plan below is now optional, only if you also want photo-style scenes.
+
 Folder: `ETSY-ASSETS` (this folder). Demo couple: **Anna & Chris**. Updated 2026-12-07.
 
 ---
